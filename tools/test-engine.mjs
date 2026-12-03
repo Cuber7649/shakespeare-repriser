@@ -17,6 +17,8 @@ import { FILE_ENTRY_TUPLES as PAGES } from './styles.mjs';
 // The page splits on sentence boundaries the same way; mirror it.
 const SENTENCE_SPLIT = /[^.!?]*[.!?]+|[^.!?]+/g;
 
+// The census runs on the bare replacer, before the page-level cleanups (Yoda
+// collapses "fine fine"), so a hit here is not necessarily shipped output.
 const BAD = [
   [/\b(\w+) \1\b/i, 'doubled word'],
   [/[a-z],[a-z]/, 'comma fused to next word'],

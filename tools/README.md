@@ -71,9 +71,9 @@ also runs directly, e.g. `node tools/verify-dashboard.mjs`.
 | `audit-rules.mjs` | Audits word lists: literal-ness, conflicts, self-prefixed values |
 | `audit-cascades.mjs` | Finds rules whose replacement is also a match key |
 | `trace.mjs` | Replays the transform chain one rule at a time |
-| `inspect.mjs` | Shows transform output per page, or artefact context |
+| `inspect.mjs` | Shows transform output per page, or the baseline artefact report (needs `tools/baseline.json` from `snapshot.mjs`) |
 | `lookup.mjs` | Lists every rule matching a given literal, in engine order |
-| `doubled.mjs` | Lists cases whose output contains a doubled word |
+| `doubled.mjs` | Lists cases whose output contains a doubled word across two snapshots: `node tools/doubled.mjs before.json after.json` |
 | `find-fusion.mjs` | Locates the step that introduces a fused comma |
 | `prepush-check.mjs` | Pre-push audit: shared modal and Make Card wiring, removed pages, credential shapes, local machine paths, stray files, plus rebuild + paste drift against `tools/` and `HEAD` |
 | `engine-proto.mjs` | Standalone copy of the old engine, used by `test-engine.mjs` |

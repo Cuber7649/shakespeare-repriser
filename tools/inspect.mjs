@@ -2,7 +2,7 @@
 //   node tools/inspect.mjs                    -> artifact report from a snapshot
 //   node tools/inspect.mjs "some input text"  -> run one input through every page
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadPage } from './harness.mjs';
@@ -26,7 +26,12 @@ if (input) {
 
 // Artifact report: doubled words that are not legitimate literary repeats.
 const LEGIT = /^Ho ho|^Yo ho ho|^Yes, yes|^Ha ha|^Oh ho/i;
-const snap = JSON.parse(readFileSync(join(ROOT, 'tools', 'baseline.json'), 'utf8'));
+const baseline = join(ROOT, 'tools', 'baseline.json');
+if (!existsSync(baseline)) {
+  console.error('No snapshot yet. Run: node tools/snapshot.mjs tools/baseline.json');
+  process.exit(1);
+}
+const snap = JSON.parse(readFileSync(baseline, 'utf8'));
 
 for (const file of Object.keys(snap)) {
   const found = new Map();

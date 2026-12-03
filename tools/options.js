@@ -181,4 +181,4 @@ function initOptions() {
   return getTransformOptions();
 }
 
-var transformOptions = (typeof document !== 'undefined') ? initOptions() : null;
+if (typeof document !== 'undefined') initOptions();

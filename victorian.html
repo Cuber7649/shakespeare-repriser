@@ -2575,7 +2575,7 @@ function initOptions() {
   return getTransformOptions();
 }
 
-var transformOptions = (typeof document !== 'undefined') ? initOptions() : null;
+if (typeof document !== 'undefined') initOptions();
 
 // Saved quotes: a localStorage-backed list of saved transformations, shared by
 // the dashboard and the six style pages.
@@ -4428,13 +4428,12 @@ if (typeof location !== 'undefined' &&
 var SHARE_MAX_TEXT = 1200;
 var SHARE_MAX_HASH = 8000;
 
-// A plain, human-readable fragment: share=1&style=shakespeare&i=0&f=15&d=&text=...
+// A plain, human-readable fragment: share=1&i=0&f=15&d=&text=...
 // Only the individual values are encoded, so the link reads like a sentence
-// instead of a wall of %7B%22 escapes.
-function shareEncode(text, style, opts) {
+// instead of a wall of %7B%22 escapes. The style lives in the page path.
+function shareEncode(text, opts) {
   return [
     'share=1',
-    'style=' + encodeURIComponent(style || 'all'),
     'i=' + (opts.intensity === 'light' ? 0 : opts.intensity === 'dramatic' ? 2 : 1),
     'f=' + ((opts.openings ? 1 : 0) | (opts.metaphors ? 2 : 0) |
             (opts.asides ? 4 : 0) | (opts.invert ? 8 : 0)),
@@ -4452,10 +4451,9 @@ function shareDecode(hash) {
     if (eq > 0) q[parts[i].slice(0, eq)] = parts[i].slice(eq + 1);
   }
   if (q.share !== '1') return null;
-  var text, style;
+  var text;
   try {
     text = decodeURIComponent(q.text || '');
-    style = q.style ? decodeURIComponent(q.style) : 'all';
   } catch (e) { return null; }
   if (text.length > SHARE_MAX_TEXT) return null;
   var f = q.f === undefined ? 15 : Number(q.f);
@@ -4467,7 +4465,6 @@ function shareDecode(hash) {
   if (seed !== null && (!isFinite(seed) || seed < 0 || Math.floor(seed) !== seed)) seed = null;
   return {
     text: text,
-    style: style,
     opts: {
       intensity: q.i === '0' ? 'light' : q.i === '2' ? 'dramatic' : 'balanced',
       openings: !!(f & 1),
@@ -4535,16 +4532,17 @@ function shareLink(btn) {
   var text = input ? input.value : '';
   var opts = getTransformOptions();
   var style = (btn && btn.getAttribute && btn.getAttribute('data-share')) || shareStyle();
-  var fragment = shareEncode(text, style, opts);
+  var fragment = shareEncode(text, opts);
   // Trim the text (never the settings) until the hash fits in a browser URL.
   while (fragment.length > SHARE_MAX_HASH && text.length > 100) {
     text = text.slice(0, Math.floor(text.length * 0.8));
-    fragment = shareEncode(text, style, opts);
+    fragment = shareEncode(text, opts);
   }
-  // A per-style button on the dashboard links to that style's own page.
+  // A per-style button on the dashboard links to that style's own page. The
+  // homepage is served at ".../" as well as ".../index.html".
   var path = location.pathname;
-  if (style !== shareStyle() && /(^|\/)index\.html$/.test(path)) {
-    path = path.replace(/index\.html$/, style + '.html');
+  if (style !== shareStyle() && /(^|\/)(index\.html)?$/.test(path)) {
+    path = path.replace(/index\.html$/, '') + style + '.html';
   }
   var target = path + location.search + '#' + fragment;
   if (path !== location.pathname) {

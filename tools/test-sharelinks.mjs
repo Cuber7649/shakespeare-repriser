@@ -48,25 +48,24 @@ const ctx = {
   encodeURIComponent, decodeURIComponent,
 };
 vm.createContext(ctx);
-vm.runInContext(`${block}\n;globalThis.api = { shareEncode, shareDecode, SHARE_MAX_TEXT };`, ctx);
-const { shareEncode, shareDecode, SHARE_MAX_TEXT } = ctx.api;
+vm.runInContext(`${block}\n;globalThis.api = { shareEncode, shareDecode, shareLink, SHARE_MAX_TEXT };`, ctx);
+const { shareEncode, shareDecode, shareLink, SHARE_MAX_TEXT } = ctx.api;
 
 const opts = {
   intensity: 'dramatic', openings: false, metaphors: true,
   asides: false, invert: true, seed: 1337,
 };
-const fragment = shareEncode('Hello, world! & more', 'pirate', opts);
+const fragment = shareEncode('Hello, world! & more', opts);
 const decoded = shareDecode('#' + fragment);
-if (fragment.startsWith('share=1&style=pirate&i=2&f=') && fragment.includes('&text=')) {
+if (fragment.startsWith('share=1&i=2&f=') && fragment.includes('&text=')) {
   ok(`readable fragment: ${JSON.stringify('#' + fragment)}`);
 } else no(`fragment is not human-readable: ${JSON.stringify('#' + fragment)}`);
 if (!decoded) {
   no('round trip returned nothing');
 } else {
   decoded.text === 'Hello, world! & more'
-    && decoded.style === 'pirate'
     && JSON.stringify(decoded.opts) === JSON.stringify(opts)
-    ? ok('round trip preserves text, style, settings and seed')
+    ? ok('round trip preserves text, settings and seed')
     : no(`round trip changed the payload: ${JSON.stringify(decoded)}`);
 }
 
@@ -77,7 +76,7 @@ const fractional = shareDecode('#share=1&style=pirate&i=2&f=15&d=1.5&text=hi');
   ? ok('rejects a fractional seed')
   : no(`accepted a fractional seed: ${JSON.stringify(fractional.opts)}`);
 
-const capped = shareDecode('#' + shareEncode('x'.repeat(5000), 'yoda', opts));
+const capped = shareDecode('#' + shareEncode('x'.repeat(5000), opts));
 capped && capped.text.length === SHARE_MAX_TEXT
   ? ok(`text capped at ${SHARE_MAX_TEXT} characters`)
   : no(`text not capped (got ${capped && capped.text.length})`);
@@ -90,6 +89,30 @@ for (const bad of ['', '#share=', '#other=1',
   shareDecode(bad) === null
     ? ok(`rejects malformed hash ${JSON.stringify(bad)}`)
     : no(`accepted malformed hash ${JSON.stringify(bad)}`);
+}
+
+// A per-style Copy Link on the dashboard must point at that style's page,
+// whether the homepage is served at ".../" or ".../index.html".
+console.log('\nper-style path');
+const copied = [];
+Object.assign(ctx, {
+  URL,
+  getTransformOptions: () => opts,
+  navigator: { clipboard: { writeText: (url) => { copied.push(url); return { then: () => ({ catch: () => {} }) }; } } },
+  history: { replaceState: (_s, _t, url) => { ctx.location.href = 'https://example.test' + url; } },
+  document: { getElementById: (id) => (id === 'input' ? { value: 'hello' } : null) },
+  location: { pathname: '', href: '', search: '', hash: '' },
+});
+const pirateBtn = { getAttribute: () => 'pirate' };
+for (const pathname of ['/repo/', '/repo/index.html']) {
+  ctx.location.pathname = pathname;
+  ctx.location.href = 'https://example.test' + pathname;
+  copied.length = 0;
+  shareLink(pirateBtn);
+  const url = copied[0] || '';
+  url.includes('/repo/pirate.html#share=1&')
+    ? ok(`per-style link from ${pathname}`)
+    : no(`per-style link from ${pathname} produced ${JSON.stringify(url)}`);
 }
 
 console.log(failures ? `\n${failures} share-link check(s) failed`
