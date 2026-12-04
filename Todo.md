@@ -1,17 +1,15 @@
-# Text Repriser Collection — Design & UX Improvements
+# Text Repriser Collection — Open Work
 
-## 1. Declutter the Initial State
-- [x] **Hide or collapse empty action bars:** Hide the card action buttons (*Make Card, Copy, Save, Compare, Copy Link*) or collapse them into a single subtle toolbar until a transformation runs.
-- [x] **Condense card actions:** Replace the 2x2 + 1 button grid on generated cards with a single horizontal row of icon-only buttons with tooltips to save vertical space.
-- [x] **Progressive disclosure for settings:** Collapse **Transformation Settings** (Seed, Stage directions, Sentence inversion) behind an *"Advanced Settings"* toggle so the main CTA buttons sit closer to the input box.
+Previous UX checklist (declutter, contrast, spacing, quick-sample pills) is shipped; git history keeps it.
 
-## 2. Fix Color Contrast & Readability
-- [x] **Boost top navigation contrast:** Change the active navigation tab (*All Styles*) from dark text on a brown background to a high-contrast cream pill with dark ink text.
-- [x] **Darken muted labels:** Darken secondary text (*"0 characters inscribed"*, *"Optional; the same seed replays a run"*, and *"Open page"* links) by 20–30% to meet WCAG AA accessibility standards.
+## 1. Say when something is silently truncated
 
-## 3. Tighten Vertical Spacing & Above-the-Fold Focus
-- [x] **Reduce header padding:** Trim top and bottom hero padding around the main title by ~40% so users can see the top half of the Shakespeare and Pirate output cards without scrolling.
-- [x] **Streamline the Saved Quotes section:** Style the raw browser file input (*Choose file* / *No file chosen*) into a themed button matching *Export* and *Clear all*, or hide the Saved Quotes drawer until the first quote is saved.
+- [ ] **Share link text cap:** Input over `SHARE_MAX_TEXT` (1200 chars), or a fragment trimmed to fit `SHARE_MAX_HASH`, is cut with no notice while the button still says "Share link copied". Change the status to "Share link copied (first N characters)" when the payload was trimmed. `tools/sharelink.js`; pass the final length into `shareCopyText`.
+- [ ] **Saved-quote cap:** Saving a 51st quote drops the oldest at `SQ_MAX` (50) without saying so. Change "Quote saved" to "Quote saved (oldest removed)" when the cap displaced one. `tools/savedquotes.js`.
+- [ ] **Tests:** one check in `tools/test-sharelinks.mjs` and one in `tools/test-savedquotes.mjs` that the message names the truncation.
+- [ ] Repaste shared blocks (`node tools/paste-shared.mjs`) and rebuild `index.html`; bump `CACHE_VERSION` in `sw.js` because pages change.
 
-## 4. Micro-UX Polish
-- [x] **Add quick-sample pills:** Place 2–3 clickable prompt chips next to *"Surprise Me!"* (e.g., *"Tech layoff email"*, *"Breakup text"*, *"Grocery list"*) so first-time visitors can test the tool in one click.
+## 2. Pin line endings (own commit, no code mixed in)
+
+- [ ] **Add `.gitattributes`:** `text eol=lf` for `tools/**`, `index.html`, `manifest.json`, `sw.js`, `package.json` and docs. Leave the six style pages alone — their mixed endings are documented and byte-spliced.
+- [ ] **Verify no reformatting:** `node tools/paste-shared.mjs`, `npm test`, `git diff --stat`. Stop and revert if `test-reproducible` flags drift.
