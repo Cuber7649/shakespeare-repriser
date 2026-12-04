@@ -1,0 +1,14 @@
+# Generated and shared sources must stay byte-for-byte LF. core.autocrlf on a
+# contributor's machine must not rewrite them or make test-reproducible drift.
+tools/** text eol=lf
+index.html text eol=lf
+manifest.json text eol=lf
+sw.js text eol=lf
+package.json text eol=lf
+*.md text eol=lf
+llms.txt text eol=lf
+LICENSE text eol=lf
+fonts/OFL-*.txt text eol=lf
+
+# The six style pages keep their existing mixed endings: paste-shared splices
+# LF blocks into them byte-precisely, and pinning a single ending changes them.
