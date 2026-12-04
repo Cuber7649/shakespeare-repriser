@@ -325,6 +325,7 @@ function sqSaveQuote(text, style, original, settings, title) {
     sqSay('That quote is already saved');
     return false;
   }
+  var wasFull = sqItems.length >= SQ_MAX;
   var next = [{
     id: sqId(),
     text: clean,
@@ -337,7 +338,7 @@ function sqSaveQuote(text, style, original, settings, title) {
   sqItems = sqNormalise(next);
   var stored = sqWrite(sqItems);
   sqRender();
-  sqSay(stored ? 'Quote saved' : SQ_UNAVAILABLE);
+  sqSay(stored ? (wasFull ? 'Quote saved (oldest removed)' : 'Quote saved') : SQ_UNAVAILABLE);
   return true;
 }
 

@@ -269,6 +269,20 @@ if (!quotes) {
   else if (afterCap[0].text !== 'quote number 0') no('cap: oldest entries were dropped first');
   else ok('cap -> 50 kept, oldest dropped, storage rewritten');
 
+  // Saving into that full list must say which quote was lost.
+  quotes.add('One more quote', 'Quote');
+  const capMessage = page.document.getElementById('savedQuotesStatus').textContent;
+  if (quotes.size() !== 50) no(`cap save left ${quotes.size()} quotes`);
+  else if (!/oldest removed/i.test(capMessage)) no(`cap save message: ${JSON.stringify(capMessage)}`);
+  else ok('save into a full list reports the oldest was removed');
+
+  quotes.clearAll();
+  quotes.add('A normal quote', 'Quote');
+  const normalMessage = page.document.getElementById('savedQuotesStatus').textContent;
+  normalMessage === 'Quote saved'
+    ? ok('normal save keeps the plain message')
+    : no(`normal save message: ${JSON.stringify(normalMessage)}`);
+
   // Corruption: not fatal, and it cleans itself up.
   page.storage.setItem(KEY, '{ this is not json');
   const recovered = quotes.reload();

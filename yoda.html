@@ -3822,6 +3822,7 @@ function sqSaveQuote(text, style, original, settings, title) {
     sqSay('That quote is already saved');
     return false;
   }
+  var wasFull = sqItems.length >= SQ_MAX;
   var next = [{
     id: sqId(),
     text: clean,
@@ -3834,7 +3835,7 @@ function sqSaveQuote(text, style, original, settings, title) {
   sqItems = sqNormalise(next);
   var stored = sqWrite(sqItems);
   sqRender();
-  sqSay(stored ? 'Quote saved' : SQ_UNAVAILABLE);
+  sqSay(stored ? (wasFull ? 'Quote saved (oldest removed)' : 'Quote saved') : SQ_UNAVAILABLE);
   return true;
 }
 
@@ -5400,18 +5401,18 @@ function shareStyle() {
   return name === 'index' ? 'all' : (name || 'all');
 }
 
-function shareCopyText(text) {
+function shareCopyText(text, message) {
   var status = document.getElementById('copyStatus');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(function () {
-      if (status) status.textContent = 'Share link copied';
-    }).catch(function () { shareCopyFallback(text, status); });
+      if (status) status.textContent = message || 'Share link copied';
+    }).catch(function () { shareCopyFallback(text, status, message); });
   } else {
-    shareCopyFallback(text, status);
+    shareCopyFallback(text, status, message);
   }
 }
 
-function shareCopyFallback(text, status) {
+function shareCopyFallback(text, status, message) {
   var ta = document.createElement('textarea');
   ta.value = text;
   ta.style.position = 'fixed';
@@ -5420,7 +5421,7 @@ function shareCopyFallback(text, status) {
   ta.select();
   document.execCommand('copy');
   document.body.removeChild(ta);
-  if (status) status.textContent = 'Share link copied';
+  if (status) status.textContent = message || 'Share link copied';
 }
 
 function shareApply(data) {
@@ -5450,12 +5451,17 @@ function shareLink(btn) {
   var text = input ? input.value : '';
   var opts = getTransformOptions();
   var style = (btn && btn.getAttribute && btn.getAttribute('data-share')) || shareStyle();
+  var originalLength = text.length;
   var fragment = shareEncode(text, opts);
   // Trim the text (never the settings) until the hash fits in a browser URL.
   while (fragment.length > SHARE_MAX_HASH && text.length > 100) {
     text = text.slice(0, Math.floor(text.length * 0.8));
     fragment = shareEncode(text, opts);
   }
+  var sharedLength = Math.min(text.length, SHARE_MAX_TEXT);
+  var notice = sharedLength < originalLength
+    ? 'Share link copied (first ' + sharedLength + ' characters)'
+    : 'Share link copied';
   // A per-style button on the dashboard links to that style's own page. The
   // homepage is served at ".../" as well as ".../index.html".
   var path = location.pathname;
@@ -5466,7 +5472,7 @@ function shareLink(btn) {
   if (path !== location.pathname) {
     // The dashboard's per-style links point at another page. Copy the absolute
     // URL without leaving the dashboard — file:// rejects a cross-file push.
-    shareCopyText(new URL(target, location.href).href);
+    shareCopyText(new URL(target, location.href).href, notice);
     return fragment;
   }
   try {
@@ -5478,7 +5484,7 @@ function shareLink(btn) {
   } catch (e) {
     location.hash = fragment;
   }
-  shareCopyText(location.href);
+  shareCopyText(location.href, notice);
   return fragment;
 }
 

@@ -115,6 +115,47 @@ for (const pathname of ['/repo/', '/repo/index.html']) {
     : no(`per-style link from ${pathname} produced ${JSON.stringify(url)}`);
 }
 
+// A trimmed payload must say so, whether the cap is the plain-text one or the
+// longer URL-hash one (multi-byte characters hit it first).
+console.log('\ntruncation notice');
+const statusEl = { textContent: '' };
+const inputEl = { value: '' };
+Object.assign(ctx, {
+  navigator: { clipboard: { writeText: () => ({
+    then: (fn) => { fn(); return { catch: () => {} }; },
+  }) } },
+  document: {
+    getElementById: (id) => (id === 'input' ? inputEl : id === 'copyStatus' ? statusEl : null),
+  },
+  location: {
+    pathname: '/repo/shakespeare.html',
+    href: 'https://example.test/repo/shakespeare.html', search: '', hash: '',
+  },
+});
+const selfBtn = { getAttribute: () => 'shakespeare' };
+const longPlain = 'x'.repeat(SHARE_MAX_TEXT + 5);
+inputEl.value = longPlain;
+statusEl.textContent = '';
+shareLink(selfBtn);
+statusEl.textContent === `Share link copied (first ${SHARE_MAX_TEXT} characters)`
+  ? ok(`text cap reported: ${JSON.stringify(statusEl.textContent)}`)
+  : no(`text cap not reported: ${JSON.stringify(statusEl.textContent)}`);
+
+inputEl.value = '你'.repeat(SHARE_MAX_TEXT);
+statusEl.textContent = '';
+shareLink(selfBtn);
+const hashNotice = statusEl.textContent.match(/^Share link copied \(first (\d+) characters\)$/);
+hashNotice && Number(hashNotice[1]) < SHARE_MAX_TEXT
+  ? ok(`hash cap reported: ${JSON.stringify(statusEl.textContent)}`)
+  : no(`hash cap not reported: ${JSON.stringify(statusEl.textContent)}`);
+
+inputEl.value = 'short text';
+statusEl.textContent = '';
+shareLink(selfBtn);
+statusEl.textContent === 'Share link copied'
+  ? ok('untrimmed text keeps the plain message')
+  : no(`unexpected message: ${JSON.stringify(statusEl.textContent)}`);
+
 console.log(failures ? `\n${failures} share-link check(s) failed`
   : 'share links are wired into all seven pages');
 process.exit(failures ? 1 : 0);
