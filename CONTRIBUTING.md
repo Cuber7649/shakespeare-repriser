@@ -49,6 +49,5 @@ conventional-commit prefixes. Do not rewrite published history.
 
 ## License
 
-By contributing you agree that your contribution is licensed under the terms in
-[`LICENSE`](./LICENSE): free use, with credit and a link required for commercial
-use.
+By contributing you agree that your contribution is licensed under the MIT
+license in [`LICENSE`](./LICENSE).

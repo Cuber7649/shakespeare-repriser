@@ -166,7 +166,7 @@ shakespeare-repriser/
 ├── CONTENT_POLICY.md  # family-friendly rules and reviewed exceptions
 ├── WORDLISTS.md       # dictionary format and how to change an entry
 ├── ACCESSIBILITY.md   # what is tested, target level and known gaps
-├── LICENSE            # free use; credit + GitHub link required if commercial
+├── LICENSE            # MIT license
 ├── Screenshot.png
 └── tools/             # build + test tooling (not shipped to the browser)
 ```
@@ -237,11 +237,7 @@ saved quotes.
 
 ## License
 
-Free to use however you like. If you use it **commercially** — in a product,
-service, or anything you are paid for — give credit to the author on GitHub by
-linking to their profile, [github.com/Cuber7649](https://github.com/Cuber7649),
-and to this project,
-[github.com/Cuber7649/shakespeare-repriser](https://github.com/Cuber7649/shakespeare-repriser).
-Non-commercial use needs no attribution. The full terms are in
-[`LICENSE`](./LICENSE), matching the `"license": "SEE LICENSE IN LICENSE"`
-field in `package.json`.
+MIT licensed: free to use, including commercially, with no attribution
+required. The full terms are in [`LICENSE`](./LICENSE), and `package.json`
+declares `"license": "MIT"`. The bundled fonts are third-party and stay under
+their SIL Open Font License; see `fonts/OFL-*.txt`.

@@ -225,11 +225,10 @@ push` is printed by `node tools/prepush-check.mjs` after you commit.
 
 ## License
 
-`LICENSE` (also reflected in `package.json` as `"SEE LICENSE IN LICENSE"`):
-free use; commercial use requires crediting
-[github.com/Cuber7649](https://github.com/Cuber7649) and linking the project
-[github.com/Cuber7649/shakespeare-repriser](https://github.com/Cuber7649/shakespeare-repriser);
-non-commercial needs no attribution; AS-IS disclaimer. Do not relicense.
+`LICENSE` is MIT, also reflected in `package.json` as `"license": "MIT"`:
+free use including commercial, with the copyright and permission notice kept in
+copies; AS-IS disclaimer. The bundled fonts stay under their own SIL Open Font
+License. Relicensing is the owner's call, not an agent's.
 
 ## Where things live
 

@@ -2,7 +2,7 @@
   "name": "shakespeare-repriser",
   "private": true,
   "description": "Text Repriser Collection - static site with local build and test tooling",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
