@@ -218,8 +218,8 @@ There are no dependencies — `npm install` is never needed.
 ## Browser Support
 
 Tested in headless Chrome, with Edge as a fallback, on desktop and at mobile
-widths by the automated suite. Firefox (desktop) and Safari (iPhone) were also
-tested manually. No internet connection is needed: the display fonts ship with
+widths by the automated suite. Firefox, Safari and iOS have been tested manually.
+No internet connection is needed: the display fonts ship with
 the pages.
 
 ## Privacy
