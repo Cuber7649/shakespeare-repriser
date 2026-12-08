@@ -11,6 +11,8 @@ const STEPS = [
   // Fails fast (before the slow suite) when tools/ and the pasted copies in
   // the style pages have drifted: node tools/paste-shared.mjs repastes them.
   ['check-pasted', ['paste-shared.mjs', '--check']],
+  ['check-og', ['check-og.mjs']],
+  ['check-ponytail', ['check-ponytail.mjs']],
   ['build-icons', ['build-icons.mjs']],
   // Screenshot.png is deliberately NOT built here. It is maintained by hand from
   // a real browser, and tools/build-screenshot.mjs is an opt-in helper for

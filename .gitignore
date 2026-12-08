@@ -7,6 +7,8 @@ tools/.dashboard-modules.js
 tools/.edge-screenshot-profile/
 tools/.browser-journeys-profile/
 tools/.browser-journeys-downloads/
+tools/.og-images-profile/
+tools/.og-render.html
 # Legacy names left by crashes before the Chrome switch.
 tools/.edge-journeys-profile/
 tools/.edge-journeys-downloads/

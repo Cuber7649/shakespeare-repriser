@@ -7,7 +7,7 @@ Everything that generates or verifies the site. Zero dependencies: plain Node wi
 
 ```bash
 npm run build   # regenerate index.html from the six style pages
-npm test        # run the whole suite (33 steps, ~10 s)
+npm test        # run the whole suite (35 steps, ~10 s)
 ```
 
 `npm install` is never needed — there are no dependencies. Any individual script
@@ -19,6 +19,11 @@ also runs directly, e.g. `node tools/verify-dashboard.mjs`.
 | ------ | ------- |
 | `build-dashboard.mjs` | Regenerate `index.html` from the style pages |
 | `build-icons.mjs` | Regenerates the app icons and `manifest.json` |
+| `og-data.mjs` | Preview copy, fixed-seed engine output and the shared meta-block builder |
+| `build-og-meta.mjs` | Inserts the link-preview tags into the six style pages |
+| `build-og-images.mjs` | Draws the seven 1200x630 preview PNGs in headless Chrome; `--contact-sheet` adds an inspection sheet |
+| `check-og.mjs` | Gates preview tags, placement, URLs, image size/format, uniqueness and image-text policy |
+| `check-ponytail.mjs` | Fails on debt markers outside `tools/` |
 | `build-screenshot.mjs` | **Opt-in**: retake `Screenshot.png` via headless Edge. Never part of the suite — it overwrites a hand-maintained file |
 | `run-all.mjs` | Runs every step below in order; any non-zero exit fails |
 | `paste-shared.mjs` | Pastes the 16 shared blocks (nine JS, four CSS, three HTML) from this directory into the six style pages, then rebuilds `index.html`; `--check` verifies without writing and is what `npm test` and `prepush-check.mjs` run |

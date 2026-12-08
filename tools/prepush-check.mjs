@@ -61,6 +61,12 @@ const paste = spawnSync(process.execPath, ['tools/paste-shared.mjs', '--check'],
 paste.status === 0
   ? ok('shared blocks pasted into all six style pages')
   : no('style pages drifted from tools/ -- run: node tools/paste-shared.mjs');
+for (const [name, script] of [['link previews', 'check-og.mjs'],
+  ['ponytail markers', 'check-ponytail.mjs']]) {
+  const r = spawnSync(process.execPath, [`tools/${script}`], { encoding: 'utf8' });
+  const tail = ((r.stdout || '') + (r.stderr || '')).trim().split(/\r?\n/).filter(Boolean).pop();
+  r.status === 0 ? ok(`${name}: ${tail}`) : no(`${name}: ${tail || script} failed`);
+}
 // Everything npm test rebuilds must match HEAD, or the push would ship a
 // state the suite never ran on. Skipped outside a git checkout.
 const diff = spawnSync('git', ['diff', '--name-only', 'HEAD', '--', ...PAGES],

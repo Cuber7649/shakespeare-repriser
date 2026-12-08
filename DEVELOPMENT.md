@@ -8,7 +8,7 @@ style page directly from disk and it works.
 
 ```bash
 node --version        # 22+; the CDP harness uses the global WebSocket
-npm test              # 33 steps, about 10 seconds
+npm test              # 35 steps, about 10 seconds
 ```
 
 `npm test` runs `tools/run-all.mjs`, which lists the steps in order and ends with
@@ -147,6 +147,33 @@ import { loadPage } from './tools/harness.mjs';
 const page = loadPage('./shakespeare.html', 'shakespearify');
 console.log(page.transform('hello how are you today', 42));
 ```
+
+## Link previews
+
+`tools/og-data.mjs` owns the preview copy and the image text. The after text is
+not authored: it is the real engine's output for `DEMO` at a fixed seed, so the
+images, the `og:image:alt` text and the site cannot disagree.
+
+To regenerate:
+
+```bash
+node tools/build-og-meta.mjs          # tag blocks in the six style pages
+node tools/build-og-images.mjs        # og/<page>-v1.png (1200x630, under 200 KB)
+node tools/build-og-images.mjs --contact-sheet  # + og/contact-sheet-v1.png
+npm run build                         # dashboard tags come from og-data.mjs
+```
+
+Share-link text lives in the URL `#fragment`, which crawlers never see, so
+every preview is the generic per-page card — there is no way to show the shared
+quote in it. Chat apps, especially WhatsApp, cache previews for days: whenever
+an image changes, bump `VERSION` in `tools/og-data.mjs` (`-v1` to `-v2`),
+regenerate the images and tags, and update the `og/` entries in `sw.js`.
+`tools/check-og.mjs` gates tags, image size/format and the policy check;
+`tools/check-ponytail.mjs` keeps the debt markers inside `tools/`.
+
+CACHE_VERSION in `sw.js` is bumped **once per deploy**, as the very last change
+after the final build and test run — not after each edit. A fix made after the
+bump does not get a second bump unless it changes a cached file.
 
 ## Changing the engine
 

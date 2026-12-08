@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { html, scriptOf, extractDecl, extractFunction, between, browserSource, stripMediaQuery } from './page-source.mjs';
 import { STYLES as STYLE_DEFS } from './styles.mjs';
+import { metaBlock } from './og-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -287,8 +288,8 @@ const out = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+${metaBlock('index')}
 <title>Text Repriser Collection</title>
-<meta name="description" content="Rewrite modern English into ${STYLE_WORD} historical and literary styles, side by side.">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#2b2d42">
 <meta name="apple-mobile-web-app-capable" content="yes">

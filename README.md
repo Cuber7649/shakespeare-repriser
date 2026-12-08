@@ -155,6 +155,7 @@ shakespeare-repriser/
 ├── icon-round-512.png
 ├── icon.svg           # Scalable SVG favicon (generated)
 ├── fonts/             # Bundled Cinzel, Cormorant Garamond and Unifraktur woff2 + OFL licences
+├── og/                # Link-preview images, one per page (generated)
 ├── sw.js              # Offline cache (hand-written; bump CACHE_VERSION on deploy)
 ├── package.json       # build and test commands (no dependencies)
 ├── llms.txt           # agent-readable guide to the live site and its page API
@@ -205,7 +206,7 @@ change it:
 
 ```bash
 npm run build   # regenerate index.html from the six style pages
-npm test        # run the whole suite (33 steps, ~10 s)
+npm test        # run the whole suite (35 steps, ~10 s)
 ```
 
 `npm test` includes `paste-shared --check`, which fails the build the moment a
@@ -217,8 +218,9 @@ There are no dependencies — `npm install` is never needed.
 ## Browser Support
 
 Tested in headless Chrome, with Edge as a fallback, on desktop and at mobile
-widths by the automated suite. Firefox and Safari are not covered. No internet
-connection is needed: the display fonts ship with the pages.
+widths by the automated suite. Firefox (desktop) and Safari (iPhone) were also
+tested manually. No internet connection is needed: the display fonts ship with
+the pages.
 
 ## Privacy
 
