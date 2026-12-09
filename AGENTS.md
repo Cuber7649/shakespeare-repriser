@@ -8,8 +8,9 @@ calls, known open work, git conventions and a compressed history.
 ## What this is
 
 A collection of eight single-page web apps (dashboard + seven styles) that
-rewrite modern English into literary/historical styles. Everything runs
-client-side; zero dependencies; no build toolchain beyond plain Node scripts
+rewrite modern English into literary, historical and corporate styles.
+Everything runs client-side; zero dependencies; no build toolchain beyond
+plain Node scripts
 in `tools/`. Live on GitHub Pages.
 
 ## Architecture invariants

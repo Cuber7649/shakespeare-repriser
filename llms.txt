@@ -1,8 +1,9 @@
 # Text Repriser Collection
 
-> Seven style pages plus a dashboard, all client-side, that rewrite modern English into
-> literary and historical styles. No backend, no build step for visitors, no
-> dependencies. The live site is static and served by GitHub Pages.
+> Seven style pages plus a dashboard, all client-side, that rewrite modern
+> English into literary, historical and corporate styles. No backend, no
+> build step for visitors, no dependencies. The live site is static and
+> served by GitHub Pages.
 
 Live site: https://cuber7649.github.io/shakespeare-repriser/
 
