@@ -1,5 +1,5 @@
 // Static gate for the agent-facing surface: the llms.txt served by GitHub Pages,
-// the stable browser hooks in all seven pages, and the window.Repriser block.
+// the stable browser hooks in all eight pages, and the window.Repriser block.
 // Behaviour of the API itself is exercised in browser-journeys.mjs.
 //
 //   node tools/test-agent-surface.mjs

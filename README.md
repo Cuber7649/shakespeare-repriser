@@ -1,7 +1,7 @@
 # Text Repriser Collection
 
-A collection of single-page web apps that rewrite modern English into six
-literary and historical styles. Everything runs client-side in the
+A collection of single-page web apps that rewrite modern English into seven
+literary, historical and corporate styles. Everything runs client-side in the
 browser. Each page is fully self-contained (bundled word data, CSS, and
 JavaScript) with zero dependencies.
 
@@ -20,11 +20,12 @@ Hosted with GitHub Pages: **[Live site](https://cuber7649.github.io/shakespeare-
 | Chaucer | [Open](https://cuber7649.github.io/shakespeare-repriser/chaucer.html) |
 | Yoda | [Open](https://cuber7649.github.io/shakespeare-repriser/yoda.html) |
 | Norse | [Open](https://cuber7649.github.io/shakespeare-repriser/norse.html) |
+| Corporate | [Open](https://cuber7649.github.io/shakespeare-repriser/corporate.html) |
 
 The site is installable: browsers that support web apps will offer to install
 it from `manifest.json`, and iOS users can use Share → Add to Home Screen. Over
 secure contexts (https, or localhost for testing), a service worker caches all
-seven pages and the icons, so the app also opens offline. Opened as a local
+eight pages and the icons, so the app also opens offline. Opened as a local
 `file://` page, no service worker is registered.
 
 ## Styles
@@ -37,18 +38,21 @@ seven pages and the icons, so the app also opens offline. Opened as a local
 | `chaucer.html` | Middle English | "you are happy" → "Thou art blisful" |
 | `yoda.html` | Jedi Master speech | "you are brave" → "Brave, you are"; "I love the bright sun" → "The bright sun, I love" (object–subject–verb) |
 | `norse.html` | Vikings and Norse myth | "you are happy" → "Ye are merry" |
+| `corporate.html` | Corporate email-speak | "I think we should fix this problem later" → "It is my considered view that we should remediate this challenge going forward" |
 
 Yoda is deliberately conservative: it reorders a clear subject–verb–object or
 copular clause and leaves ordinary prose in its original order when the parser
-cannot be sure. The other five styles rewrite every sentence they can.
+cannot be sure. Corporate also leaves sentences it cannot safely rewrite —
+bare "do", "it's" and unclear auxiliary forms — in their original wording.
+The other five styles rewrite every sentence they can.
 
 ## Features
 
 - **Themed word replacement** — hundreds of verbs, adjectives, nouns, and phrases per style
 - **Sentence-level transforms** — e.g. "I want to" becomes "my heart hungereth to" (Norse) or "I be yearning to" (Pirate)
 - **Contraction handling** — e.g. "don't" becomes "thou dost nat" (Chaucer) or "ye do not" (Norse)
-- **Random quotations** — Shakespeare, Austen, the Hávamál, pirate sayings, and Jedi wisdom
-- **Themed insults** — e.g. "ye scurvy dog", "thou cherl", "you insufferable bounder"
+- **Random quotations** — Shakespeare, Austen, the Hávamál, pirate sayings, Jedi wisdom, and original corporate buzzword wisdom
+- **Themed insults** — e.g. "ye scurvy dog", "thou cherl", "you insufferable bounder"; Corporate uses family-friendly passive-aggressive phrases such as "per my last email" and "as previously mentioned"
 - **Dramatic asides and stage directions** — e.g. "[The longship sets sail.]"
 - **Metaphors and similes** — e.g. "as fierce as a berserker", "as wild as the open sea"
 - **Sentence inversion** — reordered syntax for emphasis
@@ -66,7 +70,7 @@ cannot be sure. The other five styles rewrite every sentence they can.
   seed in the URL fragment, so opening the link reproduces the run; the text is
   capped and the fragment never leaves the browser
 - **Style-switcher navigation** — move between styles from any page
-- **Side-by-side dashboard** — one input, all six styles at once, on `index.html`
+- **Side-by-side dashboard** — one input, all seven styles at once, on `index.html`
 - **Original/output comparison** — a Compare button beside every result opens
   a word-by-word diff of your input against the rewrite, lining the two up and
   marking what changed
@@ -140,13 +144,14 @@ No build step or installation is required — the pages run straight from
 
 ```text
 shakespeare-repriser/
-├── index.html         # Dashboard: all six styles side by side (generated)
+├── index.html         # Dashboard: all seven styles side by side (generated)
 ├── shakespeare.html   # Elizabethan style (original page)
 ├── pirate.html        # Pirate style
 ├── victorian.html     # Victorian style
 ├── chaucer.html       # Middle English style
 ├── yoda.html          # Yoda speech style
 ├── norse.html         # Norse style
+├── corporate.html     # Corporate email style
 ├── manifest.json      # Web app manifest, for installability
 ├── icon-180.png       # App icons (generated)
 ├── icon-192.png
@@ -177,7 +182,7 @@ directory with any static file server. There are no shared runtime files.
 Two files here are **generated** rather than hand-written:
 
 - **`index.html`** — the side-by-side dashboard. It is the one page that needs
-  every dictionary in a single file, so it is built from the six style pages by
+  every dictionary in a single file, so it is built from the seven style pages by
   copying each page's dictionaries, engine, helpers and transform function
   verbatim. That keeps this repository free of shared runtime files; the
   generator removes the duplication, and `verify-dashboard.mjs` compares the
@@ -200,13 +205,13 @@ change it:
 
 1. Edit the file under `tools/`, never its pasted copies inside the `.html`
    pages or `index.html`.
-2. Run `node tools/paste-shared.mjs` to repaste all six style pages and
+2. Run `node tools/paste-shared.mjs` to repaste all seven style pages and
    rebuild the dashboard.
 3. Run the suite before committing:
 
 ```bash
-npm run build   # regenerate index.html from the six style pages
-npm test        # run the whole suite (35 steps, ~10 s)
+npm run build   # regenerate index.html from the seven style pages
+npm test        # run the whole suite (36 steps, ~10 s)
 ```
 
 `npm test` includes `paste-shared --check`, which fails the build the moment a
@@ -228,7 +233,7 @@ Everything runs in your browser, on your device: there is no backend,
 account, analytics, or tracking of any kind. Saved quotes live in your
 browser's `localStorage` under `repriser.savedQuotes` and your transformation
 settings under `repriser.settings`, shared between this site's pages on the
-same origin (the dashboard and all six styles) and never sent anywhere. Share
+same origin (the dashboard and all seven styles) and never sent anywhere. Share
 links carry their payload in the URL fragment, which browsers never send to a
 server. The pages make no third-party network requests; fonts are bundled with
 the site.

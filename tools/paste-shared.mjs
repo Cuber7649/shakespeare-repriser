@@ -1,4 +1,4 @@
-// Paste the shared blocks from tools/ into the six style pages -- and check
+// Paste the shared blocks from tools/ into the seven style pages -- and check
 // them for drift.
 //
 //   node tools/paste-shared.mjs           repaste whatever drifted, then rebuild index.html

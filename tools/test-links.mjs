@@ -3,7 +3,7 @@
 // Nothing else in the suite checks this. A nav link to a page that was renamed,
 // or a manifest path with a typo, degrades quietly: the page still renders and
 // every other test still passes, because link rot is a 404 at runtime, not a
-// build error. Worth having now that the switcher has seven entries.
+// build error. Worth having now that the switcher has eight entries.
 //
 //   node tools/test-links.mjs
 

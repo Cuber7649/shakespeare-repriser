@@ -1,11 +1,11 @@
-// Gate for link-preview metadata and images on all seven pages.
+// Gate for link-preview metadata and images on all eight pages.
 //   node tools/check-og.mjs
 // Wired into npm test and tools/prepush-check.mjs.
 
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  ROOT, BASE, WIDTH, HEIGHT, PAGES, OUTPUTS, DEMO,
+  ROOT, BASE, WIDTH, HEIGHT, PAGES, OUTPUTS, DASH_OUTPUTS, DASH_DEMO, SAMPLES,
   imageName, imageType, imageUrl, pageUrl, imageText, metaBlock,
 } from './og-data.mjs';
 import {
@@ -45,7 +45,6 @@ function jpegSize(b) {
 
 const titles = new Map();
 const descriptions = new Map();
-const sw = read('sw.js');
 
 for (const p of PAGES) {
   console.log(`\n${p.file}`);
@@ -90,8 +89,11 @@ for (const p of PAGES) {
   if (meta.get('og:image:width') !== String(WIDTH)
     || meta.get('og:image:height') !== String(HEIGHT)) no('og:image dimensions are not 1200x630');
   const alt = meta.get('og:image:alt') || '';
-  const samples = p.id === 'index' ? PAGES.slice(1).map((s) => OUTPUTS[s.id]) : [OUTPUTS[p.id]];
-  if (!alt.includes(DEMO) || !samples.every((sample) => alt.includes(sample))) {
+  const before = p.id === 'index' ? DASH_DEMO : SAMPLES[p.id];
+  const samples = p.id === 'index'
+    ? PAGES.slice(1).map((s) => DASH_OUTPUTS[s.id])
+    : [OUTPUTS[p.id]];
+  if (!alt.includes(before) || !samples.every((sample) => alt.includes(sample))) {
     no('og:image:alt does not describe the before/after example');
   }
 
@@ -139,7 +141,6 @@ for (const p of PAGES) {
     || (isJpeg && meta.get('og:image:type') !== 'image/jpeg')) {
     no(`og:image:type does not match og/${file}`);
   }
-  if (!sw.includes(`'./og/${file}'`)) no(`sw.js cache list is missing ./og/${file}`);
   ok(`og/${file}: ${w}x${h}, ${(b.length / 1024).toFixed(1)} KB, ${imageType(p.id)}`);
 
   // The text drawn into the image uses the same policy as authored UI copy.

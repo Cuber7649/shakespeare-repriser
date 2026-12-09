@@ -18,7 +18,7 @@ roasts in each style page, and the decorative pools the engine inserts.
 
 ## Where it is enforced
 
-`tools/test-content.mjs` scans every quote and roast in all six style pages:
+`tools/test-content.mjs` scans every quote and roast in all seven style pages:
 
 - `PROFANITY` — common English profanity.
 - `EXPLICIT` — sexual and explicit terms.

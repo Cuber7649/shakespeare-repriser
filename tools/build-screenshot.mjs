@@ -35,10 +35,10 @@ if (!edge) {
   process.exit(0);
 }
 
-// A sentence that exercises the interesting rules in all six styles at once:
+// A sentence that exercises the interesting rules in all seven styles at once:
 // copulas, "very" hedges, verbs of meeting, possessives, "think", will+travel and
-// "tomorrow". Chosen so the grid shows six visibly different results rather than
-// six variations on the same word.
+// "tomorrow". Chosen so the grid shows seven visibly different results rather than
+// seven variations on the same word.
 const DEMO = "I am very happy to see you, my friend, and I think we will travel together tomorrow.";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -216,7 +216,7 @@ try {
   // mouse cursor. It is roughly 6px and shrinks to about 3px at README scale.
   // Left alone deliberately -- suppressing it is not worth more machinery.
 
-  // Full page, not just the viewport, so all six style cards are in frame.
+  // Full page, not just the viewport, so all seven style cards are in frame.
   const metrics = await client.send('Page.getLayoutMetrics');
   const size = metrics.cssContentSize || metrics.contentSize;
   const width = 1920;

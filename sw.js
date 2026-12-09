@@ -3,7 +3,7 @@
 // Bump CACHE_VERSION on every deploy that changes a cached file, or returning
 // visitors keep the previous version. Old shakespeare-repriser-* caches are
 // removed on activate.
-const CACHE_VERSION = 'shakespeare-repriser-v21';
+const CACHE_VERSION = 'shakespeare-repriser-v22';
 
 const ASSETS = [
   './',
@@ -14,6 +14,7 @@ const ASSETS = [
   './chaucer.html',
   './yoda.html',
   './norse.html',
+  './corporate.html',
   './manifest.json',
   './llms.txt',
   './fonts/cinzel-latin.woff2',
@@ -26,13 +27,6 @@ const ASSETS = [
   './icon-512.png',
   './icon-round-192.png',
   './icon-round-512.png',
-  './og/index-v1.png',
-  './og/shakespeare-v1.png',
-  './og/pirate-v1.png',
-  './og/victorian-v1.png',
-  './og/chaucer-v1.png',
-  './og/yoda-v1.png',
-  './og/norse-v1.png',
 ];
 
 self.addEventListener('install', (event) => {

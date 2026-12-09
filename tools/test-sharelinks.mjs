@@ -1,4 +1,4 @@
-// Shareable-link gate: the snippet is pasted into all seven pages, the payload
+// Shareable-link gate: the snippet is pasted into all eight pages, the payload
 // round-trips (including the text cap), and the fragment stays client-side.
 //   node tools/test-sharelinks.mjs
 
@@ -157,5 +157,5 @@ statusEl.textContent === 'Share link copied'
   : no(`unexpected message: ${JSON.stringify(statusEl.textContent)}`);
 
 console.log(failures ? `\n${failures} share-link check(s) failed`
-  : 'share links are wired into all seven pages');
+  : 'share links are wired into all eight pages');
 process.exit(failures ? 1 : 0);

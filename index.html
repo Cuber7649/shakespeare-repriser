@@ -4,22 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- OG:META:START -->
-<meta name="description" content="Type a sentence. See it rewritten in six literary styles, side by side.">
+<meta name="description" content="Type a sentence. See it rewritten in seven literary styles, side by side.">
 <link rel="canonical" href="https://cuber7649.github.io/shakespeare-repriser/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Text Repriser Collection">
-<meta property="og:title" content="Text Repriser Collection — Rewrite in Six Literary Styles">
-<meta property="og:description" content="Type a sentence. See it rewritten in six literary styles, side by side.">
+<meta property="og:title" content="Text Repriser Collection — Rewrite in Seven Literary Styles">
+<meta property="og:description" content="Type a sentence. See it rewritten in seven literary styles, side by side.">
 <meta property="og:url" content="https://cuber7649.github.io/shakespeare-repriser/">
-<meta property="og:image" content="https://cuber7649.github.io/shakespeare-repriser/og/index-v1.png">
+<meta property="og:image" content="https://cuber7649.github.io/shakespeare-repriser/og/index-v2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Six cards rewriting the plain sentence &quot;The old king is here.&quot; into Shakespeare (&quot;The ancient sovereign is here.&quot;), Pirate (&quot;The ancient captain be here.&quot;), Victorian (&quot;The venerable monarch is here.&quot;), Chaucer (&quot;The ancient kynge is here.&quot;), Yoda (&quot;Here, the ancient king is.&quot;), Norse (&quot;The ancient jarl is here.&quot;).">
+<meta property="og:image:alt" content="Seven cards rewriting the plain sentence &quot;I see you.&quot; into Shakespeare (&quot;I behold thee.&quot;), Pirate (&quot;I spy ye.&quot;), Victorian (&quot;I perceive one.&quot;), Chaucer (&quot;I seen thee.&quot;), Yoda (&quot;You, I see.&quot;), Norse (&quot;I behold ye.&quot;), Corporate (&quot;I see you.&quot;).">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Text Repriser Collection — Rewrite in Six Literary Styles">
-<meta name="twitter:description" content="Type a sentence. See it rewritten in six literary styles, side by side.">
-<meta name="twitter:image" content="https://cuber7649.github.io/shakespeare-repriser/og/index-v1.png">
+<meta name="twitter:title" content="Text Repriser Collection — Rewrite in Seven Literary Styles">
+<meta name="twitter:description" content="Type a sentence. See it rewritten in seven literary styles, side by side.">
+<meta name="twitter:image" content="https://cuber7649.github.io/shakespeare-repriser/og/index-v2.png">
 <!-- OG:META:END -->
 <title>Text Repriser Collection</title>
 <link rel="manifest" href="./manifest.json">
@@ -1315,13 +1315,14 @@
 <a href="./chaucer.html">Chaucer</a>
 <a href="./yoda.html">Yoda</a>
 <a href="./norse.html">Norse</a>
+<a href="./corporate.html">Corporate</a>
   </div>
 
 <div class="container" role="main">
   <header class="header">
     <span class="quill" aria-hidden="true">&#128396;</span>
     <h1>Text Repriser Collection</h1>
-    <p class="subtitle">Six styles, side by side</p>
+    <p class="subtitle">Seven styles, side by side</p>
   </header>
 
   <div class="divider">&#10045; Anno Domini MDLXIV &#10045;</div>
@@ -1496,6 +1497,27 @@
             <span aria-hidden="true">&#128190;</span> Save
           </button>
           <button class="btn-copy" id="compareBtn-norse" data-agent-action="compare" data-compare="out-norse" title="Compare Norse output" aria-label="Compare Norse output">
+            <span aria-hidden="true">&#8644;</span> Compare
+          </button>
+        </div>
+      </section>
+      <section class="mini">
+        <div class="mini-head">
+          <span class="mini-name"><span class="mini-icon" aria-hidden="true">&#128188;</span> Corporate</span>
+          <a class="mini-link" href="./corporate.html">Open page</a>
+        </div>
+        <div class="out" id="out-corporate"></div>
+        <div class="output-actions">
+          <button class="btn-copy" id="cardBtn-corporate" data-agent-action="card" data-card="corporate" title="Make Corporate card" aria-label="Make Corporate card">
+            <span aria-hidden="true">&#128204;</span> Make Card
+          </button>
+          <button class="btn-copy" id="copyBtn-corporate" data-agent-action="copy" data-copy="corporate" title="Copy Corporate output" aria-label="Copy Corporate output">
+            <span aria-hidden="true">&#128203;</span> Copy
+          </button>
+          <button class="btn-copy" id="saveBtn-corporate" data-agent-action="save" data-save="Corporate" data-save-target="out-corporate" title="Save Corporate quote" aria-label="Save Corporate quote">
+            <span aria-hidden="true">&#128190;</span> Save
+          </button>
+          <button class="btn-copy" id="compareBtn-corporate" data-agent-action="compare" data-compare="out-corporate" title="Compare Corporate output" aria-label="Compare Corporate output">
             <span aria-hidden="true">&#8644;</span> Compare
           </button>
         </div>
@@ -8870,6 +8892,473 @@ function norseify() {
     },
   };
 })();
+
+STYLES["corporate"] = (function () {
+const openings = [
+  "Hi team, hope this finds you well",
+  "Greetings, colleagues",
+  "Thanks for reaching out",
+  "Hope this note finds you well",
+];
+const midInsertions = [
+  "to align on next steps", "per our standing cadence", "at the earliest opportunity",
+  "within the agreed parameters", "for visibility",
+];
+const quotes = [
+  "Alignment is the currency of progress.",
+  "A roadmap without owners is merely a wish list.",
+  "Synergy is measured in shared calendars.",
+  "Circularity is the new velocity.",
+  "Clarity scales; ambiguity does not.",
+];
+const metaphors = [
+  "like a spreadsheet at quarter end", "as predictable as a Monday standup",
+  "like a deadline with no owner", "as tidy as a status meeting agenda",
+];
+const insults = [
+  "as previously mentioned", "per my last email", "circling back on this",
+  "as per the attached", "noted for the record",
+];
+const asides = [
+  "(aside: I appreciate the levity)", "(aside: noted with amusement)",
+  "(aside: this is now on my radar)",
+];
+const stageDirections = [
+  "[A calendar invite is sent.]", "[A ticket is created.]",
+  "[The thread is escalated.]",
+];
+const inversions = [];
+const alliterations = [
+  "process and priorities", "cadence and clarity", "scope and stakeholders",
+];
+const negatives = {};
+const pronouns = [];
+const pronounCase = null;
+const agreement = null;
+const verbForms = [
+  [/\buses\b/gi, "leverages"], [/\bused\b/gi, "leveraged"],
+  [/\busing\b/gi, "leveraging"],
+];
+const commonWords = [
+  [/\buse\b/gi, "leverage"], [/\bthink\b/gi, "align on"],
+  [/\bneed\b/gi, "require"], [/\bsend\b/gi, "circulate"],
+  [/\bmeet\b/gi, "convene"], [/\bagree\b/gi, "concur"],
+  [/\bdisagree\b/gi, "have a different perspective"],
+  [/\bslow\b/gi, "not optimally efficient"], [/\burgent\b/gi, "time-sensitive"],
+  [/\bdelete\b/gi, "decommission"], [/\bnew\b/gi, "novel"],
+  [/\bold\b/gi, "legacy"], [/\bcheap\b/gi, "cost-effective"],
+  [/\bexpensive\b/gi, "premium"], [/\bgood\b/gi, "best-in-class"],
+  [/\bbad\b/gi, "suboptimal"], [/\btry\b/gi, "explore"],
+  [/\bwait\b/gi, "hold for"], [/\bremember\b/gi, "retain in mind"],
+  [/\bforget\b/gi, "deprioritize"], [/\bstart\b/gi, "kick off"],
+  [/\bstop\b/gi, "sunset"], [/\bfinish\b/gi, "close the loop on"],
+  [/\bquick\b/gi, "agile"], [/\blong\b/gi, "extended"],
+  [/\beasy\b/gi, "low-friction"], [/\bhard\b/gi, "high-complexity"],
+  [/\blater\b/gi, "going forward"], [/\bsoon\b/gi, "in the near term"],
+  [/\bimportant\b/gi, "high-priority"], [/\bbig\b/gi, "enterprise-grade"],
+  [/\bfix\b/gi, "remediate"], [/\btell\b/gi, "communicate"],
+  [/\bproblem\b/gi, "challenge"], [/\bidea\b/gi, "opportunity"],
+  [/\bchange\b/gi, "pivot"], [/\btalk\b/gi, "sync up"],
+  [/\bhelp\b/gi, "support"], [/\bask\b/gi, "reach out to"],
+  [/\bbecause\b/gi, "given that"],
+];
+const verbs = [];
+const adjectives = [];
+const nouns = [];
+const contractions = [];
+const sentenceTransforms = [
+  ["I'll do it later", "I'll queue that for the next sprint"],
+  ["I'll do it", "I'll own that deliverable"],
+  ["Let's do it", "Let's socialize this with leadership"],
+  ["I want to", "I would like to"],
+  ["I need to", "There is a requirement to"],
+  ["I feel that", "My sense is that"],
+  ["I think", "It is my considered view that"],
+  ["I need", "I have a requirement for"],
+  ["I want", "I would like"],
+  ["I don't know", "I will need to check with the relevant stakeholder"],
+  ["I don't care", "I am not the right owner for this"],
+  ["I'm busy", "I am in a capacity-constrained period"],
+  ["I forgot", "I am not fully aligned on the timeline"],
+  ["I'm sorry", "I extend my sincere apologies"],
+  ["I'm angry", "I am experiencing a degree of frustration"],
+  ["I'm tired", "I am experiencing bandwidth fatigue"],
+  ["I'm late", "I am running behind on my deliverables"],
+  ["I'm confused", "I would appreciate some clarification"],
+  ["I'm excited", "I am energized by this opportunity"],
+  ["that's wrong", "That is not quite in line with our KPIs"],
+  ["that's a bad idea", "That is not scalable at this stage"],
+  ["no thanks", "I will pass, but I appreciate the offer"],
+  ["yes please", "Let us absolutely move forward with that"],
+  ["no way", "That is outside our risk appetite"],
+  ["whatever", "I will defer to your judgment"],
+  ["hi", "Hi team, hope this finds you well"],
+  ["thanks", "Thanks for the quick turnaround"],
+  ["bye", "Looking forward to your feedback"],
+  ["no", "Unfortunately, at this juncture"],
+  ["yes", "Absolutely, let's circle back"],
+  ["maybe", "Let's take this offline"],
+  ["lol", "I appreciate the levity"],
+  ["haha", "Noted with amusement"],
+  ["omg", "This is a critical situation"],
+  ["idk", "Pending further investigation"],
+  ["brb", "Stepping away, will re-engage shortly"],
+  ["lmao", "This has generated significant internal laughter"],
+  ["ok", "Acknowledged, no action required"],
+  ["cool", "a net positive"],
+  ["wow", "Impressive throughput"],
+];
+
+const _randomSeed = () => 0;
+
+let _rngState = (_randomSeed() * 0x100000000) >>> 0;
+
+function seedRandom(seed) {
+  _rngState = (seed >>> 0) || 0x9E3779B9;
+}
+
+function rand() {
+  _rngState = (_rngState + 0x6D2B79F5) >>> 0;
+  let t = _rngState;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+const pick = arr => arr[Math.floor(rand() * arr.length)];
+
+const chance = p => rand() < p;
+
+// ============================================================
+// REPLACEMENT ENGINE
+// ============================================================
+// One left-to-right pass with longest-match-wins, plus capitalisation
+// preservation so "Use" becomes "Leverage", not "leverage".
+
+const _WORD_CHAR = /[A-Za-z0-9_]/;
+const _TOKEN_CHAR = /[A-Za-z0-9_'’-]/;
+const _PURE_LITERAL = /^\\b([A-Za-z0-9_'’ \t-]+)\\b$/;
+let _ruleIndex = null;
+
+function addRule(buckets, phrase, rep, rank) {
+  const lower = phrase.toLowerCase();
+  const key = lower.split(/[ \t]/)[0];
+  if (!buckets.has(key)) buckets.set(key, []);
+  buckets.get(key).push({ lower, rep, rank });
+}
+
+function buildRuleIndex() {
+  const dicts = [
+    sentenceTransforms, contractions, negatives, pronouns,
+    verbForms, commonWords, verbs, adjectives, nouns,
+  ];
+  const buckets = new Map();
+  const fallbacks = [];
+  let rank = 0;
+  for (const dict of dicts) {
+    const pairs = Array.isArray(dict) ? dict : Object.entries(dict);
+    for (const [pat, rep] of pairs) {
+      if (typeof pat === 'string') {
+        addRule(buckets, pat, rep, rank++);
+      } else {
+        const m = _PURE_LITERAL.exec(pat.source);
+        if (m) addRule(buckets, m[1], rep, rank++);
+        else fallbacks.push({
+          re: new RegExp(pat.source, pat.flags.replace(/[gy]/g, '') + 'y'), rep,
+        });
+      }
+    }
+  }
+  for (const arr of buckets.values()) arr.sort((a, b) => b.lower.length - a.lower.length);
+  return { buckets, fallbacks };
+}
+
+function matchCase(source, rep) {
+  if (/^[A-Z]/.test(source) && /^[a-z]/.test(rep)) {
+    return rep.charAt(0).toUpperCase() + rep.slice(1);
+  }
+  if (/^[a-z]/.test(source) && /^[A-Z]/.test(rep) && !/^I\b|^I'/.test(rep)) {
+    return rep.charAt(0).toLowerCase() + rep.slice(1);
+  }
+  if (/^[A-Z]/.test(source) && source === source.toUpperCase() && /[A-Z]/.test(source)) {
+    return rep.toUpperCase();
+  }
+  return rep;
+}
+
+function replaceAll(text) {
+  if (!_ruleIndex) _ruleIndex = buildRuleIndex();
+  const lower = text.toLowerCase();
+  const n = text.length;
+  let out = '';
+  let i = 0;
+  while (i < n) {
+    let j = i;
+    while (j < n && _TOKEN_CHAR.test(text[j])) j++;
+    if (j === i) { out += text[i]; i++; continue; }
+    let best = null;
+    const bucket = _ruleIndex.buckets.get(lower.slice(i, j));
+    if (bucket) {
+      for (const rule of bucket) {
+        const end = i + rule.lower.length;
+        if (end > n || !lower.startsWith(rule.lower, i)) continue;
+        if (i > 0 && _WORD_CHAR.test(text[i - 1])) continue;
+        if (end < n && _WORD_CHAR.test(text[end])) continue;
+        if (!best || rule.lower.length > best.len) best = { len: rule.lower.length, rep: rule.rep };
+      }
+    }
+    if (!best) {
+      for (const fb of _ruleIndex.fallbacks) {
+        fb.re.lastIndex = i;
+        const hit = fb.re.exec(text);
+        if (hit && hit[0].length > 0 && (!best || hit[0].length > best.len)) {
+          best = { len: hit[0].length, rep: fb.rep };
+        }
+      }
+    }
+    if (best) {
+      out += matchCase(text.slice(i, i + best.len), best.rep);
+      i += best.len;
+    } else { out += text.slice(i, j); i = j; }
+  }
+  return out;
+}
+
+function fixPronounCase(text) { return text; }
+function fixAgreement(text) { return text; }
+function dedupeIntensity(text) { return text; }
+
+
+function maybeAddAlliteration(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.10)) return text;
+  const words = text.split(/\s+/);
+  if (words.length < 5) return text;
+  const idx = Math.floor(rand() * (words.length - 2)) + 1;
+  words.splice(idx, 0, pick(alliterations) + ',');
+  if (budget) budget.used = true;
+  return words.join(' ');
+}
+
+function maybeAddMetaphor(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.12)) return text;
+  const i = text.indexOf(',');
+  if (i < 0 || i > text.length - 8) return text;
+  if (budget) budget.used = true;
+  return text.slice(0, i + 1) + ' ' + pick(metaphors) + ',' + text.slice(i + 1);
+}
+
+function maybeInsertQuote(text) {
+  if (!chance(0.18)) return text;
+  return text + ' ' + pick(quotes);
+}
+
+function maybeInsertInsult(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.12)) return text;
+  const phrase = pick(insults);
+  const out = text.replace(/[.!?]+$/, '') + ' — ' + phrase + '.';
+  if (budget) budget.used = true;
+  return out;
+}
+
+function maybeAddAside(text) {
+  if (!chance(0.10)) return text;
+  return text + ' ' + pick(asides);
+}
+
+function maybeAddStageDirection(text) {
+  if (!chance(0.08)) return text;
+  return text + '\n' + pick(stageDirections);
+}
+
+function maybeInvert(text) {
+  if (!chance(0.16)) return text;
+  return 'As per our discussion, ' + text;
+}
+
+function maybeAddFiller(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.15)) return text;
+  const words = text.split(/\s+/);
+  if (words.length < 6) return text;
+  const i = Math.floor(rand() * (words.length - 2)) + 1;
+  words.splice(i, 0, pick(midInsertions) + ',');
+  if (budget) budget.used = true;
+  return words.join(' ');
+}
+
+function maybeAddParenthetical(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.08)) return text;
+  const words = text.split(/\s+/);
+  if (words.length < 6) return text;
+  const i = Math.floor(rand() * (words.length - 2)) + 1;
+  words.splice(i, 0, '(for visibility)', '');
+  if (budget) budget.used = true;
+  return words.filter(Boolean).join(' ');
+}
+
+function transformParagraph(para, opts) {
+  // A sentence with one of these shapes is left exactly as typed rather than
+  // risking ungrammatical output ("I do", "it's", bare auxiliaries).
+  const _UNSAFE = /^(?:i do\b|do\b|does\b|doing\b|used to\b|it\x27s\b|it is\b)/i;
+  const CLOSE = "Could you kindly advise on the above?";
+  const light = opts.intensity === 'light';
+  const dramatic = opts.intensity === 'dramatic';
+  const scale = light ? 0.5 : dramatic ? 1.5 : 1;
+  const sentences = para.match(/[^.!?]*[.!?]+|[^.!?]+/g) || [para];
+  const kept = [];
+  for (let s0 of sentences) {
+    let s = s0.trim();
+    if (!s) continue;
+    if (_UNSAFE.test(s)) { kept.push(s); continue; }
+    s = replaceAll(s);
+    const budget = { used: false };
+    if (!light) {
+      if (opts.invert) s = maybeInvert(s);
+      if (opts.metaphors) { s = maybeAddMetaphor(s, budget); s = maybeAddAlliteration(s, budget); }
+      s = maybeAddFiller(s, budget);
+      s = maybeAddParenthetical(s, budget);
+      s = maybeInsertInsult(s, budget);
+      if (s.indexOf('?') >= 0 && !s.endsWith(CLOSE)) s = s.replace(/\?\s*$/, '? ' + CLOSE);
+      s = s.replace(/!+/g, '.');
+      if (s.split(/\s+/).length <= 7 && !budget.used) {
+        s = 'Just a quick note to flag that ' + s;
+        budget.used = true;
+      }
+    }
+    if (opts.openings && chance(0.25 * scale) && !/^(?:Hi team|Greetings|Thanks for reaching|Hope this note)/i.test(s)) {
+      s = pick(openings) + ', ' + s;
+    }
+    kept.push(s);
+  }
+  return kept.join(' ');
+}
+
+function getTransformOptions() {
+  var defs = { intensity: 'balanced', openings: true, metaphors: true, asides: true, invert: true, seed: null };
+  if (typeof document === 'undefined' || !document.getElementById) return defs;
+  var intensityEl = document.getElementById('optIntensity');
+  var intensity = defs.intensity;
+  if (intensityEl) {
+    // The control is a slider whose stops are 0..2; the harness stubs and
+    // pre-slider saved state speak the plain names, so accept both. Kept
+    // inline: the dashboard's style modules extract this function alone.
+    var stops = ['light', 'balanced', 'dramatic'];
+    var v = intensityEl.value;
+    var n = parseInt(v, 10);
+    if (String(v).trim() === String(n) && n >= 0 && n < stops.length) intensity = stops[n];
+    else if (v === 'light' || v === 'dramatic') intensity = v;
+  }
+  function on(id, def) {
+    var el = document.getElementById(id);
+    return el ? el.checked !== false : def;
+  }
+  return {
+    intensity: intensity,
+    openings: on('optOpenings', defs.openings),
+    metaphors: on('optMetaphors', defs.metaphors),
+    asides: on('optAsides', defs.asides),
+    invert: on('optInvert', defs.invert),
+    seed: optSeedValue(),
+  };
+}
+
+function corporateChrome(text, opts) {
+  const SIGNATURE = "Alex Morgan | Senior Synergy Lead | alex.morgan@example.com";
+  const lines = [];
+  lines.push("Subject: Re: Re: Re: Strategic alignment follow-up");
+  lines.push("From: Alex Morgan <alex.morgan@example.com>");
+  lines.push("To: All stakeholders (please do not reply all)");
+  lines.push("CC: Relevant parties");
+  lines.push("Importance: High");
+
+  // Inserted once, after the first sentence, preserving every line break.
+  text = text.replace(/([.!?])([ \t\r\n]*)([A-Za-z])/,
+    (m, dot, ws, letter) => dot + ws + 'Per my last email,\n'
+      + (/^I$/.test(letter) ? letter : letter.toLowerCase()));
+
+  const injections = [
+    "I'll loop in the relevant stakeholders.",
+    "I'll create a Jira ticket for this.",
+    "Let's put a pin in this and revisit in Q1.",
+  ];
+  for (const line of injections) if (chance(0.6)) lines.push(line);
+
+  lines.push("Best regards,");
+  lines.push(SIGNATURE);
+  lines.push("Sent from my iPhone");
+  lines.push("Disclaimer: This message contains confidential information. If you are not the intended recipient, please notify the sender and delete it.");
+  lines.push("Disclaimer: The views expressed are my own and do not reflect those of the organisation.");
+
+  // Keep engine-authored chrome within the length budget, whatever the input.
+  const head = lines.slice(0, 5);
+  const rest = lines.slice(5);
+  const kept = head.slice();
+  let total = head.join("\n").length;
+  for (const line of rest) {
+    if (total + line.length + 1 > 600) continue;
+    kept.push(line);
+    total += line.length + 1;
+  }
+  return text + "\n\n" + kept.join("\n");
+}
+
+  const inputEl = { value: '' };
+  const outputEl = {
+    textContent: '', offsetWidth: 0,
+    classList: { remove() {}, add() {} },
+  };
+
+function corporify() {
+  let text = inputEl.value;
+  if (!text.trim()) {
+    outputEl.textContent = 'Please provide a brief for transformation.';
+    return;
+  }
+  const opts = getTransformOptions();
+  if (opts.seed !== null) seedRandom(opts.seed);
+  const dramatic = opts.intensity === 'dramatic';
+
+  const paragraphs = text.split(/\n{2,}/);
+  const out = [];
+  for (const para of paragraphs) {
+    const transformed = transformParagraph(para, opts);
+    if (transformed) out.push(transformed);
+  }
+  text = out.join('\n\n');
+
+  if (dramatic && opts.asides) text = corporateChrome(text, opts);
+  if (opts.asides) {
+    text = maybeInsertQuote(text);
+    text = maybeAddAside(text);
+    text = maybeAddStageDirection(text);
+  }
+
+  text = text.replace(/  +/g, ' ').replace(/\.+/g, '.');
+  outputEl.textContent = text;
+  outputEl.classList.remove('active');
+  void outputEl.offsetWidth;
+  outputEl.classList.add('active');
+}
+
+  return {
+    label: "Corporate",
+    href: "corporate.html",
+    icon: "&#128188;",
+    seed: seedRandom,
+    transform: function (text, seed) {
+      if (seed !== undefined) seedRandom(seed);
+      inputEl.value = text;
+      outputEl.textContent = '';
+      outputEl.classList.remove('active');
+      corporify();
+      return outputEl.textContent;
+    },
+  };
+})();
 // Quote card: strip stage business, lay out text, draw to canvas, export PNG.
 //
 // This file is the single source of truth. build-dashboard.mjs inlines it into
@@ -8924,6 +9413,7 @@ const CARD_THEMES = {
   chaucer:     { label: 'Chaucer',     from: '#f8f2e0', mid: '#f0e8d0', to: '#e8dec0' },
   yoda:        { label: 'Yoda',        from: '#e8f4e6', mid: '#d8ecd2', to: '#c8e2c2' },
   norse:       { label: 'Norse',       from: '#f0eaf8', mid: '#e4dcf0', to: '#d8d0e8' },
+  corporate:   { label: 'Corporate',   from: '#eef4fb', mid: '#dde8f4', to: '#cbd9ea' },
 };
 
 // User-selectable skins. Each is a full palette in the same visual family as
@@ -8984,6 +9474,9 @@ function stripStageBusiness(text) {
   return String(text)
     .replace(/(^|\n)[ \t]*\[[^\]]*\][ \t]*(?=\n|$)/g, '$1')
     .replace(/\(aside:[^)]*\)/gi, '')
+    // Corporate email chrome is authored aside text: it is added once around
+    // the whole message and never belongs on a quote card.
+    .replace(/(^|\n)[ \t]*(?:Subject:|From:|To:|CC:|Importance:|Per my last email,|Best regards,|Alex Morgan \||Sent from my iPhone|Disclaimer:|I'll loop in the relevant stakeholders\.|I'll create a Jira ticket for this\.|Let's put a pin in this and revisit in Q1\.)[^\n]*(?=\n|$)/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -9576,10 +10069,10 @@ function initCardUI(opts) {
 }
 
 // Saved quotes: a localStorage-backed list of saved transformations, shared by
-// the dashboard and the six style pages.
+// the dashboard and the seven style pages.
 //
 // The pages are standalone -- no shared runtime files -- so this file is pasted
-// VERBATIM into all seven of them. tools/test-savedquotes.mjs fails the build if
+// VERBATIM into all eight of them. tools/test-savedquotes.mjs fails the build if
 // any copy drifts: it compares against browserSource() of this file, so the
 // CommonJS tail below is the one part that never reaches a page.
 //
@@ -10183,7 +10676,7 @@ var savedQuotes = (typeof document !== 'undefined') ? initSavedQuotes() : null;
 // alongside its transformation.
 //
 // The pages are standalone -- no shared runtime files -- so this file is pasted
-// VERBATIM into all seven of them. tools/test-compare.mjs fails the build if
+// VERBATIM into all eight of them. tools/test-compare.mjs fails the build if
 // any copy drifts: it compares against browserSource() of this file, so the
 // CommonJS tail below is the one part that never reaches a page.
 //
@@ -10468,10 +10961,10 @@ function initCompareUI() {
 var compareUI = (typeof document !== 'undefined') ? initCompareUI() : null;
 
 // Transformation settings: intensity plus the optional-addition toggles, shared
-// by the six style pages and the dashboard.
+// by the seven style pages and the dashboard.
 //
 // The pages are standalone -- no shared runtime files -- so this file is pasted
-// VERBATIM into all seven of them. tools/test-settings.mjs fails the build if
+// VERBATIM into all eight of them. tools/test-settings.mjs fails the build if
 // any copy drifts: it compares against browserSource() of this file.
 //
 // getTransformOptions() is called by every page's main function to read the
@@ -10801,7 +11294,10 @@ function surpriseApply(inputEl, charCountEl, transformFn) {
 // Quick-sample chips: one click fills the input and runs the page's own
 // transform. They are deliberately short, family-friendly scenarios so a
 // first-time visitor can see a result without typing anything.
-const SURPRISE_SAMPLES = [
+var SURPRISE_SAMPLES = (typeof SURPRISE_SAMPLES_OVERRIDE !== 'undefined'
+  && SURPRISE_SAMPLES_OVERRIDE && SURPRISE_SAMPLES_OVERRIDE.length)
+  ? SURPRISE_SAMPLES_OVERRIDE
+  : [
   { id: 'layoff', label: 'Tech layoff email',
     text: 'I am writing to let you know that my position has been eliminated' },
   { id: 'breakup', label: 'Breakup text',
@@ -10868,7 +11364,7 @@ if (typeof location !== 'undefined' &&
 
 // Shareable links: encode the current text, style, settings and seed into the
 // URL hash. Fragments are never sent to a server, so the privacy story holds.
-// This is the ninth shared JS block, pasted into all seven standalone pages.
+// This is the ninth shared JS block, pasted into all eight standalone pages.
 // It also exposes window.Repriser, the browser API for agents driving a live
 // page; both use the same controls and transform button as a person would.
 
@@ -11057,7 +11553,7 @@ function addShareButton(host, style, id) {
 // Browser-driving agents can call window.Repriser from devtools or CDP on any
 // deployed page. It drives the same input, settings and transform button a
 // person uses, so there is no second engine or word list to keep in sync. Only
-// the six style ids are valid; the dashboard exposes all of them at once.
+// the seven style ids are valid; the dashboard exposes all of them at once.
 var REPRISER_AGENT_STYLES = [
   { id: 'shakespeare', label: 'Shakespeare' },
   { id: 'pirate', label: 'Pirate' },
@@ -11065,6 +11561,7 @@ var REPRISER_AGENT_STYLES = [
   { id: 'chaucer', label: 'Chaucer' },
   { id: 'yoda', label: 'Yoda' },
   { id: 'norse', label: 'Norse' },
+  { id: 'corporate', label: 'Corporate' },
 ];
 
 function repAgentPageStyle() {
@@ -11128,19 +11625,19 @@ function repAgentRun(text, seed, options) {
 }
 
 var Repriser = {
-  // The six supported style ids and their display labels.
+  // The seven supported style ids and their display labels.
   styles: function () {
     return REPRISER_AGENT_STYLES.slice();
   },
 
   // Transform on the current page. Always an object keyed by style id: one key
-  // on a style page, six on the dashboard.
+  // on a style page, seven on the dashboard.
   transform: function (text, seed, options) {
     return repAgentRun(text, seed, options);
   },
 
   // Transform one style. On a style page only its own id is available; on the
-  // dashboard any of the six works, because the transform button fills all six
+  // dashboard any of the seven works, because the transform button fills all seven
   // cards and this returns the requested one.
   transformStyle: function (id, text, seed, options) {
     var page = repAgentPageStyle();
@@ -11154,7 +11651,7 @@ var Repriser = {
     return out[id];
   },
 
-  // All six outputs at once. Intended for index.html; on a style page it
+  // All seven outputs at once. Intended for index.html; on a style page it
   // returns the one output that page owns.
   transformAll: function (text, seed, options) {
     return repAgentRun(text, seed, options);
@@ -11165,7 +11662,7 @@ if (typeof window !== 'undefined') window.Repriser = Repriser;
 
 
 (function () {
-  const ORDER = ["shakespeare","pirate","victorian","chaucer","yoda","norse"];
+  const ORDER = ["shakespeare","pirate","victorian","chaucer","yoda","norse","corporate"];
   const inputEl = document.getElementById('input');
   const charCountEl = document.getElementById('charCount');
   const statusEl = document.getElementById('dashStatus');

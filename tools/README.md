@@ -6,8 +6,8 @@ Everything that generates or verifies the site. Zero dependencies: plain Node wi
 ## Commands
 
 ```bash
-npm run build   # regenerate index.html from the six style pages
-npm test        # run the whole suite (35 steps, ~10 s)
+npm run build   # regenerate index.html from the seven style pages
+npm test        # run the whole suite (36 steps, ~10 s)
 ```
 
 `npm install` is never needed — there are no dependencies. Any individual script
@@ -20,13 +20,14 @@ also runs directly, e.g. `node tools/verify-dashboard.mjs`.
 | `build-dashboard.mjs` | Regenerate `index.html` from the style pages |
 | `build-icons.mjs` | Regenerates the app icons and `manifest.json` |
 | `og-data.mjs` | Preview copy, fixed-seed engine output and the shared meta-block builder |
-| `build-og-meta.mjs` | Inserts the link-preview tags into the six style pages |
-| `build-og-images.mjs` | Draws the seven 1200x630 preview PNGs in headless Chrome; `--contact-sheet` adds an inspection sheet |
+| `build-og-meta.mjs` | Inserts the link-preview tags into the seven style pages |
+| `build-og-images.mjs` | Draws the eight 1200x630 preview PNGs in headless Chrome; `--contact-sheet` adds an inspection sheet |
 | `check-og.mjs` | Gates preview tags, placement, URLs, image size/format, uniqueness and image-text policy |
 | `check-ponytail.mjs` | Fails on debt markers outside `tools/` |
+| `test-corporate.mjs` | Corporate golden outputs, chrome, length, safety, card stripping and content policy |
 | `build-screenshot.mjs` | **Opt-in**: retake `Screenshot.png` via headless Edge. Never part of the suite — it overwrites a hand-maintained file |
 | `run-all.mjs` | Runs every step below in order; any non-zero exit fails |
-| `paste-shared.mjs` | Pastes the 16 shared blocks (nine JS, four CSS, three HTML) from this directory into the six style pages, then rebuilds `index.html`; `--check` verifies without writing and is what `npm test` and `prepush-check.mjs` run |
+| `paste-shared.mjs` | Pastes the 16 shared blocks (nine JS, four CSS, three HTML) from this directory into the seven style pages, then rebuilds `index.html`; `--check` verifies without writing and is what `npm test` and `prepush-check.mjs` run |
 | `verify-dashboard.mjs` | Asserts the dashboard's output matches every style page |
 | `smoke-dashboard.mjs` | Loads `index.html` in a sandbox, exercises the UI, checks the quote card against a fake 2D context (runs at dpr 1, 2 and 3) |
 | `test-quotecard.mjs` | Strip patterns (inline bracketed text survives), layout maths, font shrinking, truncation warnings, named skins and default themes with WCAG contrast, backgrounds, alignment, the original-text band, export dimensions at dpr 1/2/3 |
@@ -39,7 +40,7 @@ also runs directly, e.g. `node tools/verify-dashboard.mjs`.
 | `test-engine.mjs` | Compares the single-pass engine against the old chain |
 | `test-content.mjs` | Family-friendly word lists with reviewed `ALLOWED` exemptions, no servitude roasts, no duplicates |
 | `test-grammar.mjs` | The shapes the flat tables can get wrong: pronoun case, agreement, doubled intensifiers, filler placement, stacked inserts, clause-crossing inversions |
-| `test-edgecases.mjs` | Empty, whitespace, punctuation, numbers, emoji, RTL, markup, bracket text, 10k characters and 5,000 words across all six styles |
+| `test-edgecases.mjs` | Empty, whitespace, punctuation, numbers, emoji, RTL, markup, bracket text, 10k characters and 5,000 words across all seven styles |
 | `test-budgets.mjs` | 100-word and 5,000-word transform timings, and page-size budgets |
 | `test-yoda.mjs` | Object/copular fronting, grammar gate, strict object guard, seeded seed-42 outputs |
 | `test-manifest.mjs` | Installability criteria, declared icon sizes vs real PNG bytes, opaque corners and maskable safe zone, launcher shortcuts (optional) |
@@ -47,7 +48,7 @@ also runs directly, e.g. `node tools/verify-dashboard.mjs`.
 | `test-sharelinks.mjs` | The share-link block pasted into all 7 pages, payload round-trip with text cap, fractional-seed rejection, and the client-only fragment |
 | `test-reproducible.mjs` | `index.html`, `manifest.json` and all five PNG icons rebuild byte-identically; text output is pure LF |
 | `test-links.mjs` | Every local href resolves; all pages share one switcher |
-| `test-agent-surface.mjs` | The `llms.txt` served by Pages, the stable `data-agent-action` hooks in all seven pages, and the `window.Repriser` API block |
+| `test-agent-surface.mjs` | The `llms.txt` served by Pages, the stable `data-agent-action` hooks in all eight pages, and the `window.Repriser` API block |
 | `check-css.mjs` | Brace balance, one `prefers-reduced-motion` block per file, real `<label for>` wiring |
 | `check-contrast.mjs` | Every text colour in the shared stylesheets and `DASH_CSS` meets WCAG AA against its gradient stops and alpha-blended fills |
 | `contrast.mjs` | Shared WCAG contrast maths (`srgb`, `lumOf`, `contrastRatio`, colour blending) used by `check-contrast.mjs` and `test-quotecard.mjs` |
@@ -63,13 +64,13 @@ also runs directly, e.g. `node tools/verify-dashboard.mjs`.
 | `styles.mjs` | Canonical style registry: ids, files, entries, labels, icons and derived shapes used by every generator and test |
 | `quotecard.js` | Quote card: strip, layout, draw, export. Inlined into `index.html` by the generator and loaded directly by the tests, so both run identical source |
 | `cardui.js` | Quote-card preview modal wiring including the skin/background/alignment/original options row, shared by the generator and the smoke test |
-| `cardpage.js` | Binds a style page's Make Card button to the modal; inlined into all six style pages |
+| `cardpage.js` | Binds a style page's Make Card button to the modal; inlined into all seven style pages |
 | `card-modal.html` / `card-modal.css` | The modal's markup (including the options row) and styles, inlined by the generator |
-| `savedquotes.js` / `savedquotes.html` / `savedquotes.css` | Saved quotes: logic, markup and styles pasted into all seven pages, so `test-savedquotes.mjs` has to find them unchanged |
-| `options.js` / `options.html` / `options.css` | Transformation settings (intensity, toggles and optional seed): logic, markup and styles pasted into all seven pages, so `test-settings.mjs` has to find them unchanged |
-| `compare.js` / `compare.css` | Original-vs-output comparison: LCS word diff and panel styles pasted into all seven pages, so `test-compare.mjs` has to find them unchanged |
-| `sw-register.js` | https-only service worker registration, pasted into all seven pages by `paste-shared.mjs` and inlined into `index.html` by the generator |
-| `sharelink.js` | Copy Link button, hash payload encode/decode and state restore; pasted into all seven pages |
+| `savedquotes.js` / `savedquotes.html` / `savedquotes.css` | Saved quotes: logic, markup and styles pasted into all eight pages, so `test-savedquotes.mjs` has to find them unchanged |
+| `options.js` / `options.html` / `options.css` | Transformation settings (intensity, toggles and optional seed): logic, markup and styles pasted into all eight pages, so `test-settings.mjs` has to find them unchanged |
+| `compare.js` / `compare.css` | Original-vs-output comparison: LCS word diff and panel styles pasted into all eight pages, so `test-compare.mjs` has to find them unchanged |
+| `sw-register.js` | https-only service worker registration, pasted into all eight pages by `paste-shared.mjs` and inlined into `index.html` by the generator |
+| `sharelink.js` | Copy Link button, hash payload encode/decode and state restore; pasted into all eight pages |
 | `snapshot.mjs` | Records transform output for a fixed corpus and seed set |
 | `compare.mjs` | Diffs two snapshots and censuses output defects |
 | `corpus.mjs` | The test inputs and seeds |
@@ -105,7 +106,7 @@ expected; the diff tells you whether it is proportionate.
 
 Never hand-edit these; the next build overwrites them:
 
-- **The pasted copies inside the six style pages** — every page carries
+- **The pasted copies inside the seven style pages** — every page carries
   verbatim copies of the shared `options*`, `savedquotes*`, `compare*`,
   `card-modal*` and `cardpage.js` files listed above. Edit the file here, then
   run `node tools/paste-shared.mjs` to repaste; `paste-shared.mjs --check`

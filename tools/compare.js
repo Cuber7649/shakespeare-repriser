@@ -2,7 +2,7 @@
 // alongside its transformation.
 //
 // The pages are standalone -- no shared runtime files -- so this file is pasted
-// VERBATIM into all seven of them. tools/test-compare.mjs fails the build if
+// VERBATIM into all eight of them. tools/test-compare.mjs fails the build if
 // any copy drifts: it compares against browserSource() of this file, so the
 // CommonJS tail below is the one part that never reaches a page.
 //

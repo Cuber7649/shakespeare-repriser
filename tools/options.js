@@ -1,8 +1,8 @@
 // Transformation settings: intensity plus the optional-addition toggles, shared
-// by the six style pages and the dashboard.
+// by the seven style pages and the dashboard.
 //
 // The pages are standalone -- no shared runtime files -- so this file is pasted
-// VERBATIM into all seven of them. tools/test-settings.mjs fails the build if
+// VERBATIM into all eight of them. tools/test-settings.mjs fails the build if
 // any copy drifts: it compares against browserSource() of this file.
 //
 // getTransformOptions() is called by every page's main function to read the

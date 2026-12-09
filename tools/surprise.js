@@ -144,7 +144,10 @@ function surpriseApply(inputEl, charCountEl, transformFn) {
 // Quick-sample chips: one click fills the input and runs the page's own
 // transform. They are deliberately short, family-friendly scenarios so a
 // first-time visitor can see a result without typing anything.
-const SURPRISE_SAMPLES = [
+var SURPRISE_SAMPLES = (typeof SURPRISE_SAMPLES_OVERRIDE !== 'undefined'
+  && SURPRISE_SAMPLES_OVERRIDE && SURPRISE_SAMPLES_OVERRIDE.length)
+  ? SURPRISE_SAMPLES_OVERRIDE
+  : [
   { id: 'layoff', label: 'Tech layoff email',
     text: 'I am writing to let you know that my position has been eliminated' },
   { id: 'breakup', label: 'Breakup text',

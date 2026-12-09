@@ -1,6 +1,6 @@
 # Text Repriser Collection
 
-> Six standalone, client-side web pages that rewrite modern English into
+> Seven style pages plus a dashboard, all client-side, that rewrite modern English into
 > literary and historical styles. No backend, no build step for visitors, no
 > dependencies. The live site is static and served by GitHub Pages.
 
@@ -8,13 +8,14 @@ Live site: https://cuber7649.github.io/shakespeare-repriser/
 
 ## Pages
 
-- index.html — dashboard: one input, all six styles at once
+- index.html — dashboard: one input, all seven styles at once
 - shakespeare.html — Elizabethan English
 - pirate.html — Golden Age of Piracy
 - victorian.html — Victorian English
 - chaucer.html — Middle English
 - yoda.html — Jedi Master speech (conservative word-order inversions)
 - norse.html — Vikings and Norse myth
+- corporate.html — Corporate email-speak
 
 Yoda deliberately leaves clauses it cannot parse safely in their original
 order. An unchanged result from `Repriser.transformStyle('yoda', ...)` is
@@ -28,7 +29,7 @@ engine to drift from the visible app.
 
 ```js
 Repriser.styles();
-// [{ id: 'shakespeare', label: 'Shakespeare' }, ... six entries]
+// [{ id: 'shakespeare', label: 'Shakespeare' }, ... seven entries]
 
 Repriser.transformStyle('shakespeare', 'how are you', 2);
 // "How dost thou fare" (possibly with a random aside; see Seed below)
@@ -37,7 +38,7 @@ Repriser.transformAll('how are you', 2);
 // { shakespeare: '...', pirate: '...', ... } on index.html
 
 Repriser.transform('how are you', 2, { intensity: 'light', asides: false });
-// object keyed by style id: one key on a style page, six on the dashboard
+// object keyed by style id: one key on a style page, seven on the dashboard
 ```
 
 Signatures:
@@ -45,7 +46,7 @@ Signatures:
 - `styles()` — array of `{ id, label }`.
 - `transform(text, seed?, options?)` — object keyed by style id.
 - `transformStyle(id, text, seed?, options?)` — one string. On a style page the
-  id must match that page; the dashboard accepts any of the six.
+  id must match that page; the dashboard accepts any of the seven.
 - `transformAll(text, seed?, options?)` — object with every available output.
 
 `seed` defaults to 1 for reproducibility; pass the same input, seed and options
@@ -73,12 +74,12 @@ dropped, but bracketed text written in the input is kept.
 
 ## Stable browser hooks
 
-All seven pages use the same `data-agent-action` attributes, so an agent does
+All eight pages use the same `data-agent-action` attributes, so an agent does
 not need to guess per-style button text:
 
 - `[data-agent-action="transform"]`, `"surprise"`, `"clear"` — one each.
 - `[data-agent-action="copy"]`, `"save"`, `"compare"`, `"card"` — one per
-  output on a style page, six on the dashboard.
+  output on a style page, seven on the dashboard.
 - `.surprise-sample[data-sample="layoff|breakup|grocery"]` — quick-sample chips
   that fill a ready-made scenario and transform it in one click.
 

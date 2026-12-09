@@ -7,7 +7,7 @@ calls, known open work, git conventions and a compressed history.
 
 ## What this is
 
-A collection of seven single-page web apps (dashboard + six styles) that
+A collection of eight single-page web apps (dashboard + seven styles) that
 rewrite modern English into literary/historical styles. Everything runs
 client-side; zero dependencies; no build toolchain beyond plain Node scripts
 in `tools/`. Live on GitHub Pages.
@@ -27,7 +27,7 @@ in `tools/`. Live on GitHub Pages.
    needs its page, switcher links, `quotecard.js` palette and `sw.js` cache
    entry — `test-links.mjs` and `test-serviceworker.mjs` gate the last three.
 2. **Never hand-edit generated files:**
-   - The pasted copies inside the six style pages.
+   - The pasted copies inside the seven style pages.
    - `index.html` — built from the style pages by `tools/build-dashboard.mjs`
      (`npm run build`); copies each page's dictionaries, engine, helpers and
      transform function verbatim so the dashboard cannot drift.
@@ -55,11 +55,12 @@ in `tools/`. Live on GitHub Pages.
    randomness must go through `rand()`, never `Math.random()` — one unseeded
    call voids the whole regression suite (`snapshot.mjs`/`compare.mjs`).
 6. **Line endings:** generated output (`index.html`, `manifest.json`) is pure
-   LF. The six style pages have mixed endings (~1088 CR bytes each from pasted
+   LF. The seven style pages have mixed endings (~1088 CR bytes each from pasted
    blocks) — when splicing, be byte-precise; the tools are LF. If you add a
    generator, normalise on write and add it to `test-reproducible.mjs`.
-7. **Design language:** parchment/medieval throughout; the six style pages
-   share one visual template. Existing animation names: `quillBob`, `floatA`,
+7. **Design language:** parchment/medieval throughout; the six original style
+   pages share one visual template. Corporate uses a cool corporate theme.
+   Existing animation names: `quillBob`, `floatA`,
    `floatB`, `cardIn`, `outputGlow`, `btnSparkle`.
 
 ## Workflow
@@ -68,7 +69,7 @@ in `tools/`. Live on GitHub Pages.
 # 1. Edit the source under tools/ (never a pasted copy or a generated file)
 # 2. Repaste shared blocks into all pages + rebuild the dashboard:
 node tools/paste-shared.mjs
-# 3. Run the full suite (35 steps, ~10 s):
+# 3. Run the full suite (36 steps, ~10 s):
 npm test
 # 4. Commit, then:
 node tools/prepush-check.mjs   # MUST run AFTER committing (staleness vs HEAD)
@@ -90,7 +91,8 @@ node tools/prepush-check.mjs   # MUST run AFTER committing (staleness vs HEAD)
   cascade of ~900 sequential whole-sentence regexes. It sits between banner
   comments (`// ============ REPLACEMENT ENGINE ============`) in each style
   page; `build-dashboard.mjs` extracts that block verbatim, so **if you change
-  the engine, change all six pages**.
+  the engine, change all six original pages**; Corporate has its own
+   case-preserving copy.
 - The RNG is seeded mulberry32: each page has `_randomSeed`, `_rngState`,
   `seedRandom(seed)`, `rand()`, `pick(arr)`, `chance(p)`. The dashboard
   derives a per-run seed from `Math.random()` and advances it per click, then
@@ -173,7 +175,7 @@ obvious from a diff and was settled deliberately:
   with injected fakes.
 - `check-a11y.mjs`, `check-css.mjs` — static audits (labels, focus-visible,
   reduced-motion, decorative icon spans, brace balance).
-- `test-grammar.mjs` — pattern gate over all six styles × corpus × seeds:
+- `test-grammar.mjs` — pattern gate over all seven styles × corpus × seeds:
   pronoun case, agreement, doubled intensifiers, filler placement, stacked
   inserts, clause-crossing inversions.
 - `test-edgecases.mjs`, `test-budgets.mjs` — edge inputs, timings and page-size
@@ -234,7 +236,7 @@ License. Relicensing is the owner's call, not an agent's.
 
 | Path | Role |
 | ---- | ---- |
-| `shakespeare.html`, `pirate.html`, `victorian.html`, `chaucer.html`, `yoda.html`, `norse.html` | The six style apps (standalone) |
+| `shakespeare.html`, `pirate.html`, `victorian.html`, `chaucer.html`, `yoda.html`, `norse.html`, `corporate.html` | The seven style apps (standalone) |
 | `index.html` | Dashboard (generated) |
 | `fonts/` | Bundled woff2 faces and OFL licences; no third-party font CDN |
 | `tools/` | All build + test scripts; shared-block sources; see `tools/README.md` |

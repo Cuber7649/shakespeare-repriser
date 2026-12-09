@@ -1,4 +1,4 @@
-// Static accessibility audit of the seven shipped pages. Complements
+// Static accessibility audit of the eight shipped pages. Complements
 // check-css.mjs (styles) with markup-level checks: language, landmarks,
 // label wiring, accessible names, dialog semantics and status regions.
 // This is an audit of the checks below, not a WCAG conformance claim.

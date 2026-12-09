@@ -52,7 +52,7 @@ for (const { id, file, entry } of STYLES) {
       checked++;
       if (expected !== got) {
         local++;
-        if (mismatch < 6) {
+        if (mismatch < 7) {
           console.log(`\nMISMATCH ${file} seed ${seed} input ${JSON.stringify(input)}`);
           console.log(`  page      : ${JSON.stringify(expected)}`);
           console.log(`  dashboard : ${JSON.stringify(got)}`);

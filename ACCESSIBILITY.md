@@ -6,7 +6,7 @@ or full WCAG audit has been run.
 
 ## What is checked automatically
 
-`tools/check-a11y.mjs` audits all seven shipped pages for:
+`tools/check-a11y.mjs` audits all eight shipped pages for:
 
 - a language declaration and a viewport meta tag
 - exactly one `h1`
@@ -36,7 +36,7 @@ or full WCAG audit has been run.
   the project ships with none. A one-off audit in a browser's accessibility
   tools is welcome, but not part of `npm test`.
 - **No screen-reader run.** Names, roles and live regions are checked
-  statically; actual announcements (especially the six dashboard outputs) have
+  statically; actual announcements (especially the seven dashboard outputs) have
   not been listened to.
 - **Contrast is measured for the shared styles, not for every page-local rule.**
   `tools/check-contrast.mjs` runs in `npm test` and checks each text colour in
@@ -49,7 +49,7 @@ or full WCAG audit has been run.
   browser journey checks sideways overflow, not text spacing at 200% zoom.
 - **Focus order is only covered on the main journey**, not every control.
 - **Dynamic output on the dashboard** has one status message rather than one
-  live region per style; announcing six results individually would be noisy.
+  live region per style; announcing seven results individually would be noisy.
 
 ## Conventions
 

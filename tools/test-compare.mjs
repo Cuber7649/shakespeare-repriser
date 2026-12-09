@@ -1,7 +1,7 @@
 // The can't-drift gate for the original/output comparison view.
 //
 // The pages are standalone, so tools/compare.js and tools/compare.css are
-// pasted into all seven of them by hand. This test is what makes that safe:
+// pasted into all eight of them by hand. This test is what makes that safe:
 // the pasted blocks must still match this file byte for byte, the markup the
 // blocks reach for must exist, and the diff itself must behave -- ordinary
 // replacements, insertions, deletions, reordered text, paragraph breaks,

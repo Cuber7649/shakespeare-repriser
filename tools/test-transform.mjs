@@ -1,4 +1,4 @@
-// Cross-style transform regression gate: exercises the six mains against the
+// Cross-style transform regression gate: exercises the seven mains against the
 // edge cases the brief calls out (empty, punctuation, contractions, possessives,
 // hyphenated, substring, proper nouns, multi-sentence, paragraphs, dialogue,
 // repeated words, cascades, seeded determinism, long input). Runs through each
@@ -57,7 +57,11 @@ for (const style of STYLES) {
 
   {
     const out = t('well, hello!');
-    if (out.includes('!')) ok('exclamation mark preserved');
+    if (style.id === 'corporate') {
+      // Corporate deliberately turns "!" into "." at every intensity.
+      out.includes('!') ? no(`exclamation kept: ${JSON.stringify(out)}`)
+        : ok('exclamation becomes a full stop');
+    } else if (out.includes('!')) ok('exclamation mark preserved');
     else no(`exclamation lost: ${JSON.stringify(out)}`);
   }
   {

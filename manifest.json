@@ -1,7 +1,7 @@
 {
   "name": "Text Repriser Collection",
   "short_name": "Repriser",
-  "description": "Rewrite modern English into six historical and literary styles: Shakespeare, Pirate, Victorian, Chaucer, Yoda and Norse.",
+  "description": "Rewrite modern English into seven styles: Shakespeare, Pirate, Victorian, Chaucer, Yoda, Norse and Corporate.",
   "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",

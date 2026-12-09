@@ -8,7 +8,7 @@ style page directly from disk and it works.
 
 ```bash
 node --version        # 22+; the CDP harness uses the global WebSocket
-npm test              # 35 steps, about 10 seconds
+npm test              # 36 steps, about 10 seconds
 ```
 
 `npm test` runs `tools/run-all.mjs`, which lists the steps in order and ends with
@@ -19,15 +19,15 @@ npm test              # 35 steps, about 10 seconds
 
 | Path | What it is |
 | ---- | ---------- |
-| `shakespeare.html`, `pirate.html`, `victorian.html`, `chaucer.html`, `yoda.html`, `norse.html` | Six standalone apps. Each owns its dictionaries, engine and UI. |
-| `index.html` | Dashboard, generated from the six pages. Never edit by hand. |
+| `shakespeare.html`, `pirate.html`, `victorian.html`, `chaucer.html`, `yoda.html`, `norse.html`, `corporate.html` | Seven standalone apps. Each owns its dictionaries, engine and UI. |
+| `index.html` | Dashboard, generated from the seven pages. Never edit by hand. |
 | `tools/` | Shared source blocks, generators and tests. |
 | `tools/options.{js,css,html}`, `savedquotes.*`, `compare.*`, `cardui.js`, `cardpage.js`, `quotecard.js`, `surprise.js`, `card-modal.*` | Shared UI logic, pasted verbatim into all pages. |
-| `tools/paste-shared.mjs` | Pastes those blocks into the six style pages. |
+| `tools/paste-shared.mjs` | Pastes those blocks into the seven style pages. |
 | `tools/build-dashboard.mjs` | Copies each page's engine into `index.html`. |
 | `tools/styles.mjs` | Canonical style registry (ids, files, entries, labels) used by the generators and tests. |
-| `tools/sharelink.js` | Copy Link button and hash payload; pasted into all seven pages. |
-| `tools/sw-register.js` | Service-worker registration snippet; pasted into all seven pages. |
+| `tools/sharelink.js` | Copy Link button and hash payload; pasted into all eight pages. |
+| `tools/sw-register.js` | Service-worker registration snippet; pasted into all eight pages. |
 
 ## The edit loop
 
@@ -99,11 +99,13 @@ are already in it.
    derive their arrays and maps from its exports, so this one edit replaces the
    old list of a dozen registries.
 4. **Add the manual entries** that still cannot be derived:
-   - the switcher links on all seven pages
+   - the switcher links on all eight pages
    - `CARD_THEMES` in `tools/quotecard.js`
    - the cache entry in `sw.js`
    - the Styles and Examples rows in `README.md`
    - representative inputs in `tools/corpus.mjs` if you want seed coverage
+   - a palette, title, description and fixed-seed sample in `tools/og-data.mjs`,
+     then regenerate the tags and images as described under Link previews
 5. **Run the suite.** `npm test` names every file that still does not know about
    the new style; `test-links.mjs` and `test-serviceworker.mjs` gate the
    switcher and cache entries.
@@ -111,6 +113,11 @@ are already in it.
 Most of the old repetition is gone: zero shared runtime files is still the
 design constraint, but the style list now lives in one place. `grep -ril "norse"
 tools/` is still useful for finding anything hand-written that was missed.
+
+Corporate follows Yoda's conservative rule: sentences with a bare "do", "it's"
+or an unclear auxiliary are left in their original wording rather than risking
+broken grammar. Its whole-text email chrome is added once per run, is gated by
+the Stage directions and asides toggle, and is stripped by the quote card.
 
 ## Edge-case contract
 
@@ -157,7 +164,7 @@ images, the `og:image:alt` text and the site cannot disagree.
 To regenerate:
 
 ```bash
-node tools/build-og-meta.mjs          # tag blocks in the six style pages
+node tools/build-og-meta.mjs          # tag blocks in the seven style pages
 node tools/build-og-images.mjs        # og/<page>-v1.png (1200x630, under 200 KB)
 node tools/build-og-images.mjs --contact-sheet  # + og/contact-sheet-v1.png
 npm run build                         # dashboard tags come from og-data.mjs
@@ -177,9 +184,10 @@ bump does not get a second bump unless it changes a cached file.
 
 ## Changing the engine
 
-The engine block is duplicated in all six pages by design; the dashboard
+The engine block is duplicated in the six original pages by design; Corporate
+   has its own case-preserving copy. The dashboard
 extracts it verbatim. Change every page (a small script is less error-prone than
-six hand edits), then run `paste-shared.mjs` and the suite. Review word-list
+seven hand edits), then run `paste-shared.mjs` and the suite. Review word-list
 changes with a snapshot diff:
 
 ```bash

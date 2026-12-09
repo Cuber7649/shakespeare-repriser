@@ -1,4 +1,4 @@
-// The can't-drift gate for the quote card on the six style pages.
+// The can't-drift gate for the quote card on the seven style pages.
 //
 // The pages are standalone, so tools/quotecard.js, tools/cardui.js and
 // tools/cardpage.js are pasted into all six of them by hand, exactly like the

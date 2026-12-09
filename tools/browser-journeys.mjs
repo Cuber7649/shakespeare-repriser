@@ -5,7 +5,7 @@
 //
 // Covers the core user journeys in a real browser:
 //   1. every style page transforms representative text
-//   2. the dashboard produces all six outputs
+//   2. the dashboard produces all seven outputs
 //   3. settings changes are respected by the next transform
 //   4. a quote saved on one page is still there on another
 //   5. search / filter / delete work on the saved list
@@ -288,7 +288,7 @@ try {
     if (!hasShare) fail(`${file}: Copy Link button was not created`);
   }
 
-  // --- 2. the dashboard produces all six outputs ---------------------------
+  // --- 2. the dashboard produces all seven outputs ---------------------------
   await goto('index.html');
   const dash = await evalJs(`(() => {
     const ta = document.getElementById('input');
@@ -693,7 +693,7 @@ try {
       seed: document.getElementById('optSeed').value,
     };
   })()`);
-  if (pageApi.styles !== 6) fail(`Repriser.styles() returned ${pageApi.styles}, expected 6`);
+  if (pageApi.styles !== 7) fail(`Repriser.styles() returned ${pageApi.styles}, expected 7`);
   else if (!pageApi.a || pageApi.a !== pageApi.b) {
     fail(`Repriser was not deterministic with a seed: ${JSON.stringify(pageApi.a)}`);
   } else if (pageApi.keys.length !== 1 || pageApi.keys[0] !== 'shakespeare') {
@@ -712,14 +712,14 @@ try {
       saves: document.querySelectorAll('[data-agent-action="save"]').length,
     };
   })()`);
-  const wanted = ['chaucer', 'norse', 'pirate', 'shakespeare', 'victorian', 'yoda'];
+  const wanted = ['chaucer', 'corporate', 'norse', 'pirate', 'shakespeare', 'victorian', 'yoda'];
   if (JSON.stringify(dashApi.keys) !== JSON.stringify(wanted)) {
     fail(`Repriser.transformAll keys wrong: ${JSON.stringify(dashApi.keys)}`);
   } else if (!dashApi.one || !dashApi.one.trim()) {
     fail('Repriser.transformStyle returned no output on the dashboard');
-  } else if (dashApi.saves !== 6) {
-    fail(`dashboard has ${dashApi.saves} save hooks, expected 6`);
-  } else pass('Repriser API drives all six dashboard styles through stable hooks');
+  } else if (dashApi.saves !== 7) {
+    fail(`dashboard has ${dashApi.saves} save hooks, expected 7`);
+  } else pass('Repriser API drives all seven dashboard styles through stable hooks');
 
   // --- 15. action bars wait for output -------------------------------------
   await goto('shakespeare.html');

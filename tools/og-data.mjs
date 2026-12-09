@@ -4,7 +4,7 @@
 // engine at a fixed seed, so the meta tags and the rendered images cannot
 // disagree with what the site actually produces.
 //
-//   og:{id}-v1.png / .jpg  -- bump VERSION when an image changes
+//   og:{id}-{version}.png -- bump a page's version when that image changes
 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,13 +19,15 @@ export const HEIGHT = 630;
 
 // Short, clearly different in every style, and family-friendly.
 export const DEMO = 'The old king is here.';
+export const DASH_DEMO = 'I see you.';
+const CORPORATE_DEMO = 'I think we should fix this problem later.';
 const SEED = 2;
 
 const SITE = 'Text Repriser Collection';
 // Also drawn into the dashboard image, so they are part of the text the
 // content-policy check sees.
 export const DASH_TITLE = SITE;
-export const DASH_SUBTITLE = 'One sentence, six literary styles';
+export const DASH_SUBTITLE = 'One sentence, seven literary styles';
 const PALETTES = {
   shakespeare: { bg: '#1a1209', accent: '#d4a056', muted: '#b8956a', face: 'Cinzel' },
   pirate: { bg: '#0a1210', accent: '#c47a2a', muted: '#6a8a7a', face: 'Cinzel' },
@@ -33,18 +35,24 @@ const PALETTES = {
   chaucer: { bg: '#1a1608', accent: '#baa040', muted: '#9a8a4a', face: 'UnifrakturMaguntia' },
   yoda: { bg: '#0a1408', accent: '#4ac44a', muted: '#5a8a5a', face: 'Cinzel' },
   norse: { bg: '#100c18', accent: '#7a5aba', muted: '#8679a0', face: 'Cinzel' },
+  corporate: { bg: '#0f1c2e', accent: '#6fb3e8', muted: '#8fb6d8', face: 'system-ui, sans-serif' },
   index: { bg: '#2b2d42', accent: '#d4a056', muted: '#b8956a', face: 'Cinzel' },
+};
+
+export const SAMPLES = {
+  ...Object.fromEntries(STYLES.map((s) => [s.id, DEMO])),
+  corporate: CORPORATE_DEMO,
 };
 
 export const PAGES = [
   {
-    id: 'index', file: DASHBOARD, label: SITE,
-    title: 'Text Repriser Collection — Rewrite in Six Literary Styles',
-    description: 'Type a sentence. See it rewritten in six literary styles, side by side.',
+    id: 'index', file: DASHBOARD, label: SITE, version: 'v2',
+    title: 'Text Repriser Collection — Rewrite in Seven Literary Styles',
+    description: 'Type a sentence. See it rewritten in seven literary styles, side by side.',
     palette: PALETTES.index, format: 'png',
   },
   ...STYLES.map((s) => ({
-    id: s.id, file: s.file, label: s.label,
+    id: s.id, file: s.file, label: s.label, version: VERSION,
     title: `${s.label} Text Repriser — Rewrite Your Words`,
     description: {
       shakespeare: 'Type anything. Get it back in Shakespearean English.',
@@ -53,6 +61,7 @@ export const PAGES = [
       chaucer: "Type anything. Get it back in Chaucer's Middle English.",
       yoda: 'Type anything. Hear it spoken back to you like Yoda.',
       norse: 'Type anything. Get it back in mythic Norse English.',
+      corporate: 'Type anything. Get it back in polished corporate email-speak.',
     }[s.id],
     palette: PALETTES[s.id], format: 'png',
   })),
@@ -60,30 +69,37 @@ export const PAGES = [
 
 export const BY_PAGE = Object.fromEntries(PAGES.map((p) => [p.id, p]));
 
-/** The six real, seeded engine outputs used by every preview image. */
-export const OUTPUTS = Object.fromEntries(STYLES.map((s) => [
-  s.id,
-  loadPage(join(ROOT, s.file), s.entry).transform(DEMO, SEED),
-]));
+function transform(id, text, intensity) {
+  const style = STYLES.find((s) => s.id === id);
+  const page = loadPage(join(ROOT, style.file), style.entry);
+  if (intensity === 'light') page.document.getElementById('optIntensity').value = '0';
+  return page.transform(text, SEED);
+}
 
-export const imageName = (id) => `${id}-${VERSION}.${BY_PAGE[id].format === 'png' ? 'png' : 'jpg'}`;
+/** Each style card's real, seeded before/after pair. */
+export const OUTPUTS = Object.fromEntries(STYLES.map((s) => [s.id, transform(s.id, SAMPLES[s.id])]));
+/** The same sentence rewritten by all seven styles at Light, for the dashboard image. */
+export const DASH_OUTPUTS = Object.fromEntries(
+  STYLES.map((s) => [s.id, transform(s.id, DASH_DEMO, 'light')]));
+
+export const imageName = (id) => `${id}-${BY_PAGE[id].version}.${BY_PAGE[id].format === 'png' ? 'png' : 'jpg'}`;
 export const imageType = (id) => BY_PAGE[id].format === 'png' ? 'image/png' : 'image/jpeg';
 export const imageUrl = (id) => BASE + 'og/' + imageName(id);
 export const pageUrl = (id) => BASE + (id === 'index' ? '' : `${id}.html`);
 
 export function imageText(id) {
   if (id === 'index') {
-    return [DASH_TITLE, `${DASH_SUBTITLE}: ${DEMO}`, ...STYLES.map((s) => OUTPUTS[s.id])].join('\n');
+    return [DASH_TITLE, `${DASH_SUBTITLE}: ${DASH_DEMO}`, ...STYLES.map((s) => DASH_OUTPUTS[s.id])].join('\n');
   }
-  return [BY_PAGE[id].label, DEMO, OUTPUTS[id]].join('\n');
+  return [BY_PAGE[id].label, SAMPLES[id], OUTPUTS[id]].join('\n');
 }
 
 function alt(id) {
   if (id === 'index') {
-    return `Six cards rewriting the plain sentence "${DEMO}" into ${STYLES.map((s) =>
-      `${s.label} ("${OUTPUTS[s.id]}")`).join(', ')}.`;
+    return `Seven cards rewriting the plain sentence "${DASH_DEMO}" into ${STYLES.map((s) =>
+      `${s.label} ("${DASH_OUTPUTS[s.id]}")`).join(', ')}.`;
   }
-  return `A ${BY_PAGE[id].label} preview card: the plain sentence "${DEMO}" above its rewrite "${OUTPUTS[id]}"`;
+  return `A ${BY_PAGE[id].label} preview card: the plain sentence "${SAMPLES[id]}" above its rewrite "${OUTPUTS[id]}"`;
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')

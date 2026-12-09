@@ -231,7 +231,7 @@ for (const id of skinIds) {
 pass('every skin keeps ink >= 4.5:1 and labelInk >= 3:1 against all three background stops');
 
 // The default 'auto' skin uses the style tints rather than a named palette, so
-// loop CARD_THEMES too. Otherwise six of the seven possible card backgrounds
+// loop CARD_THEMES too. Otherwise seven of the eight possible card backgrounds
 // would never be contrast-checked at all.
 for (const id of Object.keys(Q.CARD_THEMES)) {
   const skin = Q.resolveCardSkin(id, 'auto');

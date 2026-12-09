@@ -1,6 +1,6 @@
 // Shareable links: encode the current text, style, settings and seed into the
 // URL hash. Fragments are never sent to a server, so the privacy story holds.
-// This is the ninth shared JS block, pasted into all seven standalone pages.
+// This is the ninth shared JS block, pasted into all eight standalone pages.
 // It also exposes window.Repriser, the browser API for agents driving a live
 // page; both use the same controls and transform button as a person would.
 
@@ -189,7 +189,7 @@ function addShareButton(host, style, id) {
 // Browser-driving agents can call window.Repriser from devtools or CDP on any
 // deployed page. It drives the same input, settings and transform button a
 // person uses, so there is no second engine or word list to keep in sync. Only
-// the six style ids are valid; the dashboard exposes all of them at once.
+// the seven style ids are valid; the dashboard exposes all of them at once.
 var REPRISER_AGENT_STYLES = [
   { id: 'shakespeare', label: 'Shakespeare' },
   { id: 'pirate', label: 'Pirate' },
@@ -197,6 +197,7 @@ var REPRISER_AGENT_STYLES = [
   { id: 'chaucer', label: 'Chaucer' },
   { id: 'yoda', label: 'Yoda' },
   { id: 'norse', label: 'Norse' },
+  { id: 'corporate', label: 'Corporate' },
 ];
 
 function repAgentPageStyle() {
@@ -260,19 +261,19 @@ function repAgentRun(text, seed, options) {
 }
 
 var Repriser = {
-  // The six supported style ids and their display labels.
+  // The seven supported style ids and their display labels.
   styles: function () {
     return REPRISER_AGENT_STYLES.slice();
   },
 
   // Transform on the current page. Always an object keyed by style id: one key
-  // on a style page, six on the dashboard.
+  // on a style page, seven on the dashboard.
   transform: function (text, seed, options) {
     return repAgentRun(text, seed, options);
   },
 
   // Transform one style. On a style page only its own id is available; on the
-  // dashboard any of the six works, because the transform button fills all six
+  // dashboard any of the seven works, because the transform button fills all seven
   // cards and this returns the requested one.
   transformStyle: function (id, text, seed, options) {
     var page = repAgentPageStyle();
@@ -286,7 +287,7 @@ var Repriser = {
     return out[id];
   },
 
-  // All six outputs at once. Intended for index.html; on a style page it
+  // All seven outputs at once. Intended for index.html; on a style page it
   // returns the one output that page owns.
   transformAll: function (text, seed, options) {
     return repAgentRun(text, seed, options);

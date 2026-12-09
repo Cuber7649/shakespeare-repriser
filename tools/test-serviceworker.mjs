@@ -54,7 +54,7 @@ if (sw) {
     : ok(`cache manifest covers all ${ASSETS.length} pages and assets`);
 }
 
-// --- 2. the registration snippet, pasted into all seven pages -----------------
+// --- 2. the registration snippet, pasted into all eight pages -----------------
 console.log('\nregistration');
 
 let snippet;
@@ -79,5 +79,5 @@ if (snippet) {
 }
 
 console.log(failures ? `\n${failures} service-worker check(s) failed`
-  : '\nservice worker is wired into all seven pages');
+  : '\nservice worker is wired into all eight pages');
 process.exit(failures ? 1 : 0);

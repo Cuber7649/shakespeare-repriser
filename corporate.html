@@ -1,0 +1,4146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- OG:META:START -->
+<meta name="description" content="Type anything. Get it back in polished corporate email-speak.">
+<link rel="canonical" href="https://cuber7649.github.io/shakespeare-repriser/corporate.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Text Repriser Collection">
+<meta property="og:title" content="Corporate Text Repriser — Rewrite Your Words">
+<meta property="og:description" content="Type anything. Get it back in polished corporate email-speak.">
+<meta property="og:url" content="https://cuber7649.github.io/shakespeare-repriser/corporate.html">
+<meta property="og:image" content="https://cuber7649.github.io/shakespeare-repriser/og/corporate-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Corporate preview card: the plain sentence &quot;I think we should fix this problem later.&quot; above its rewrite &quot;It is my considered view that we should remediate this challenge going forward.&quot;">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Corporate Text Repriser — Rewrite Your Words">
+<meta name="twitter:description" content="Type anything. Get it back in polished corporate email-speak.">
+<meta name="twitter:image" content="https://cuber7649.github.io/shakespeare-repriser/og/corporate-v1.png">
+<!-- OG:META:END -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2b2d42">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Repriser">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icon-round-192.png" sizes="192x192" type="image/png">
+<link rel="alternate" type="text/plain" href="./llms.txt" title="Agent guide (llms.txt)">
+<title>Corporate Text Repriser</title>
+<style>
+  @font-face {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url('./fonts/cinzel-latin.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('./fonts/cormorant-garamond-latin.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-style: italic;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('./fonts/cormorant-garamond-italic-latin.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./fonts/unifrakturmaguntia-latin.woff2') format('woff2');
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    background: #0f1c2e;
+    color: #1b2e4b;
+    overflow-x: hidden;
+  }
+
+  /* Parchment background layers */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(255,220,160,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(200,160,100,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(180,140,80,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+  }
+
+  /* ====== HEADER ====== */
+  .header {
+    text-align: center;
+    padding: 24px 20px 18px;
+    position: relative;
+  }
+
+  .quill {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+    animation: quillBob 3s ease-in-out infinite;
+  }
+
+  @keyframes quillBob {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-6px) rotate(5deg); }
+  }
+
+  h1 {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: #4a90d9;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4), 0 0 30px rgba(212,160,86,0.15);
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #6d97bf;
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Decorative divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: #6a93bd;
+    font-size: 1rem;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #6585a5, transparent);
+  }
+
+  /* ====== INPUT CARD ====== */
+  .card {
+    background: linear-gradient(145deg, #eaf3fb, #deeaf6, #d4e2f0);
+    border: 2px solid #8fb6d8;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow:
+      0 4px 20px rgba(0,0,0,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.4),
+      inset 0 -1px 0 rgba(0,0,0,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6585a5, #6fb3e8, #6585a5);
+  }
+
+  .card-label {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #1c5a8a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .options-panel, .saved-quotes { background:#eaf3fb !important; border-color:#4a90d9 !important; }
+  .options-panel legend, .options-label, .options-intensity, .saved-quotes .card-label {
+    color:#1c5a8a !important; }
+  .btn-copy, .saved-quotes-action { background:#eaf3fb !important;
+    border-color:#4a90d9 !important; color:#1c5a8a !important; }
+  .options-check { color:#172b4d !important; }
+  .options-range { background:linear-gradient(90deg,#8fb6d8,#4a90d9) !important;
+    border-color:#4a90d9 !important; }
+  .options-range::-webkit-slider-thumb { background:#2b6ca8 !important;
+    border-color:#eaf3fb !important; }
+  .options-range::-moz-range-thumb { background:#2b6ca8 !important;
+    border-color:#eaf3fb !important; }
+  .options-range:focus-visible { outline-color:#2b6ca8 !important; }
+  .btn-row { gap:8px !important; }
+  .surprise-sample { background:#eaf3fb; color:#1c5a8a;
+    font-size:0.72rem !important; padding:4px 8px !important; }
+
+
+  .card-label .icon { font-size: 1.1rem; }
+
+  textarea {
+    width: 100%;
+    height: 150px;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    padding: 14px 16px;
+    border: 1.5px solid #8fb6d8;
+    border-radius: 8px;
+    background: rgba(234,243,251,0.85);
+    color: #1b2e4b;
+    resize: vertical;
+    overflow-wrap: break-word;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+  }
+
+  textarea:focus {
+    border-color: #4a90d9;
+    box-shadow: 0 0 0 3px rgba(212,160,86,0.2), 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  textarea::placeholder {
+    color: #5484b5;
+    font-style: italic;
+  }
+
+  .char-count {
+    text-align: right;
+    font-size: 0.8rem;
+    color: #8ea5bd;
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* ====== BUTTON ====== */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .surprise-samples {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .surprise-sample {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 0.7rem;
+    padding: 6px 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(212,160,86,0.5);
+    background: rgba(255,248,230,0.12);
+    color: #6fb3e8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .surprise-sample:hover {
+    background: rgba(212,160,86,0.2);
+    border-color: rgba(212,160,86,0.8);
+  }
+  .surprise-sample:focus-visible {
+    outline: 2px solid #6fb3e8;
+    outline-offset: 2px;
+  }
+
+  .btn {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(145deg, #6fb3e8, #5e9bd1);
+    color: #14243a;
+    box-shadow: 0 4px 16px rgba(180,120,40,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(145deg, #8ec2e8, #69a8dd);
+    box-shadow: 0 6px 24px rgba(180,120,40,0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(180,120,40,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #6d97bf;
+    border: 1.5px solid #6585a5;
+    padding: 14px 24px;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(184,149,106,0.1);
+    border-color: #6d97bf;
+  }
+
+  .btn .quill-icon {
+    display: inline-block;
+    margin-right: 6px;
+    transition: transform 0.3s;
+  }
+
+  .btn:hover .quill-icon {
+    transform: rotate(-15deg) scale(1.1);
+  }
+
+  /* Sparkle effect on button */
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: btnSparkle 4s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes btnSparkle {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ====== OUTPUT CARD ====== */
+  .output-card {
+    background: linear-gradient(145deg, #f2f8fd, #e6f0fa, #dce9f5);
+    border: 2px solid #8fb6d8;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    box-shadow:
+      0 4px 20px rgba(0,0,0,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.5),
+      inset 0 -1px 0 rgba(0,0,0,0.03);
+    overflow: hidden;
+  }
+
+  .output-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6585a5, #6fb3e8, #6585a5);
+  }
+
+  /* Corner decorations */
+  .output-card::after {
+    content: '';
+    position: absolute;
+    bottom: 8px; right: 8px;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at bottom right, rgba(212,160,86,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #output {
+    min-height: 120px;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    font-style: italic;
+    line-height: 1.8;
+    font-size: 1.2rem;
+    color: #1b2e4b;
+    position: relative;
+    z-index: 1;
+  }
+
+  #output:empty::before {
+    content: 'Your polished email will appear here.';
+    color: #4b6e93;
+    font-style: italic;
+  }
+
+  .output-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(196,162,101,0.3);
+  }
+  /* No actions until there is something to act on. */
+  .output-card:has(#output:empty) .output-actions {
+    display: none;
+  }
+
+  /* Available to assistive tech, not shown on screen. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .btn-copy {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 0.9rem;
+    padding: 10px 18px;
+    background: rgba(184,149,106,0.15);
+    border: 1px solid rgba(184,149,106,0.4);
+    border-radius: 6px;
+    color: #3f72a6;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-copy:hover {
+    background: rgba(184,149,106,0.25);
+    border-color: #6d97bf;
+  }
+
+  .btn-copy.copied {
+    background: rgba(80,160,80,0.15);
+    border-color: rgba(80,160,80,0.4);
+    color: #2f74ad;
+  }
+
+  /* ====== FOOTER ====== */
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(139,109,74,0.3);
+    color: #6a93bd;
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  .footer .quill-small { font-size: 1.2rem; margin: 0 4px; }
+
+  /* ====== FLOATING DECORATIONS ====== */
+  .float-quill {
+    position: fixed;
+    font-size: 2rem;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .float-quill:nth-child(1) { top: 10%; left: 5%; transform: rotate(-30deg); animation: floatA 8s ease-in-out infinite; }
+  .float-quill:nth-child(2) { top: 30%; right: 4%; transform: rotate(20deg); animation: floatB 10s ease-in-out infinite; }
+  .float-quill:nth-child(3) { bottom: 20%; left: 3%; transform: rotate(45deg); animation: floatA 12s ease-in-out infinite reverse; }
+  .float-quill:nth-child(4) { bottom: 10%; right: 6%; transform: rotate(-15deg); animation: floatB 9s ease-in-out infinite reverse; }
+
+  @keyframes floatA {
+    0%, 100% { transform: translateY(0) rotate(-30deg); }
+    50% { transform: translateY(-20px) rotate(-25deg); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translateY(0) rotate(20deg); }
+    50% { transform: translateY(15px) rotate(25deg); }
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 600px) {
+    .container { padding: 12px 14px 30px; }
+    h1 { font-size: 1.5rem; }
+    .subtitle { font-size: 1rem; }
+    .card, .output-card { padding: 16px; }
+    textarea { height: 120px; font-size: 1.05rem; }
+    #output { font-size: 1.05rem; }
+    .btn { padding: 12px 24px; font-size: 0.95rem; }
+    .btn-row { flex-direction: column; align-items: stretch; }
+  }
+
+  /* ====== ANIMATIONS ====== */
+  .card, .output-card {
+    animation: cardIn 0.6s ease-out both;
+  }
+  .output-card { animation-delay: 0.15s; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #output {
+    animation: none;
+  }
+
+  #output.active {
+    animation: outputGlow 0.5s ease-out;
+  }
+
+  @keyframes outputGlow {
+    0% { box-shadow: 0 0 0 0 rgba(212,160,86,0.4); }
+    50% { box-shadow: 0 0 20px 4px rgba(212,160,86,0.2); }
+    100% { box-shadow: none; }
+  }
+
+  /* ====== REDUCED MOTION ====== */
+  /* `animation: none` rather than a 0.01ms duration: cardIn uses fill-mode
+     `both`, so a short duration would still hold opacity 0 during its delay. */
+  @media (prefers-reduced-motion: reduce) {
+    .quill,
+    .float-quill,
+    .card,
+    .output-card,
+    .btn-primary::after,
+    #output.active,
+    #cardModal .modal-box {
+      animation: none !important;
+    }
+  }
+
+  /* Ink drip decoration on output card */
+  .ink-drip {
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 12px;
+    background: radial-gradient(ellipse at top, rgba(212,160,86,0.3), transparent);
+    border-radius: 0 0 50% 50%;
+  }
+
+  /* Style Switcher */
+  .style-switcher {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .style-switcher a {
+    padding: 6px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: 2px solid rgba(212,160,86,0.3);
+    background: rgba(255,248,230,0.08);
+    color: #6fb3e8;
+    transition: all 0.3s ease;
+  }
+  .style-switcher a:hover {
+    background: rgba(212,160,86,0.2);
+    border-color: rgba(212,160,86,0.6);
+    transform: translateY(-1px);
+  }
+  .style-switcher a.active {
+    background: #f7fafd;
+    border-color: #78a7cf;
+    color: #253b5c;
+    box-shadow: 0 0 8px rgba(212,160,86,0.3);
+  }
+  /* ====== QUOTE CARD MODAL ====== */
+  #cardModal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 14, 8, 0.82);
+  }
+  #cardModal[hidden] { display: none; }
+  .modal-box {
+    background: linear-gradient(145deg, #fdf6e3 0%, #f4e8cd 100%);
+    border: 2px solid rgba(196,162,101,0.7);
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    animation: cardModalIn 0.24s ease-out;
+  }
+  @keyframes cardModalIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  .modal-box h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    color: #3a2510;
+    margin: 0 0 4px;
+  }
+  .modal-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #7d5f33;
+    font-size: 0.9rem;
+    margin: 0 0 14px;
+  }
+  #cardPreview {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(196,162,101,0.5);
+    border-radius: 6px;
+    background: #f4e8cd;
+  }
+  .modal-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    background: rgba(196,162,101,0.14);
+    border: 1px solid rgba(196,162,101,0.35);
+    border-radius: 8px;
+  }
+  .modal-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #5c4530;
+  }
+  .modal-option select {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    padding: 3px 6px;
+    border: 1px solid rgba(154,120,70,0.55);
+    border-radius: 6px;
+    background: #fdf6e3;
+    color: #3a2510;
+  }
+  .modal-option-check input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex: none;
+    border-radius: 50%;
+    border: 1.5px solid #9a7846;
+    background: #fdf6e3;
+    cursor: pointer;
+    position: relative;
+  }
+  .modal-option-check input:checked {
+    background: #8b5a2b;
+    border-color: #8b5a2b;
+  }
+  .modal-option-check input:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid #fdf6e3;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .modal-option-check input:focus-visible {
+    outline: 2px solid #d4a056;
+    outline-offset: 2px;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+  .modal-actions .btn { padding: 10px 20px; font-size: 0.95rem; }
+  .modal-warn {
+    font-family: 'Cormorant Garamond', serif;
+    color: #a04a2a;
+    font-size: 0.9rem;
+    margin: 10px 0 0;
+  }
+  .modal-warn[hidden] { display: none; }
+
+  /* ====== TRANSFORMATION SETTINGS ====== */
+  .options-panel {
+    background: linear-gradient(145deg, #fdf6e3, #f6ecd2, #efe0bc);
+    border: 2px solid #c4a265;
+    border-radius: 12px;
+    padding: 16px 20px 14px;
+    margin: 0 0 18px;
+    box-shadow:
+      0 3px 14px rgba(0,0,0,0.18),
+      inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .options-panel > legend {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6b4f32;
+    background: #fdf6e3;
+    border: 1px solid #c4a265;
+    border-radius: 8px;
+    padding: 3px 10px 4px;
+  }
+  .options-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .options-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #5c4530;
+  }
+  .options-range {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 0 1 200px;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #e6d3a8, #c4a265);
+    border: 1px solid #c4a265;
+    cursor: pointer;
+  }
+  .options-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #8b6d4a;
+    border: 2px solid #fdf6e3;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    cursor: grab;
+  }
+  .options-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #8b6d4a;
+    border: 2px solid #fdf6e3;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    cursor: grab;
+  }
+  .options-range:focus-visible {
+    outline: 2px solid #d4a056;
+    outline-offset: 4px;
+  }
+  .options-intensity {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #5c4530;
+    min-width: 5.5em;
+  }
+  .options-seed {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: #5c4530;
+    background: #fdf6e3;
+    border: 1.5px solid #c4a265;
+    border-radius: 8px;
+    padding: 4px 10px;
+    width: 9em;
+  }
+  .options-seed:focus-visible {
+    outline: 2px solid #d4a056;
+    outline-offset: 2px;
+  }
+  .options-hint {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #745c43;
+  }
+  .options-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 12px;
+  }
+  .options-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: #5c4530;
+    cursor: pointer;
+    user-select: none;
+  }
+  .options-check input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex: none;
+    border-radius: 50%;
+    border: 1.5px solid #c4a265;
+    background: #fdf6e3;
+    cursor: pointer;
+    position: relative;
+  }
+  .options-check input:checked {
+    background: #8b6d4a;
+    border-color: #8b6d4a;
+  }
+  .options-check input:checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid #fdf6e3;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .options-check input:focus-visible {
+    outline: 2px solid #d4a056;
+    outline-offset: 2px;
+  }
+  .options-advanced {
+    margin: 0 0 12px;
+  }
+  .options-advanced summary {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #5c4530;
+    cursor: pointer;
+    padding: 2px 0;
+    list-style: none;
+  }
+  .options-advanced summary::-webkit-details-marker {
+    display: none;
+  }
+  .options-advanced summary::before {
+    content: '+ ';
+  }
+  .options-advanced[open] summary::before {
+    content: '\2212  ';
+  }
+  .options-advanced[open] summary {
+    margin-bottom: 10px;
+  }
+  .options-advanced summary:focus-visible {
+    outline: 2px solid #d4a056;
+    outline-offset: 2px;
+  }
+  .options-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid rgba(196,162,101,0.35);
+    padding-top: 10px;
+  }
+
+  /* ====== COMPARE ====== */
+  .cmp {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: rgba(255,252,245,0.75);
+    border: 1px solid rgba(196,162,101,0.45);
+    border-radius: 10px;
+  }
+
+  .cmp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* Side by side only where there is room: the full-width output cards on
+     wide screens. The dashboard's narrow mini cards always stack. */
+  @media (min-width: 720px) {
+    .output-card .cmp-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .cmp-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7d5f33;
+    margin-bottom: 6px;
+  }
+
+  .cmp-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: #3d2b1f;
+    overflow-wrap: break-word;
+  }
+
+  .cmp-para {
+    margin: 0 0 8px;
+  }
+
+  .cmp-para:last-child {
+    margin-bottom: 0;
+  }
+
+  .cmp-para-plain {
+    font-style: italic;
+    color: #6b5a44;
+  }
+
+  .cmp-text del {
+    background: rgba(160,60,60,0.14);
+    color: #7a3030;
+    text-decoration: none;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  .cmp-text ins {
+    background: rgba(60,120,60,0.16);
+    color: #2c5a2c;
+    text-decoration: underline;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  .cmp-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: #7d5f33;
+    margin: 10px 0 0;
+  }
+
+  /* ====== SAVED QUOTES ====== */
+  .saved-quotes {
+    background: linear-gradient(145deg, #fffcf5, #f8f0de, #f2e8ce);
+    border: 2px solid #c4a265;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 18px;
+    position: relative;
+    box-shadow:
+      0 4px 20px rgba(0,0,0,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+
+  .saved-quotes-empty {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #755f43;
+    margin: 4px 0 0;
+  }
+
+  .saved-quotes-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .saved-quotes-field {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    padding: 6px 10px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(184,149,106,0.45);
+    border-radius: 6px;
+    color: #3d2b1f;
+    min-width: 0;
+  }
+
+  .saved-quotes-field:focus {
+    outline: 2px solid #c4a265;
+    outline-offset: 1px;
+  }
+
+  .saved-quotes-field::placeholder {
+    color: #755f43;
+    font-style: italic;
+  }
+
+  .saved-quotes-title-field {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .saved-quotes-action {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    background: rgba(184,149,106,0.15);
+    border: 1px solid rgba(184,149,106,0.4);
+    border-radius: 6px;
+    color: #73593c;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .saved-quotes-action:hover {
+    background: rgba(138,106,58,0.18);
+    border-color: rgba(138,106,58,0.5);
+    color: #6b4f28;
+  }
+
+  .saved-quotes-action-danger:hover {
+    background: rgba(150,60,60,0.12);
+    border-color: rgba(150,60,60,0.45);
+    color: #8a3a3a;
+  }
+
+  .saved-quotes-list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+  }
+
+  .saved-quotes-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid rgba(196,162,101,0.3);
+  }
+
+  .saved-quotes-title {
+    flex-basis: 100%;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    color: #7d5f33;
+    margin: 0;
+  }
+
+  .saved-quotes-text {
+    flex: 1;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: #3d2b1f;
+    overflow-wrap: break-word;
+  }
+
+  .saved-quotes-style {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: #7d5f33;
+    white-space: nowrap;
+  }
+
+  .saved-quotes-row-actions {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .saved-quotes-use,
+  .saved-quotes-rerun,
+  .saved-quotes-del {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    padding: 5px 11px;
+    background: rgba(184,149,106,0.15);
+    border: 1px solid rgba(184,149,106,0.4);
+    border-radius: 6px;
+    color: #73593c;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .saved-quotes-use:hover {
+    background: rgba(60,120,60,0.12);
+    border-color: rgba(60,120,60,0.45);
+    color: #2f5a2f;
+  }
+
+  .saved-quotes-rerun:hover {
+    background: rgba(60,90,150,0.12);
+    border-color: rgba(60,90,150,0.45);
+    color: #3a4a8a;
+  }
+
+  .saved-quotes-del:hover {
+    background: rgba(150,60,60,0.12);
+    border-color: rgba(150,60,60,0.45);
+    color: #8a3a3a;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating decorative quills -->
+<div class="float-quill">&#128188;</div>
+<div class="float-quill">&#128188;</div>
+<div class="float-quill">&#128188;</div>
+<div class="float-quill">&#128188;</div>
+
+  <div class="style-switcher">
+    <a href="./index.html">All Styles</a>
+    <a href="./shakespeare.html">Shakespeare</a>
+    <a href="./pirate.html">Pirate</a>
+    <a href="./victorian.html">Victorian</a>
+    <a href="./chaucer.html">Chaucer</a>
+    <a href="./yoda.html">Yoda</a>
+    <a href="./norse.html">Norse</a>
+    <a href="./corporate.html" class="active">Corporate</a>
+  </div>
+
+<div class="container" role="main">
+  <header class="header">
+    <span class="quill" aria-hidden="true">&#128188;</span>
+    <h1>Corporate Text Repriser</h1>
+    <p class="subtitle">Clear, concise, and mysteriously longer</p>
+  </header>
+
+  <div class="divider">&#10045; Q3 FY2026 STRATEGIC SYNERGY &#10045;</div>
+
+  <div class="card">
+    <label class="card-label" for="input"><span class="icon" aria-hidden="true">&#9998;</span> Modern English</label>
+    <textarea id="input" placeholder="Type your message here..."></textarea>
+    <div class="char-count"><span id="charCount">0</span> characters inscribed</div>
+  </div>
+
+  <fieldset class="options-panel" id="optionsPanel">
+    <legend>Transformation settings</legend>
+    <div class="options-row">
+      <label class="options-label" for="optIntensity">Intensity</label>
+      <input type="range" id="optIntensity" class="options-range" min="0" max="2" step="1" value="1">
+      <span class="options-intensity" id="optIntensityValue">Balanced</span>
+    </div>
+    <div class="options-checks">
+      <label class="options-check"><input type="checkbox" id="optOpenings" checked> Opening phrases</label>
+      <label class="options-check"><input type="checkbox" id="optMetaphors" checked> Metaphors and similes</label>
+    </div>
+    <details class="options-advanced" id="optAdvanced">
+      <summary>Advanced settings</summary>
+      <div class="options-row">
+        <label class="options-label" for="optSeed">Seed</label>
+        <input type="text" id="optSeed" class="options-seed" inputmode="numeric" autocomplete="off" placeholder="Random" aria-describedby="optSeedHint">
+        <span class="options-hint" id="optSeedHint">Optional; the same seed replays a run</span>
+      </div>
+      <div class="options-checks">
+        <label class="options-check"><input type="checkbox" id="optAsides" checked> Stage directions and asides</label>
+        <label class="options-check"><input type="checkbox" id="optInvert" checked> Sentence inversion</label>
+      </div>
+    </details>
+    <div class="options-footer">
+      <button type="button" class="btn-copy" id="optResetBtn">Reset settings</button>
+      <span class="visually-hidden" id="optStatus" role="status"></span>
+    </div>
+  </fieldset>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" id="go" data-agent-action="transform" onclick="corporify()">
+      <span class="quill-icon" aria-hidden="true">&#128188;</span> Make it Corporate!
+    </button>
+    <button class="btn btn-secondary" id="surpriseBtn" data-agent-action="surprise" onclick="surpriseApply(inputEl, charCountEl, corporify)">
+      <span aria-hidden="true">&#127922;</span> Surprise Me!
+    </button>
+    <button class="btn btn-secondary" id="clearBtn" data-agent-action="clear" onclick="clearAll()">
+      Clear
+    </button>
+  </div>
+
+  <div class="output-card">
+    <div class="ink-drip"></div>
+    <div class="card-label"><span class="icon" aria-hidden="true">&#128214;</span> Corporate Output</div>
+    <div id="output" aria-live="polite" aria-atomic="true"></div>
+    <div class="output-actions">
+      <button class="btn-copy" data-agent-action="card" id="makeCardBtn" data-card="corporate">
+        <span aria-hidden="true">&#128204;</span> Make Card
+      </button>
+      <button class="btn-copy" data-agent-action="copy" onclick="copyOutput()" id="copyBtn">
+        <span aria-hidden="true">&#128203;</span> Copy to Clipboard
+      </button>
+      <button class="btn-copy" id="saveBtn" data-agent-action="save" data-save="Corporate" data-save-target="output">
+        <span aria-hidden="true">&#128190;</span> Save
+      </button>
+      <button class="btn-copy" id="compareBtn" data-agent-action="compare" data-compare="output">
+        <span aria-hidden="true">&#8644;</span> Compare
+      </button>
+      <span class="visually-hidden" id="copyStatus" role="status"></span>
+    </div>
+  </div>
+
+  <section class="saved-quotes" id="savedQuotes">
+  <div class="card-label"><span class="icon" aria-hidden="true">&#128218;</span> Saved Quotes</div>
+  <div class="saved-quotes-toolbar">
+    <label class="visually-hidden" for="sqSearch">Search saved quotes</label>
+    <input type="search" class="saved-quotes-field" id="sqSearch" placeholder="Search&hellip;" autocomplete="off">
+    <label class="visually-hidden" for="sqFilter">Filter by style</label>
+    <select class="saved-quotes-field" id="sqFilter">
+      <option value="">All styles</option>
+    </select>
+  </div>
+  <div class="saved-quotes-toolbar">
+    <label class="visually-hidden" for="sqTitle">Optional title for the next save</label>
+    <input type="text" class="saved-quotes-field saved-quotes-title-field" id="sqTitle" placeholder="Optional title&hellip;" maxlength="60" autocomplete="off">
+    <button type="button" class="saved-quotes-action" id="sqExport">Export</button>
+    <button type="button" class="saved-quotes-action" id="sqImportBtn">Import</button>
+    <input type="file" id="sqImport" accept="application/json,.json" class="visually-hidden" hidden>
+    <button type="button" class="saved-quotes-action saved-quotes-action-danger" id="sqClear">Clear all</button>
+  </div>
+  <p class="saved-quotes-empty" id="savedQuotesEmpty">Nothing saved yet.</p>
+  <ul class="saved-quotes-list" id="savedQuotesList"></ul>
+  <span class="visually-hidden" id="savedQuotesStatus" role="status"></span>
+</section>
+
+  <div class="footer">
+    <span class="quill-small" aria-hidden="true">&#128188;</span>
+    Crafted with clarity & alignment &middot; <a href="./llms.txt">Agent guide</a>
+    <span class="quill-small" aria-hidden="true">&#128188;</span>
+  </div>
+</div>
+
+<div id="cardModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <h2 id="cardModalTitle">Quote card</h2>
+    <p class="modal-note" id="cardModalNote">Preparing&hellip;</p>
+    <div class="modal-options">
+      <label class="modal-option" for="cardSkin">Skin
+        <select id="cardSkin">
+          <option value="auto">Page style</option>
+          <option value="parchment">Parchment</option>
+          <option value="midnight">Midnight</option>
+          <option value="verdant">Verdant</option>
+        </select>
+      </label>
+      <label class="modal-option" for="cardBackground">Background
+        <select id="cardBackground">
+          <option value="gradient">Lit parchment</option>
+          <option value="flat">Flat</option>
+          <option value="wash">Wash</option>
+        </select>
+      </label>
+      <label class="modal-option" for="cardAlign">Text
+        <select id="cardAlign">
+          <option value="left">Left</option>
+          <option value="center">Centered</option>
+          <option value="right">Right</option>
+        </select>
+      </label>
+      <label class="modal-option modal-option-check" for="cardOriginal">
+        <input type="checkbox" id="cardOriginal">
+        Show original text
+      </label>
+    </div>
+    <canvas id="cardPreview" width="1080" height="1350" role="img" aria-label="Preview of the generated quote card"></canvas>
+    <p class="modal-warn" id="cardModalWarn" hidden>Your text is too long for the card, so the end has been cut short.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="cardClose">Close</button>
+      <button class="btn btn-primary" id="cardDownload">Download PNG</button>
+    </div>
+  </div>
+</div>
+
+<span class="visually-hidden" id="cardStatus" role="status"></span>
+
+<script>
+// Character counter
+const inputEl = document.getElementById('input');
+const outputEl = document.getElementById('output');
+const charCountEl = document.getElementById('charCount');
+const copyStatusEl = document.getElementById('copyStatus');
+inputEl.addEventListener('input', () => {
+  charCountEl.textContent = inputEl.value.length;
+});
+
+// Ctrl+Enter hotkey
+inputEl.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key === 'Enter') {
+    e.preventDefault();
+    corporify();
+  }
+});
+
+
+// Clear function
+function clearAll() {
+  inputEl.value = '';
+  charCountEl.textContent = '0';
+  outputEl.textContent = '';
+  outputEl.classList.remove('active');
+}
+
+// Copy function
+function copyOutput() {
+  const text = outputEl.textContent;
+  if (!text) return;
+  const btn = document.getElementById('copyBtn');
+  function showCopied() {
+    btn.classList.add('copied');
+    btn.innerHTML = '<span aria-hidden="true">&#10003;</span> Copied!';
+    copyStatusEl.textContent = 'Copied to clipboard';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<span aria-hidden="true">&#128203;</span> Copy to Clipboard';
+      copyStatusEl.textContent = '';
+    }, 2000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showCopied();
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopied();
+  }
+}
+
+const _randomSeed = () => 0;
+let _rngState = (_randomSeed() * 0x100000000) >>> 0;
+
+function seedRandom(seed) {
+  _rngState = (seed >>> 0) || 0x9E3779B9;
+}
+
+function rand() {
+  _rngState = (_rngState + 0x6D2B79F5) >>> 0;
+  let t = _rngState;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+const pick = arr => arr[Math.floor(rand() * arr.length)];
+const chance = p => rand() < p;
+
+// ============================================================
+// VOCABULARY
+// ============================================================
+const openings = [
+  "Hi team, hope this finds you well",
+  "Greetings, colleagues",
+  "Thanks for reaching out",
+  "Hope this note finds you well",
+];
+const midInsertions = [
+  "to align on next steps", "per our standing cadence", "at the earliest opportunity",
+  "within the agreed parameters", "for visibility",
+];
+const quotes = [
+  "Alignment is the currency of progress.",
+  "A roadmap without owners is merely a wish list.",
+  "Synergy is measured in shared calendars.",
+  "Circularity is the new velocity.",
+  "Clarity scales; ambiguity does not.",
+];
+const metaphors = [
+  "like a spreadsheet at quarter end", "as predictable as a Monday standup",
+  "like a deadline with no owner", "as tidy as a status meeting agenda",
+];
+const insults = [
+  "as previously mentioned", "per my last email", "circling back on this",
+  "as per the attached", "noted for the record",
+];
+const asides = [
+  "(aside: I appreciate the levity)", "(aside: noted with amusement)",
+  "(aside: this is now on my radar)",
+];
+const stageDirections = [
+  "[A calendar invite is sent.]", "[A ticket is created.]",
+  "[The thread is escalated.]",
+];
+const inversions = [];
+const alliterations = [
+  "process and priorities", "cadence and clarity", "scope and stakeholders",
+];
+const negatives = {};
+const pronouns = [];
+const verbForms = [
+  [/\buses\b/gi, "leverages"], [/\bused\b/gi, "leveraged"],
+  [/\busing\b/gi, "leveraging"],
+];
+const commonWords = [
+  [/\buse\b/gi, "leverage"], [/\bthink\b/gi, "align on"],
+  [/\bneed\b/gi, "require"], [/\bsend\b/gi, "circulate"],
+  [/\bmeet\b/gi, "convene"], [/\bagree\b/gi, "concur"],
+  [/\bdisagree\b/gi, "have a different perspective"],
+  [/\bslow\b/gi, "not optimally efficient"], [/\burgent\b/gi, "time-sensitive"],
+  [/\bdelete\b/gi, "decommission"], [/\bnew\b/gi, "novel"],
+  [/\bold\b/gi, "legacy"], [/\bcheap\b/gi, "cost-effective"],
+  [/\bexpensive\b/gi, "premium"], [/\bgood\b/gi, "best-in-class"],
+  [/\bbad\b/gi, "suboptimal"], [/\btry\b/gi, "explore"],
+  [/\bwait\b/gi, "hold for"], [/\bremember\b/gi, "retain in mind"],
+  [/\bforget\b/gi, "deprioritize"], [/\bstart\b/gi, "kick off"],
+  [/\bstop\b/gi, "sunset"], [/\bfinish\b/gi, "close the loop on"],
+  [/\bquick\b/gi, "agile"], [/\blong\b/gi, "extended"],
+  [/\beasy\b/gi, "low-friction"], [/\bhard\b/gi, "high-complexity"],
+  [/\blater\b/gi, "going forward"], [/\bsoon\b/gi, "in the near term"],
+  [/\bimportant\b/gi, "high-priority"], [/\bbig\b/gi, "enterprise-grade"],
+  [/\bfix\b/gi, "remediate"], [/\btell\b/gi, "communicate"],
+  [/\bproblem\b/gi, "challenge"], [/\bidea\b/gi, "opportunity"],
+  [/\bchange\b/gi, "pivot"], [/\btalk\b/gi, "sync up"],
+  [/\bhelp\b/gi, "support"], [/\bask\b/gi, "reach out to"],
+  [/\bbecause\b/gi, "given that"],
+];
+const verbs = [];
+const adjectives = [];
+const nouns = [];
+const contractions = [];
+const sentenceTransforms = [
+  ["I'll do it later", "I'll queue that for the next sprint"],
+  ["I'll do it", "I'll own that deliverable"],
+  ["Let's do it", "Let's socialize this with leadership"],
+  ["I want to", "I would like to"],
+  ["I need to", "There is a requirement to"],
+  ["I feel that", "My sense is that"],
+  ["I think", "It is my considered view that"],
+  ["I need", "I have a requirement for"],
+  ["I want", "I would like"],
+  ["I don't know", "I will need to check with the relevant stakeholder"],
+  ["I don't care", "I am not the right owner for this"],
+  ["I'm busy", "I am in a capacity-constrained period"],
+  ["I forgot", "I am not fully aligned on the timeline"],
+  ["I'm sorry", "I extend my sincere apologies"],
+  ["I'm angry", "I am experiencing a degree of frustration"],
+  ["I'm tired", "I am experiencing bandwidth fatigue"],
+  ["I'm late", "I am running behind on my deliverables"],
+  ["I'm confused", "I would appreciate some clarification"],
+  ["I'm excited", "I am energized by this opportunity"],
+  ["that's wrong", "That is not quite in line with our KPIs"],
+  ["that's a bad idea", "That is not scalable at this stage"],
+  ["no thanks", "I will pass, but I appreciate the offer"],
+  ["yes please", "Let us absolutely move forward with that"],
+  ["no way", "That is outside our risk appetite"],
+  ["whatever", "I will defer to your judgment"],
+  ["hi", "Hi team, hope this finds you well"],
+  ["thanks", "Thanks for the quick turnaround"],
+  ["bye", "Looking forward to your feedback"],
+  ["no", "Unfortunately, at this juncture"],
+  ["yes", "Absolutely, let's circle back"],
+  ["maybe", "Let's take this offline"],
+  ["lol", "I appreciate the levity"],
+  ["haha", "Noted with amusement"],
+  ["omg", "This is a critical situation"],
+  ["idk", "Pending further investigation"],
+  ["brb", "Stepping away, will re-engage shortly"],
+  ["lmao", "This has generated significant internal laughter"],
+  ["ok", "Acknowledged, no action required"],
+  ["cool", "a net positive"],
+  ["wow", "Impressive throughput"],
+];
+const pronounCase = null;
+const agreement = null;
+
+function corporateChrome(text, opts) {
+  const SIGNATURE = "Alex Morgan | Senior Synergy Lead | alex.morgan@example.com";
+  const lines = [];
+  lines.push("Subject: Re: Re: Re: Strategic alignment follow-up");
+  lines.push("From: Alex Morgan <alex.morgan@example.com>");
+  lines.push("To: All stakeholders (please do not reply all)");
+  lines.push("CC: Relevant parties");
+  lines.push("Importance: High");
+
+  // Inserted once, after the first sentence, preserving every line break.
+  text = text.replace(/([.!?])([ \t\r\n]*)([A-Za-z])/,
+    (m, dot, ws, letter) => dot + ws + 'Per my last email,\n'
+      + (/^I$/.test(letter) ? letter : letter.toLowerCase()));
+
+  const injections = [
+    "I'll loop in the relevant stakeholders.",
+    "I'll create a Jira ticket for this.",
+    "Let's put a pin in this and revisit in Q1.",
+  ];
+  for (const line of injections) if (chance(0.6)) lines.push(line);
+
+  lines.push("Best regards,");
+  lines.push(SIGNATURE);
+  lines.push("Sent from my iPhone");
+  lines.push("Disclaimer: This message contains confidential information. If you are not the intended recipient, please notify the sender and delete it.");
+  lines.push("Disclaimer: The views expressed are my own and do not reflect those of the organisation.");
+
+  // Keep engine-authored chrome within the length budget, whatever the input.
+  const head = lines.slice(0, 5);
+  const rest = lines.slice(5);
+  const kept = head.slice();
+  let total = head.join("\n").length;
+  for (const line of rest) {
+    if (total + line.length + 1 > 600) continue;
+    kept.push(line);
+    total += line.length + 1;
+  }
+  return text + "\n\n" + kept.join("\n");
+}
+
+// ============================================================
+// REPLACEMENT ENGINE
+// ============================================================
+// One left-to-right pass with longest-match-wins, plus capitalisation
+// preservation so "Use" becomes "Leverage", not "leverage".
+
+const _WORD_CHAR = /[A-Za-z0-9_]/;
+const _TOKEN_CHAR = /[A-Za-z0-9_'’-]/;
+const _PURE_LITERAL = /^\\b([A-Za-z0-9_'’ \t-]+)\\b$/;
+let _ruleIndex = null;
+
+function addRule(buckets, phrase, rep, rank) {
+  const lower = phrase.toLowerCase();
+  const key = lower.split(/[ \t]/)[0];
+  if (!buckets.has(key)) buckets.set(key, []);
+  buckets.get(key).push({ lower, rep, rank });
+}
+
+function buildRuleIndex() {
+  const dicts = [
+    sentenceTransforms, contractions, negatives, pronouns,
+    verbForms, commonWords, verbs, adjectives, nouns,
+  ];
+  const buckets = new Map();
+  const fallbacks = [];
+  let rank = 0;
+  for (const dict of dicts) {
+    const pairs = Array.isArray(dict) ? dict : Object.entries(dict);
+    for (const [pat, rep] of pairs) {
+      if (typeof pat === 'string') {
+        addRule(buckets, pat, rep, rank++);
+      } else {
+        const m = _PURE_LITERAL.exec(pat.source);
+        if (m) addRule(buckets, m[1], rep, rank++);
+        else fallbacks.push({
+          re: new RegExp(pat.source, pat.flags.replace(/[gy]/g, '') + 'y'), rep,
+        });
+      }
+    }
+  }
+  for (const arr of buckets.values()) arr.sort((a, b) => b.lower.length - a.lower.length);
+  return { buckets, fallbacks };
+}
+
+function matchCase(source, rep) {
+  if (/^[A-Z]/.test(source) && /^[a-z]/.test(rep)) {
+    return rep.charAt(0).toUpperCase() + rep.slice(1);
+  }
+  if (/^[a-z]/.test(source) && /^[A-Z]/.test(rep) && !/^I\b|^I'/.test(rep)) {
+    return rep.charAt(0).toLowerCase() + rep.slice(1);
+  }
+  if (/^[A-Z]/.test(source) && source === source.toUpperCase() && /[A-Z]/.test(source)) {
+    return rep.toUpperCase();
+  }
+  return rep;
+}
+
+function replaceAll(text) {
+  if (!_ruleIndex) _ruleIndex = buildRuleIndex();
+  const lower = text.toLowerCase();
+  const n = text.length;
+  let out = '';
+  let i = 0;
+  while (i < n) {
+    let j = i;
+    while (j < n && _TOKEN_CHAR.test(text[j])) j++;
+    if (j === i) { out += text[i]; i++; continue; }
+    let best = null;
+    const bucket = _ruleIndex.buckets.get(lower.slice(i, j));
+    if (bucket) {
+      for (const rule of bucket) {
+        const end = i + rule.lower.length;
+        if (end > n || !lower.startsWith(rule.lower, i)) continue;
+        if (i > 0 && _WORD_CHAR.test(text[i - 1])) continue;
+        if (end < n && _WORD_CHAR.test(text[end])) continue;
+        if (!best || rule.lower.length > best.len) best = { len: rule.lower.length, rep: rule.rep };
+      }
+    }
+    if (!best) {
+      for (const fb of _ruleIndex.fallbacks) {
+        fb.re.lastIndex = i;
+        const hit = fb.re.exec(text);
+        if (hit && hit[0].length > 0 && (!best || hit[0].length > best.len)) {
+          best = { len: hit[0].length, rep: fb.rep };
+        }
+      }
+    }
+    if (best) {
+      out += matchCase(text.slice(i, i + best.len), best.rep);
+      i += best.len;
+    } else { out += text.slice(i, j); i = j; }
+  }
+  return out;
+}
+
+function fixPronounCase(text) { return text; }
+function fixAgreement(text) { return text; }
+function dedupeIntensity(text) { return text; }
+
+// ============================================================
+// HELPER: add a corporate analogy after a comma
+// ============================================================
+function maybeAddMetaphor(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.12)) return text;
+  const i = text.indexOf(',');
+  if (i < 0 || i > text.length - 8) return text;
+  if (budget) budget.used = true;
+  return text.slice(0, i + 1) + ' ' + pick(metaphors) + ',' + text.slice(i + 1);
+}
+
+// ============================================================
+// HELPER: alliteration-flavoured stakeholder pair
+// ============================================================
+function maybeAddAlliteration(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.10)) return text;
+  const words = text.split(/\s+/);
+  if (words.length < 5) return text;
+  const idx = Math.floor(rand() * (words.length - 2)) + 1;
+  words.splice(idx, 0, pick(alliterations) + ',');
+  if (budget) budget.used = true;
+  return words.join(' ');
+}
+
+// ============================================================
+// HELPER: insert a short buzzword quotation
+// ============================================================
+function maybeInsertQuote(text) {
+  if (!chance(0.18)) return text;
+  return text + ' ' + pick(quotes);
+}
+
+// ============================================================
+// HELPER: passive-aggressive aside
+// ============================================================
+function maybeInsertInsult(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.12)) return text;
+  const phrase = pick(insults);
+  const out = text.replace(/[.!?]+$/, '') + ' — ' + phrase + '.';
+  if (budget) budget.used = true;
+  return out;
+}
+
+// ============================================================
+// HELPER: inline aside
+// ============================================================
+function maybeAddAside(text) {
+  if (!chance(0.10)) return text;
+  return text + ' ' + pick(asides);
+}
+
+// ============================================================
+// HELPER: whole-line stage direction
+// ============================================================
+function maybeAddStageDirection(text) {
+  if (!chance(0.08)) return text;
+  return text + '\n' + pick(stageDirections);
+}
+
+// ============================================================
+// HELPER: "As per our discussion" fronting
+// ============================================================
+function maybeInvert(text) {
+  if (!chance(0.16)) return text;
+  return 'As per our discussion, ' + text;
+}
+
+// ============================================================
+// HELPER: mid-sentence insertion
+// ============================================================
+function maybeAddFiller(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.15)) return text;
+  const words = text.split(/\s+/);
+  if (words.length < 6) return text;
+  const i = Math.floor(rand() * (words.length - 2)) + 1;
+  words.splice(i, 0, pick(midInsertions) + ',');
+  if (budget) budget.used = true;
+  return words.join(' ');
+}
+
+// ============================================================
+// HELPER: parenthetical stakeholder note
+// ============================================================
+function maybeAddParenthetical(text, budget) {
+  if (budget && budget.used) return text;
+  if (!chance(0.08)) return text;
+  const words = text.split(/\s+/);
+  if (words.length < 6) return text;
+  const i = Math.floor(rand() * (words.length - 2)) + 1;
+  words.splice(i, 0, '(for visibility)', '');
+  if (budget) budget.used = true;
+  return words.filter(Boolean).join(' ');
+}
+
+// ============================================================
+// HELPER: transform one paragraph, sentence by sentence
+// ============================================================
+function transformParagraph(para, opts) {
+  // A sentence with one of these shapes is left exactly as typed rather than
+  // risking ungrammatical output ("I do", "it's", bare auxiliaries).
+  const _UNSAFE = /^(?:i do\b|do\b|does\b|doing\b|used to\b|it\x27s\b|it is\b)/i;
+  const CLOSE = "Could you kindly advise on the above?";
+  const light = opts.intensity === 'light';
+  const dramatic = opts.intensity === 'dramatic';
+  const scale = light ? 0.5 : dramatic ? 1.5 : 1;
+  const sentences = para.match(/[^.!?]*[.!?]+|[^.!?]+/g) || [para];
+  const kept = [];
+  for (let s0 of sentences) {
+    let s = s0.trim();
+    if (!s) continue;
+    if (_UNSAFE.test(s)) { kept.push(s); continue; }
+    s = replaceAll(s);
+    const budget = { used: false };
+    if (!light) {
+      if (opts.invert) s = maybeInvert(s);
+      if (opts.metaphors) { s = maybeAddMetaphor(s, budget); s = maybeAddAlliteration(s, budget); }
+      s = maybeAddFiller(s, budget);
+      s = maybeAddParenthetical(s, budget);
+      s = maybeInsertInsult(s, budget);
+      if (s.indexOf('?') >= 0 && !s.endsWith(CLOSE)) s = s.replace(/\?\s*$/, '? ' + CLOSE);
+      s = s.replace(/!+/g, '.');
+      if (s.split(/\s+/).length <= 7 && !budget.used) {
+        s = 'Just a quick note to flag that ' + s;
+        budget.used = true;
+      }
+    }
+    if (opts.openings && chance(0.25 * scale) && !/^(?:Hi team|Greetings|Thanks for reaching|Hope this note)/i.test(s)) {
+      s = pick(openings) + ', ' + s;
+    }
+    kept.push(s);
+  }
+  return kept.join(' ');
+}
+
+// ============================================================
+// MAIN FUNCTION
+// ============================================================
+function corporify() {
+  let text = inputEl.value;
+  if (!text.trim()) {
+    outputEl.textContent = 'Please provide a brief for transformation.';
+    return;
+  }
+  const opts = getTransformOptions();
+  if (opts.seed !== null) seedRandom(opts.seed);
+  const dramatic = opts.intensity === 'dramatic';
+
+  const paragraphs = text.split(/\n{2,}/);
+  const out = [];
+  for (const para of paragraphs) {
+    const transformed = transformParagraph(para, opts);
+    if (transformed) out.push(transformed);
+  }
+  text = out.join('\n\n');
+
+  if (dramatic && opts.asides) text = corporateChrome(text, opts);
+  if (opts.asides) {
+    text = maybeInsertQuote(text);
+    text = maybeAddAside(text);
+    text = maybeAddStageDirection(text);
+  }
+
+  text = text.replace(/  +/g, ' ').replace(/\.+/g, '.');
+  outputEl.textContent = text;
+  outputEl.classList.remove('active');
+  void outputEl.offsetWidth;
+  outputEl.classList.add('active');
+}
+
+// Quick-sample chips for this style; the shared surprise block uses the
+// override when it is present.
+var SURPRISE_SAMPLES_OVERRIDE = [
+  { id: 'meeting', label: "Can't make the meeting",
+    text: "I can't make the meeting" },
+  { id: 'problem', label: 'Plan has a problem',
+    text: 'This plan has a problem' },
+  { id: 'tomorrow', label: 'Sending it tomorrow',
+    text: 'I will send it tomorrow' },
+];
+
+// Transformation settings: intensity plus the optional-addition toggles, shared
+// by the seven style pages and the dashboard.
+//
+// The pages are standalone -- no shared runtime files -- so this file is pasted
+// VERBATIM into all eight of them. tools/test-settings.mjs fails the build if
+// any copy drifts: it compares against browserSource() of this file.
+//
+// getTransformOptions() is called by every page's main function to read the
+// current controls. It is self-contained on purpose: it guards against a
+// missing document so the generated dashboard can extract it into each style
+// module's IIFE and still run headless (tools/verify-dashboard.mjs gives the
+// modules no DOM at all). When the controls are absent it returns the defaults,
+// and the defaults reproduce the engine's original behaviour exactly -- balanced
+// intensity with every optional addition on -- so a page built before this block
+// existed transforms identically to one built after.
+
+var OPTS_KEY = 'repriser.settings';
+
+// An optional seed makes a run reproducible. Empty or non-numeric means "use
+// the page's advancing sequence", which is the historical behaviour.
+function optSeedValue() {
+  if (typeof document === 'undefined' || !document.getElementById) return null;
+  var el = document.getElementById('optSeed');
+  if (!el || typeof el.value !== 'string') return null;
+  var raw = el.value.trim();
+  if (!/^\d{1,10}$/.test(raw)) return null;
+  var n = Number(raw);
+  if (!isFinite(n)) return null;
+  return (n % 4294967296) >>> 0;
+}
+
+function getTransformOptions() {
+  var defs = { intensity: 'balanced', openings: true, metaphors: true, asides: true, invert: true, seed: null };
+  if (typeof document === 'undefined' || !document.getElementById) return defs;
+  var intensityEl = document.getElementById('optIntensity');
+  var intensity = defs.intensity;
+  if (intensityEl) {
+    // The control is a slider whose stops are 0..2; the harness stubs and
+    // pre-slider saved state speak the plain names, so accept both. Kept
+    // inline: the dashboard's style modules extract this function alone.
+    var stops = ['light', 'balanced', 'dramatic'];
+    var v = intensityEl.value;
+    var n = parseInt(v, 10);
+    if (String(v).trim() === String(n) && n >= 0 && n < stops.length) intensity = stops[n];
+    else if (v === 'light' || v === 'dramatic') intensity = v;
+  }
+  function on(id, def) {
+    var el = document.getElementById(id);
+    return el ? el.checked !== false : def;
+  }
+  return {
+    intensity: intensity,
+    openings: on('optOpenings', defs.openings),
+    metaphors: on('optMetaphors', defs.metaphors),
+    asides: on('optAsides', defs.asides),
+    invert: on('optInvert', defs.invert),
+    seed: optSeedValue(),
+  };
+}
+
+// localStorage throws in Safari private mode and some file:// contexts, so the
+// whole probe is guarded, mirroring tools/savedquotes.js.
+function optStore() {
+  try {
+    var store = (typeof window !== 'undefined' && window.localStorage) ||
+      (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store) return null;
+    var probe = '__repriser_opt_probe__';
+    store.setItem(probe, '1');
+    store.removeItem(probe);
+    return store;
+  } catch (e) {
+    return null;
+  }
+}
+
+function optSave(opts) {
+  var store = optStore();
+  if (!store) return;
+  try { store.setItem(OPTS_KEY, JSON.stringify(opts)); } catch (e) { /* quota or private mode */ }
+}
+
+function optLoad() {
+  var store = optStore();
+  if (!store) return null;
+  try {
+    var raw = store.getItem(OPTS_KEY);
+    if (!raw) return null;
+    var o = JSON.parse(raw);
+    if (!o || typeof o !== 'object') return null;
+    var seed = null;
+    if (typeof o.seed === 'number' && isFinite(o.seed)) seed = (o.seed % 4294967296) >>> 0;
+    else if (typeof o.seed === 'string' && /^\d{1,10}$/.test(o.seed)) seed = (Number(o.seed) % 4294967296) >>> 0;
+    return {
+      intensity: (o.intensity === 'light' || o.intensity === 'dramatic') ? o.intensity : 'balanced',
+      openings: o.openings !== false,
+      metaphors: o.metaphors !== false,
+      asides: o.asides !== false,
+      invert: o.invert !== false,
+      seed: seed,
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+function optIntensityLabel() {
+  if (typeof document === 'undefined' || !document.getElementById) return;
+  var el = document.getElementById('optIntensity');
+  if (!el) return;
+  var name = getTransformOptions().intensity;
+  var word = name.charAt(0).toUpperCase() + name.slice(1);
+  var out = document.getElementById('optIntensityValue');
+  if (out) out.textContent = word;
+  if (el.setAttribute) el.setAttribute('aria-valuetext', word);
+}
+
+function optApply(opts) {
+  if (typeof document === 'undefined' || !document.getElementById) return;
+  var intensityEl = document.getElementById('optIntensity');
+  if (intensityEl) {
+    // A real slider takes the stop index; harness stubs keep the plain name.
+    if (intensityEl.type === 'range') {
+      intensityEl.value = String(['light', 'balanced', 'dramatic'].indexOf(opts.intensity));
+    } else {
+      intensityEl.value = opts.intensity;
+    }
+    optIntensityLabel();
+  }
+  function set(id, v) { var el = document.getElementById(id); if (el) el.checked = !!v; }
+  set('optOpenings', opts.openings);
+  set('optMetaphors', opts.metaphors);
+  set('optAsides', opts.asides);
+  set('optInvert', opts.invert);
+  var seedEl = document.getElementById('optSeed');
+  if (seedEl) seedEl.value = (opts.seed === null || opts.seed === undefined) ? '' : String(opts.seed);
+}
+
+function optReset() {
+  var defs = { intensity: 'balanced', openings: true, metaphors: true, asides: true, invert: true, seed: null };
+  optApply(defs);
+  optSave(defs);
+  var status = document.getElementById('optStatus');
+  if (status) status.textContent = 'Settings reset to defaults';
+}
+
+function initOptions() {
+  var saved = optLoad();
+  if (saved) optApply(saved);
+  if (typeof document === 'undefined' || !document.getElementById) return getTransformOptions();
+  var resetBtn = document.getElementById('optResetBtn');
+  if (resetBtn && resetBtn.addEventListener) {
+    resetBtn.addEventListener('click', function () { optReset(); });
+  }
+  var ids = ['optIntensity', 'optOpenings', 'optMetaphors', 'optAsides', 'optInvert', 'optSeed'];
+  for (var i = 0; i < ids.length; i++) {
+    (function (id) {
+      var el = document.getElementById(id);
+      if (el && el.addEventListener) {
+        el.addEventListener('change', function () { optSave(getTransformOptions()); });
+        if (id === 'optIntensity') el.addEventListener('input', optIntensityLabel);
+        if (id === 'optSeed') el.addEventListener('input', function () { optSave(getTransformOptions()); });
+      }
+    })(ids[i]);
+  }
+  // A change in another tab should be reflected here without writing it back
+  // (writing would bounce the storage event between tabs). optApply alone moves
+  // the controls; optSave is deliberately not called. Guarded for the Node
+  // harness, which has no window.
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('storage', function (event) {
+      if (!event || event.key !== OPTS_KEY) return;
+      var opts = optLoad();
+      if (!opts) return;
+      optApply(opts);
+      optIntensityLabel();
+    });
+  }
+
+  optIntensityLabel();
+  return getTransformOptions();
+}
+
+if (typeof document !== 'undefined') initOptions();
+
+// Saved quotes: a localStorage-backed list of saved transformations, shared by
+// the dashboard and the seven style pages.
+//
+// The pages are standalone -- no shared runtime files -- so this file is pasted
+// VERBATIM into all eight of them. tools/test-savedquotes.mjs fails the build if
+// any copy drifts: it compares against browserSource() of this file, so the
+// CommonJS tail below is the one part that never reaches a page.
+//
+// Storage is best-effort. file:// browsing and privacy modes can refuse
+// localStorage outright, so every access is guarded and, when storage is
+// refused, the list lives for the session only and the UI says so.
+//
+// Schema v2 record: { id, text, original, style, settings, title, at }.
+// `text` is the transformed output (kept under its v1 name so existing readers
+// and the seed tests keep working); `original` is the input that produced it;
+// `settings` is the intensity + toggle snapshot at save time. v1 records
+// ({ text, style, at }) are migrated in place by sqNormalise, so an older
+// export or an existing localStorage entry loads without loss.
+
+var SQ_KEY = 'repriser.savedQuotes';
+var SQ_MAX = 50;
+var SQ_EXCERPT = 90;
+var SQ_UNAVAILABLE = 'Saving is unavailable in this browser';
+var SQ_ID_COUNTER = 0;
+
+// The list itself: [{ id, text, original, style, settings, title, at }],
+// newest first. Storage mirrors it and is never the source of truth for an
+// in-flight change.
+var sqItems = [];
+var sqAvailable = true;
+var sqUI = null;
+var sqQuery = '';
+var sqFilter = '';
+
+function sqEscape(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function sqExcerpt(text, limit) {
+  var flat = String(text).replace(/\s+/g, ' ').trim();
+  if (flat.length <= limit) return flat;
+  return flat.slice(0, limit - 1).replace(/\s+\S*$/, '') + '\u2026';
+}
+
+function sqId() {
+  return 'q' + Date.now().toString(36) + (++SQ_ID_COUNTER).toString(36);
+}
+
+// localStorage throws in Safari's private mode and in some file:// contexts,
+// and reading the property itself can throw, so the whole probe is guarded.
+function sqStore() {
+  try {
+    var store = (typeof window !== 'undefined' && window.localStorage) ||
+      (typeof localStorage !== 'undefined' ? localStorage : null);
+    if (!store) return null;
+    var probe = '__repriser_probe__';
+    store.setItem(probe, '1');
+    store.removeItem(probe);
+    return store;
+  } catch (e) {
+    return null;
+  }
+}
+
+// Migrates v1 records, trims, de-duplicates on the output text, resolves id
+// collisions and enforces SQ_MAX, in that order. The dedupe key is prefixed so
+// a quote that happens to be called "constructor" still dedupes.
+function sqNormalise(items) {
+  var seen = {};
+  var seenIds = {};
+  var out = [];
+  for (var i = 0; i < items.length && out.length < SQ_MAX; i++) {
+    var item = items[i];
+    if (!item || typeof item !== 'object') continue;
+    var text = typeof item.text === 'string' ? item.text.replace(/\s+/g, ' ').trim() : '';
+    if (!text) continue;
+    var key = '@' + text;
+    if (seen[key]) continue;
+    seen[key] = true;
+    var id = typeof item.id === 'string' && item.id ? item.id : sqId();
+    if (seenIds[id]) id = sqId();
+    seenIds[id] = true;
+    out.push({
+      id: id,
+      text: text,
+      original: typeof item.original === 'string' ? item.original : '',
+      style: typeof item.style === 'string' && item.style ? item.style : 'Quote',
+      settings: (item.settings && typeof item.settings === 'object') ? item.settings : null,
+      title: typeof item.title === 'string' ? item.title : '',
+      at: typeof item.at === 'number' ? item.at : 0,
+    });
+  }
+  return out;
+}
+
+function sqWrite(items) {
+  var store = sqStore();
+  if (!store) {
+    sqAvailable = false;
+    return false;
+  }
+  try {
+    store.setItem(SQ_KEY, JSON.stringify(items));
+    sqAvailable = true;
+    return true;
+  } catch (e) {
+    sqAvailable = false;
+    return false;
+  }
+}
+
+// Reads storage and normalises what it finds. Corrupt or wrong-shaped JSON is
+// not fatal: it is overwritten with an empty list, so the page starts clean
+// instead of failing on every load.
+function sqRead() {
+  var store = sqStore();
+  if (!store) {
+    sqAvailable = false;
+    return [];
+  }
+  var raw = null;
+  try {
+    raw = store.getItem(SQ_KEY);
+  } catch (e) {
+    sqAvailable = false;
+    return [];
+  }
+  sqAvailable = true;
+  if (!raw) return [];
+  var parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (e) {
+    sqWrite([]);
+    return [];
+  }
+  if (!Array.isArray(parsed)) {
+    sqWrite([]);
+    return [];
+  }
+  var items = sqNormalise(parsed);
+  if (items.length !== parsed.length) sqWrite(items);
+  return items;
+}
+
+function sqSay(message) {
+  if (sqUI && sqUI.elements.status) {
+    sqUI.elements.status.textContent = message || '';
+  }
+}
+
+function sqById(id) {
+  for (var i = 0; i < sqItems.length; i++) {
+    if (sqItems[i].id === id) return sqItems[i];
+  }
+  return null;
+}
+
+function sqMatches(item, query, filter) {
+  if (filter && item.style !== filter) return false;
+  if (!query) return true;
+  var q = query.toLowerCase();
+  return (item.text && item.text.toLowerCase().indexOf(q) >= 0)
+    || (item.original && item.original.toLowerCase().indexOf(q) >= 0)
+    || (item.style && item.style.toLowerCase().indexOf(q) >= 0)
+    || (item.title && item.title.toLowerCase().indexOf(q) >= 0);
+}
+
+function sqRenderFilter() {
+  if (typeof document === 'undefined' || !document.getElementById) return;
+  var filterEl = document.getElementById('sqFilter');
+  if (!filterEl) return;
+  var styles = {};
+  for (var i = 0; i < sqItems.length; i++) styles[sqItems[i].style] = true;
+  var keys = [];
+  for (var k in styles) if (Object.prototype.hasOwnProperty.call(styles, k)) keys.push(k);
+  keys.sort();
+  var html = '<option value="">All styles</option>';
+  for (var j = 0; j < keys.length; j++) {
+    html += '<option value="' + sqEscape(keys[j]) + '">' + sqEscape(keys[j]) + '</option>';
+  }
+  filterEl.innerHTML = html;
+  filterEl.value = sqFilter;
+  if (filterEl.value !== sqFilter) { sqFilter = ''; filterEl.value = ''; }
+}
+
+function sqRender() {
+  if (!sqUI || !sqUI.elements.list) return;
+  sqRenderFilter();
+  var rows = [];
+  for (var i = 0; i < sqItems.length; i++) {
+    var item = sqItems[i];
+    if (!sqMatches(item, sqQuery, sqFilter)) continue;
+    rows.push(
+      '<li class="saved-quotes-item">' +
+        (item.title ? '<span class="saved-quotes-title">' + sqEscape(item.title) + '</span>' : '') +
+        '<span class="saved-quotes-text">' + sqEscape(sqExcerpt(item.text, SQ_EXCERPT)) + '</span>' +
+        '<span class="saved-quotes-style">' + sqEscape(item.style) + '</span>' +
+        '<span class="saved-quotes-row-actions">' +
+          '<button type="button" class="saved-quotes-use" data-use="' + sqEscape(item.id) + '">Use</button>' +
+          (item.original ? '<button type="button" class="saved-quotes-rerun" data-rerun="' + sqEscape(item.id) + '">Re-run</button>' : '') +
+          '<button type="button" class="saved-quotes-del" data-del="' + sqEscape(item.id) + '">Delete</button>' +
+        '</span>' +
+      '</li>'
+    );
+  }
+  sqUI.elements.list.innerHTML = rows.join('');
+  if (sqUI.elements.empty) {
+    sqUI.elements.empty.hidden = rows.length > 0;
+    sqUI.elements.empty.textContent = sqItems.length && !rows.length
+      ? 'No saved quotes match that search or filter.'
+      : 'Nothing saved yet.';
+  }
+}
+
+function sqIndexOf(text) {
+  for (var i = 0; i < sqItems.length; i++) {
+    if (sqItems[i].text === text) return i;
+  }
+  return -1;
+}
+
+function sqRemoveById(id) {
+  for (var i = 0; i < sqItems.length; i++) {
+    if (sqItems[i].id === id) {
+      sqItems.splice(i, 1);
+      sqWrite(sqItems);
+      sqRender();
+      sqSay('Quote deleted');
+      return true;
+    }
+  }
+  return false;
+}
+
+function sqRemove(index) {
+  if (typeof index !== 'number' || index < 0 || index >= sqItems.length) return false;
+  sqItems.splice(index, 1);
+  sqWrite(sqItems);
+  sqRender();
+  sqSay('Quote deleted');
+  return true;
+}
+
+// Revisit: load the original back into the input and the exact saved output
+// into the page's output region (the single #output on a style page, or the
+// matching out-<style> card on the dashboard).
+function sqUse(id) {
+  var item = sqById(id);
+  if (!item) return false;
+  if (typeof document === 'undefined' || !document.getElementById) return false;
+  var input = document.getElementById('input');
+  if (input && item.original) {
+    input.value = item.original;
+    if (typeof Event !== 'undefined' && input.dispatchEvent) {
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+  var out = document.getElementById('output');
+  if (!out) out = document.getElementById('out-' + item.style.toLowerCase());
+  if (out) out.textContent = item.text;
+  sqSay('Quote loaded');
+  return true;
+}
+
+// Regenerate: re-run the transform over the stored original with the stored
+// style and settings. Pages can install a window.sqTransformHook(item) for
+// precise control (the dashboard re-runs just one style); otherwise this falls
+// back to clicking the page's own Transform button, which reads #input and the
+// settings controls after they have been restored above. A style page has no
+// shared style identifier, so the fallback runs that page's own style even when
+// the quote was saved under another one; the message reports what happened
+// rather than claiming the original style was restored. Restored settings are
+// applied for this run only and are not saved, matching shareApply: neither a
+// shared link nor a re-run silently rewrites the visitor's saved preferences.
+function sqRerun(id) {
+  var item = sqById(id);
+  if (!item || !item.original) return false;
+  if (typeof document === 'undefined' || !document.getElementById) return false;
+  var input = document.getElementById('input');
+  if (input) {
+    input.value = item.original;
+    if (typeof Event !== 'undefined' && input.dispatchEvent) {
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+  if (item.settings && typeof optApply === 'function') optApply(item.settings);
+  var usedHook = false;
+  if (typeof window !== 'undefined' && typeof window.sqTransformHook === 'function') {
+    usedHook = true;
+    window.sqTransformHook(item);
+  } else {
+    var go = document.getElementById('go');
+    if (!go && typeof document.querySelector === 'function') {
+      // Stable hook first, matching browser-journeys.mjs and sharelink.js;
+      // the inline onclick is a last resort for older markup.
+      go = document.querySelector('.btn-row .btn-primary');
+    }
+    if (!go && typeof document.querySelector === 'function') {
+      go = document.querySelector('.btn-primary[onclick]');
+    }
+    if (!go || typeof go.click !== 'function') {
+      sqSay('Re-run is not available on this page');
+      return false;
+    }
+    go.click();
+  }
+  sqSay(usedHook
+    ? 'Re-transformed with the original style and settings'
+    : 'Re-transformed with this page\'s style and the saved settings');
+  return true;
+}
+
+function sqSaveQuote(text, style, original, settings, title) {
+  var clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) {
+    sqSay('Transform some text first');
+    return false;
+  }
+  if (sqIndexOf(clean) >= 0) {
+    sqSay('That quote is already saved');
+    return false;
+  }
+  var wasFull = sqItems.length >= SQ_MAX;
+  var next = [{
+    id: sqId(),
+    text: clean,
+    original: typeof original === 'string' ? original : '',
+    style: style || 'Quote',
+    settings: (settings && typeof settings === 'object') ? settings : null,
+    title: typeof title === 'string' ? title : '',
+    at: Date.now(),
+  }].concat(sqItems);
+  sqItems = sqNormalise(next);
+  var stored = sqWrite(sqItems);
+  sqRender();
+  sqSay(stored ? (wasFull ? 'Quote saved (oldest removed)' : 'Quote saved') : SQ_UNAVAILABLE);
+  return true;
+}
+
+function sqExportData() {
+  return { version: 1, items: sqItems.slice() };
+}
+
+function sqExport() {
+  var data = sqExportData();
+  var json = JSON.stringify(data, null, 2);
+  try {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) {
+      sqSay('Export is unavailable in this browser');
+      return false;
+    }
+    var blob = new Blob([json], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'repriser-quotes.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if (typeof setTimeout === 'function') {
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+    sqSay('Exported ' + sqItems.length + ' quote(s)');
+    return true;
+  } catch (e) {
+    sqSay('Export failed');
+    return false;
+  }
+}
+
+// Pure, so a test can drive it without a FileReader. Returns { added, skipped }
+// on success or { error } on a validation failure; never throws.
+function sqImportText(text) {
+  var parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (e) {
+    return { error: 'That file is not valid JSON' };
+  }
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.items)) {
+    return { error: 'That file is not a Repriser export' };
+  }
+  if (typeof parsed.version === 'number' && parsed.version > 1) {
+    return { error: 'That export uses a newer format than this page understands' };
+  }
+  var incoming = sqNormalise(parsed.items);
+  var existingIds = {};
+  var seenOut = {};
+  var i;
+  for (i = 0; i < sqItems.length; i++) {
+    existingIds[sqItems[i].id] = true;
+    seenOut['@' + sqItems[i].text] = true;
+  }
+  var added = 0;
+  var skipped = 0;
+  for (i = 0; i < incoming.length; i++) {
+    var item = incoming[i];
+    if (seenOut['@' + item.text]) { skipped++; continue; }
+    if (existingIds[item.id]) item.id = sqId();
+    seenOut['@' + item.text] = true;
+    existingIds[item.id] = true;
+    sqItems.push(item);
+    added++;
+  }
+  sqItems.sort(function (a, b) { return b.at - a.at; });
+  sqItems = sqNormalise(sqItems);
+  var stored = sqWrite(sqItems);
+  sqRender();
+  if (!stored) return { error: SQ_UNAVAILABLE, added: added, skipped: skipped };
+  return { added: added, skipped: skipped };
+}
+
+var sqClearArmed = false;
+var sqClearTimer = null;
+
+function sqClearClick() {
+  if (typeof document === 'undefined' || !document.getElementById) return;
+  var btn = document.getElementById('sqClear');
+  if (!sqClearArmed) {
+    sqClearArmed = true;
+    if (btn) btn.textContent = 'Confirm clear?';
+    sqSay('Click again to clear all saved quotes');
+    if (typeof setTimeout === 'function') {
+      sqClearTimer = setTimeout(function () {
+        sqClearArmed = false;
+        if (btn) btn.textContent = 'Clear all';
+      }, 4000);
+    }
+    return;
+  }
+  sqClearArmed = false;
+  if (typeof clearTimeout === 'function' && sqClearTimer) clearTimeout(sqClearTimer);
+  if (btn) btn.textContent = 'Clear all';
+  sqItems = [];
+  sqWrite(sqItems);
+  sqRender();
+  sqSay('All quotes cleared');
+}
+
+// Reading storage back into the list. Exposed because it is the path that has
+// to survive a corrupted or over-long entry, and it is also how another tab
+// picks up changes made elsewhere.
+function sqReload() {
+  sqItems = sqRead();
+  sqRender();
+  if (!sqAvailable) sqSay(SQ_UNAVAILABLE);
+  return sqItems.length;
+}
+
+function initSavedQuotes() {
+  if (sqUI) return sqUI;
+  sqItems = sqRead();
+  sqUI = {
+    elements: { list: null, empty: null, status: null },
+    add: sqSaveQuote,
+    remove: sqRemove,
+    removeById: sqRemoveById,
+    byId: sqById,
+    use: sqUse,
+    rerun: sqRerun,
+    exportData: sqExportData,
+    importText: sqImportText,
+    clearAll: function () { sqItems = []; sqWrite(sqItems); sqRender(); },
+    setQuery: function (q) { sqQuery = q || ''; sqRender(); },
+    setFilter: function (f) { sqFilter = f || ''; sqRender(); },
+    all: function () { return sqItems.slice(); },
+    size: function () { return sqItems.length; },
+    reload: sqReload,
+    render: sqRender,
+    message: sqSay,
+    available: function () { return sqAvailable; },
+  };
+
+  if (typeof document !== 'undefined' && document.getElementById) {
+    sqUI.elements.list = document.getElementById('savedQuotesList');
+    sqUI.elements.empty = document.getElementById('savedQuotesEmpty');
+    sqUI.elements.status = document.getElementById('savedQuotesStatus');
+  }
+
+  // One Save button per output on the dashboard, one per page on the style
+  // pages; data-save carries the label and data-save-target the element to
+  // read, so this file stays identical everywhere. The original input and the
+  // current settings are captured alongside the output for revisit and re-run.
+  if (typeof document !== 'undefined' && typeof document.querySelectorAll === 'function') {
+    var buttons = document.querySelectorAll('[data-save]');
+    for (var i = 0; i < buttons.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-save-target') || 'output';
+          var label = btn.getAttribute('data-save') || 'Quote';
+          var source = document.getElementById(target);
+          var originalEl = document.getElementById('input');
+          var titleEl = document.getElementById('sqTitle');
+          var settings = (typeof getTransformOptions === 'function') ? getTransformOptions() : null;
+          var original = originalEl ? originalEl.value : '';
+          var title = titleEl ? titleEl.value : '';
+          if (sqSaveQuote(source ? source.textContent : '', label, original, settings, title)) {
+            if (titleEl) titleEl.value = '';
+            btn.innerHTML = '<span aria-hidden="true">&#10003;</span> Saved';
+            btn.classList.add('copied');
+            if (typeof setTimeout === 'function') {
+              setTimeout(function () {
+                btn.innerHTML = '<span aria-hidden="true">&#128190;</span> Save';
+                btn.classList.remove('copied');
+              }, 2000);
+            }
+          }
+        });
+      })(buttons[i]);
+    }
+  }
+
+  // The list owns its own Use / Re-run / Delete buttons, so one delegated
+  // listener covers every row, including rows added or filtered after this ran.
+  var list = sqUI.elements.list;
+  if (list && list.addEventListener) {
+    list.addEventListener('click', function (e) {
+      var node = e && e.target;
+      if (!node || !node.getAttribute) return;
+      var del = node.getAttribute('data-del');
+      if (del !== null && del !== undefined) { sqRemoveById(del); return; }
+      var use = node.getAttribute('data-use');
+      if (use !== null && use !== undefined) { sqUse(use); return; }
+      var rerun = node.getAttribute('data-rerun');
+      if (rerun !== null && rerun !== undefined) { sqRerun(rerun); return; }
+    });
+  }
+
+  // Toolbar: live search, style filter, export, import, clear-all.
+  if (typeof document !== 'undefined' && document.getElementById) {
+    var searchEl = document.getElementById('sqSearch');
+    if (searchEl && searchEl.addEventListener) {
+      searchEl.addEventListener('input', function () {
+        sqQuery = searchEl.value || '';
+        sqRender();
+      });
+    }
+    var filterEl = document.getElementById('sqFilter');
+    if (filterEl && filterEl.addEventListener) {
+      filterEl.addEventListener('change', function () {
+        sqFilter = filterEl.value || '';
+        sqRender();
+      });
+    }
+    var exportBtn = document.getElementById('sqExport');
+    if (exportBtn && exportBtn.addEventListener) {
+      exportBtn.addEventListener('click', function () { sqExport(); });
+    }
+    var importBtn = document.getElementById('sqImportBtn');
+    var importInput = document.getElementById('sqImport');
+    if (importBtn && importBtn.addEventListener && importInput) {
+      importBtn.addEventListener('click', function () { importInput.click(); });
+    }
+    if (importInput && importInput.addEventListener) {
+      importInput.addEventListener('change', function () {
+        var file = importInput.files && importInput.files[0];
+        if (!file) return;
+        if (typeof FileReader === 'undefined') {
+          sqSay('Import is unavailable in this browser');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var result = sqImportText(reader.result);
+          if (result.error) sqSay(result.error);
+          else sqSay('Imported ' + result.added + ' quote(s), skipped ' + result.skipped);
+          importInput.value = '';
+        };
+        reader.onerror = function () {
+          sqSay('Could not read that file');
+          importInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+    }
+    var clearBtn = document.getElementById('sqClear');
+    if (clearBtn && clearBtn.addEventListener) {
+      clearBtn.addEventListener('click', sqClearClick);
+    }
+  }
+
+  // Another tab can add, delete or clear quotes. Reload on storage so the two
+  // tabs do not overwrite each other with stale lists. Guarded for the Node
+  // harness, which has no window.
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('storage', function (event) {
+      if (event && event.key === SQ_KEY) sqReload();
+    });
+  }
+
+  sqRender();
+  if (!sqAvailable) sqSay(SQ_UNAVAILABLE);
+  return sqUI;
+}
+
+// Runs on load in every page; skipped when the file is required under Node,
+// where there is no document to wire up.
+var savedQuotes = (typeof document !== 'undefined') ? initSavedQuotes() : null;
+
+// Original/output comparison: a word-level diff view that shows the input
+// alongside its transformation.
+//
+// The pages are standalone -- no shared runtime files -- so this file is pasted
+// VERBATIM into all eight of them. tools/test-compare.mjs fails the build if
+// any copy drifts: it compares against browserSource() of this file, so the
+// CommonJS tail below is the one part that never reaches a page.
+//
+// The transform reorders sentences, swaps punctuation and inserts whole
+// phrases, so a naive word diff would highlight moves as if they were
+// rewrites. compareTexts() therefore pairs paragraphs by position and, for
+// each pair, measures how much of a real word-level match exists (Dice
+// coefficient over the LCS of punctuation-insensitive words). Above the
+// threshold the two sides are marked word by word -- moved sentences show as
+// a deleted block beside an inserted block, the same convention a code diff
+// uses for a move; punctuation-only changes mark nothing. Below the threshold
+// the passage is shown plain on both sides with a note, because per-word
+// marks there would be noise, not signal. Paragraph breaks survive as
+// separate blocks and runs of spaces inside a paragraph collapse to one.
+
+var CMP_MAX_WORDS = 1200;
+var CMP_MIN_SIM = 0.35;
+var CMP_FALLBACK_NOTE = 'Rewritten too heavily for word-by-word marks; shown plain.';
+
+function cmpEscape(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Matching is case- and punctuation-insensitive so "King," and "king" align;
+// the display side keeps each surface form untouched.
+function cmpNorm(word) {
+  return String(word).toLowerCase().replace(/[^a-z0-9']+/g, '');
+}
+
+function cmpWords(text) {
+  var flat = String(text || '').replace(/\s+/g, ' ').trim();
+  return flat ? flat.split(' ') : [];
+}
+
+// Longest common subsequence over normalised words. Full DP table, walked
+// backwards once at the end; CMP_MAX_WORDS caps the caller so the O(n*m)
+// table stays under 3 MB at the cap (1201 Uint16Array rows of 1201 cells).
+function cmpLcs(a, b) {
+  var n = a.length;
+  var m = b.length;
+  var dp = [];
+  var i;
+  var j;
+  for (i = 0; i <= n; i++) {
+    var row = new Uint16Array(m + 1);
+    if (i > 0) {
+      for (j = 1; j <= m; j++) {
+        row[j] = a[i - 1] === b[j - 1]
+          ? dp[i - 1][j - 1] + 1
+          : Math.max(dp[i - 1][j], row[j - 1]);
+      }
+    }
+    dp.push(row);
+  }
+  var ops = [];
+  i = n;
+  j = m;
+  while (i > 0 && j > 0) {
+    if (a[i - 1] === b[j - 1]) {
+      ops.push({ t: 'eq', ai: i - 1, bi: j - 1 });
+      i--; j--;
+    } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+      ops.push({ t: 'del', ai: i - 1 });
+      i--;
+    } else {
+      ops.push({ t: 'ins', bi: j - 1 });
+      j--;
+    }
+  }
+  while (i > 0) { ops.push({ t: 'del', ai: i - 1 }); i--; }
+  while (j > 0) { ops.push({ t: 'ins', bi: j - 1 }); j--; }
+  ops.reverse();
+  return ops;
+}
+
+// One aligned paragraph: left holds the original view (eq + del), right the
+// output view (eq + ins), and sim is the Dice coefficient 2*lcs/(|a|+|b|).
+function cmpAlignParagraph(aText, bText) {
+  var a = cmpWords(aText);
+  var b = cmpWords(bText);
+  if (!a.length || !b.length || a.length > CMP_MAX_WORDS || b.length > CMP_MAX_WORDS) {
+    return null;
+  }
+  var ops = cmpLcs(a.map(cmpNorm), b.map(cmpNorm));
+  var lcs = 0;
+  var left = [];
+  var right = [];
+  var i;
+  for (i = 0; i < ops.length; i++) {
+    if (ops[i].t === 'eq') lcs++;
+  }
+  for (i = 0; i < ops.length; i++) {
+    var op = ops[i];
+    if (op.t === 'eq') {
+      left.push({ t: 'eq', w: a[op.ai] });
+      right.push({ t: 'eq', w: b[op.bi] });
+    } else if (op.t === 'del') {
+      left.push({ t: 'del', w: a[op.ai] });
+    } else {
+      right.push({ t: 'ins', w: b[op.bi] });
+    }
+  }
+  var sim = (2 * lcs) / (a.length + b.length);
+  if (sim < CMP_MIN_SIM) return null;
+  return { mode: 'aligned', left: left, right: right, sim: sim };
+}
+
+// The readable fallback: both sides plain, no per-word claims.
+function cmpPlainParagraph(aText, bText) {
+  var left = cmpWords(aText).map(function (w) { return { t: 'plain', w: w }; });
+  var right = cmpWords(bText).map(function (w) { return { t: 'plain', w: w }; });
+  return { mode: 'fallback', left: left, right: right, sim: 0 };
+}
+
+// A paragraph present on only one side is a pure insertion or deletion --
+// marking every word there is accurate, not misleading, so it stays aligned.
+function cmpOneSidedParagraph(aText, bText, side) {
+  var words = cmpWords(side === 'right' ? bText : aText);
+  var left = [];
+  var right = [];
+  for (var i = 0; i < words.length; i++) {
+    if (side === 'right') right.push({ t: 'ins', w: words[i] });
+    else left.push({ t: 'del', w: words[i] });
+  }
+  return { mode: 'aligned', left: left, right: right, sim: 0 };
+}
+
+function compareTexts(original, transformed) {
+  var aRaw = String(original || '');
+  var bRaw = String(transformed || '');
+  var aParas = aRaw.trim() ? aRaw.split(/\n{2,}/) : [];
+  var bParas = bRaw.trim() ? bRaw.split(/\n{2,}/) : [];
+  var count = Math.max(aParas.length, bParas.length);
+  var paragraphs = [];
+  var added = 0;
+  var removed = 0;
+  var fellBack = false;
+  for (var i = 0; i < count; i++) {
+    var a = i < aParas.length ? aParas[i] : '';
+    var b = i < bParas.length ? bParas[i] : '';
+    if (!a.trim() && !b.trim()) continue;
+    var para;
+    if (!a.trim()) {
+      para = cmpOneSidedParagraph(a, b, 'right');
+    } else if (!b.trim()) {
+      para = cmpOneSidedParagraph(a, b, 'left');
+    } else {
+      para = cmpAlignParagraph(a, b);
+      if (!para) {
+        para = cmpPlainParagraph(a, b);
+        fellBack = true;
+      }
+    }
+    var j;
+    for (j = 0; j < para.left.length; j++) if (para.left[j].t === 'del') removed++;
+    for (j = 0; j < para.right.length; j++) if (para.right[j].t === 'ins') added++;
+    paragraphs.push(para);
+  }
+  return {
+    paragraphs: paragraphs,
+    stats: { added: added, removed: removed, fellBack: fellBack },
+  };
+}
+
+function cmpRenderSide(tokens) {
+  var html = [];
+  for (var i = 0; i < tokens.length; i++) {
+    var tok = tokens[i];
+    var word = cmpEscape(tok.w);
+    if (tok.t === 'del') html.push('<del>' + word + '</del>');
+    else if (tok.t === 'ins') html.push('<ins>' + word + '</ins>');
+    else html.push(word);
+  }
+  return html.join(' ');
+}
+
+function cmpRenderParagraph(para, side) {
+  var tokens = side === 'right' ? para.right : para.left;
+  return '<p class="cmp-para' + (para.mode === 'fallback' ? ' cmp-para-plain' : '') + '">'
+    + cmpRenderSide(tokens) + '</p>';
+}
+
+function renderCompare(original, transformed) {
+  var diff = compareTexts(original, transformed);
+  var leftHtml = [];
+  var rightHtml = [];
+  for (var i = 0; i < diff.paragraphs.length; i++) {
+    leftHtml.push(cmpRenderParagraph(diff.paragraphs[i], 'left'));
+    rightHtml.push(cmpRenderParagraph(diff.paragraphs[i], 'right'));
+  }
+  var note = diff.stats.fellBack
+    ? '<p class="cmp-note">' + cmpEscape(CMP_FALLBACK_NOTE) + '</p>'
+    : '';
+  return '<div class="cmp-grid">'
+    + '<div class="cmp-col"><div class="cmp-label">Original</div>'
+    + '<div class="cmp-text">' + leftHtml.join('') + '</div></div>'
+    + '<div class="cmp-col"><div class="cmp-label">Repraised</div>'
+    + '<div class="cmp-text">' + rightHtml.join('') + '</div></div>'
+    + '</div>' + note;
+}
+
+function cmpEmptyMessage(original, transformed) {
+  if (!String(original || '').trim()) return 'Enter some text to compare.';
+  if (!String(transformed || '').trim()) return 'Transform some text first.';
+  return '';
+}
+
+// Paints one panel from the current input and output. Shared by the toggle and
+// the observer so both paths show the same empty message and the same diff.
+function cmpPaint(out, panel) {
+  var inputEl = document.getElementById('input');
+  var original = inputEl ? inputEl.value : '';
+  var transformed = out.textContent;
+  var empty = cmpEmptyMessage(original, transformed);
+  panel.innerHTML = empty
+    ? '<p class="cmp-note">' + cmpEscape(empty) + '</p>'
+    : renderCompare(original, transformed);
+}
+
+// One panel per output region, created on first toggle and reused after; the
+// button flips it and tracks aria-expanded. The original is always the shared
+// #input, which is what produced the output on every page.
+function cmpToggle(btn) {
+  var targetId = btn.getAttribute('data-compare');
+  if (!targetId) return false;
+  var out = document.getElementById(targetId);
+  var inputEl = document.getElementById('input');
+  if (!out || !inputEl) return false;
+  var panel = document.getElementById('cmp-panel-' + targetId);
+  var expanded = btn.getAttribute('aria-expanded') === 'true';
+  if (expanded && panel) {
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    return false;
+  }
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'cmp-panel-' + targetId;
+    panel.className = 'cmp';
+    panel.setAttribute('role', 'group');
+    panel.setAttribute('aria-label', 'Original and repraised text compared');
+    if (!out.parentNode) return false;
+    out.parentNode.insertBefore(panel, out.nextSibling);
+  }
+  cmpPaint(out, panel);
+  panel.hidden = false;
+  btn.setAttribute('aria-controls', panel.id);
+  btn.setAttribute('aria-expanded', 'true');
+  return true;
+}
+
+function initCompareUI() {
+  if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return null;
+  var buttons = document.querySelectorAll('[data-compare]');
+  for (var i = 0; i < buttons.length; i++) {
+    (function (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', function () { cmpToggle(btn); });
+      // Re-render an open panel when its output changes. The panel is a sibling
+      // of the output, never inside it, so painting the panel cannot feed back
+      // into the observer. Guarded so the Node harness (no MutationObserver)
+      // still loads this block.
+      var targetId = btn.getAttribute('data-compare');
+      var out = targetId && document.getElementById ? document.getElementById(targetId) : null;
+      if (out && typeof MutationObserver !== 'undefined') {
+        var observer = new MutationObserver(function () {
+          if (btn.getAttribute('aria-expanded') !== 'true') return;
+          var panel = document.getElementById('cmp-panel-' + targetId);
+          if (panel) cmpPaint(out, panel);
+        });
+        observer.observe(out, { childList: true, characterData: true, subtree: true });
+      }
+    })(buttons[i]);
+  }
+  return buttons.length;
+}
+
+var compareUI = (typeof document !== 'undefined') ? initCompareUI() : null;
+
+
+
+// Quote card: strip stage business, lay out text, draw to canvas, export PNG.
+//
+// This file is the single source of truth. build-dashboard.mjs inlines it into
+// the generated index.html verbatim; tools/test-quotecard.mjs loads this same
+// file in a sandbox. Plain script (no module syntax) so both work.
+//
+// Appearance options (all opt-in; the defaults draw the original card):
+//   skin       'auto' (the page style's own parchment tints) or one of the
+//              CARD_SKINS palettes - parchment, midnight, verdant.
+//   background 'gradient' (lit parchment), 'flat' (solid mid colour) or
+//              'wash' (light flat + vignette).
+//   align      'left', 'center' or 'right' for the quote lines; the opening
+//              and closing marks follow the alignment so the group stays
+//              balanced. The footer label is always left-aligned.
+//   original   the pre-transform input text; when set it is drawn as a small
+//              muted band under the quote (max two lines, ellipsis after).
+
+const CARD_W = 1080;
+const CARD_H = 1350;
+const CARD_PAD = 96;
+// Content zone between the top ornament and the footer rule. The quote is
+// balanced inside this, not the whole card, so it sits optically centred.
+const CARD_TEXT_TOP = 210;
+const CARD_TEXT_BOTTOM = 1140;
+const CARD_FONT_MIN = 30;
+const CARD_FONT_MAX = 120;
+// At or below this size the text still fits, but it is no longer comfortable to
+// read: the preview says so instead of silently shipping a wall of small type.
+const CARD_FONT_LONG = 60;
+const CARD_LABEL_RULE_Y = 1188;
+const CARD_ACCENT = '#d4a056';
+const CARD_ACCENT_SOFT = 'rgba(212,160,86,0.55)';
+const CARD_INK = '#3d2b1f';
+const CARD_LABEL_INK = '#8a6a3a';
+const CARD_MARK_INK = 'rgba(196,140,52,0.62)';
+const CARD_VIGNETTE = 'rgba(74,52,28,0.10)';
+const CARD_QUOTE_FONT = '"Cormorant Garamond", Georgia, serif';
+const CARD_LABEL_FONT = 'Cinzel, Georgia, serif';
+
+// The optional original-input band: small, muted, never more than two lines.
+const CARD_ORIGINAL_FONT = 30;
+const CARD_ORIGINAL_MAX_LINES = 2;
+// Breathing room between the quote group and the band's hairline rule.
+const CARD_ORIGINAL_GAP = 34;
+
+// Parchment tints copied from each style page's .card gradient. 'auto' skin
+// uses these, so every style keeps the identity it has always shipped with.
+const CARD_THEMES = {
+  shakespeare: { label: 'Shakespeare', from: '#faf3e6', mid: '#f0e4cc', to: '#e8d9b8' },
+  pirate:      { label: 'Pirate',      from: '#e8f0e6', mid: '#d8e8d4', to: '#c8dcc2' },
+  victorian:   { label: 'Victorian',   from: '#f4eef8', mid: '#e8e0f0', to: '#dcd2e8' },
+  chaucer:     { label: 'Chaucer',     from: '#f8f2e0', mid: '#f0e8d0', to: '#e8dec0' },
+  yoda:        { label: 'Yoda',        from: '#e8f4e6', mid: '#d8ecd2', to: '#c8e2c2' },
+  norse:       { label: 'Norse',       from: '#f0eaf8', mid: '#e4dcf0', to: '#d8d0e8' },
+  corporate:   { label: 'Corporate',   from: '#eef4fb', mid: '#dde8f4', to: '#cbd9ea' },
+};
+
+// User-selectable skins. Each is a full palette in the same visual family as
+// the parchment cards (deep frame, warm accents, muted footer) so no combination
+// reads as a different product. Colours are chosen so the quote ink keeps at
+// least 4.5:1 contrast against every background stop; tools/test-quotecard.mjs
+// enforces that.
+const CARD_SKINS = {
+  parchment: {
+    from: '#faf3e6', mid: '#f0e4cc', to: '#e8d9b8',
+    ink: '#3d2b1f', accent: '#d4a056', accentSoft: 'rgba(212,160,86,0.55)',
+    labelInk: '#8a6a3a', markInk: 'rgba(196,140,52,0.62)',
+    vig: 'rgba(74,52,28,0.10)',
+  },
+  midnight: {
+    from: '#1e2438', mid: '#161c2e', to: '#0e1322',
+    ink: '#f0e6d2', accent: '#c9a86a', accentSoft: 'rgba(201,168,106,0.50)',
+    labelInk: '#c9b48a', markInk: 'rgba(201,168,106,0.55)',
+    vig: 'rgba(0,0,0,0.40)',
+  },
+  verdant: {
+    from: '#eef4e8', mid: '#dfeadb', to: '#d0e0c8',
+    ink: '#2c3a26', accent: '#6a8f5a', accentSoft: 'rgba(106,143,90,0.55)',
+    labelInk: '#4a6a44', markInk: 'rgba(106,143,90,0.50)',
+    vig: 'rgba(40,60,30,0.12)',
+  },
+};
+
+/**
+ * The palette a card draws with. 'auto' (or any unknown id) keeps the page
+ * style's own tints with the classic parchment ink, so the default card is
+ * unchanged. A named skin overrides the colours but keeps the style label, so
+ * a midnight Shakespeare card still signs itself SHAKESPEARE.
+ */
+function resolveCardSkin(styleId, skinId) {
+  const base = CARD_THEMES[styleId] || CARD_THEMES.shakespeare;
+  const skin = CARD_SKINS[skinId];
+  if (!skin) {
+    return {
+      label: base.label, from: base.from, mid: base.mid, to: base.to,
+      ink: CARD_INK, accent: CARD_ACCENT, accentSoft: CARD_ACCENT_SOFT,
+      labelInk: CARD_LABEL_INK, markInk: CARD_MARK_INK, vig: CARD_VIGNETTE,
+    };
+  }
+  return {
+    label: base.label, from: skin.from, mid: skin.mid, to: skin.to,
+    ink: skin.ink, accent: skin.accent, accentSoft: skin.accentSoft,
+    labelInk: skin.labelInk, markInk: skin.markInk, vig: skin.vig,
+  };
+}
+
+// Removes asides and authored stage directions, then tidies the whitespace
+// they leave behind. Stage directions are appended on their own line by the
+// transform, so only a bracketed span standing alone on a line is treated as
+// one. Inline brackets the writer typed themselves are part of the speech and
+// stay on the card. The aside form is injected inline and is unambiguous.
+function stripStageBusiness(text) {
+  return String(text)
+    .replace(/(^|\n)[ \t]*\[[^\]]*\][ \t]*(?=\n|$)/g, '$1')
+    .replace(/\(aside:[^)]*\)/gi, '')
+    // Corporate email chrome is authored aside text: it is added once around
+    // the whole message and never belongs on a quote card.
+    .replace(/(^|\n)[ \t]*(?:Subject:|From:|To:|CC:|Importance:|Per my last email,|Best regards,|Alex Morgan \||Sent from my iPhone|Disclaimer:|I'll loop in the relevant stakeholders\.|I'll create a Jira ticket for this\.|Let's put a pin in this and revisit in Q1\.)[^\n]*(?=\n|$)/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Greedy word wrap for one paragraph. A single word wider than the column is
+// hard-split by character so it can never overflow.
+function wrapParagraph(para, measure, maxWidth, font) {
+  const out = [];
+  for (const rawLine of String(para).split('\n')) {
+    const line = rawLine.trim();
+    if (!line) continue;
+
+    const words = line.split(/\s+/).filter(Boolean);
+    let cur = '';
+    for (let word of words) {
+      let candidate = cur ? cur + ' ' + word : word;
+      if (measure(candidate, font) <= maxWidth) {
+        cur = candidate;
+        continue;
+      }
+      if (cur) {
+        out.push(cur);
+        cur = '';
+      }
+      while (measure(word, font) > maxWidth && word.length > 1) {
+        let cut = word.length;
+        while (cut > 1 && measure(word.slice(0, cut), font) > maxWidth) cut--;
+        out.push(word.slice(0, cut));
+        word = word.slice(cut);
+      }
+      cur = word;
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+}
+
+/**
+ * Pure layout. `measure(text, font) -> width` is injected so this is testable
+ * in Node with no canvas.
+ *
+ * Fits the whole quote group, not just the text block: drawCard centres the
+ * opening mark, the lines and the closing mark together, so the budget must
+ * reserve that mark stack or a full card pushes text up into the top ornament.
+ *
+ * opts.original, when set, is the pre-transform input: it is wrapped at the
+ * small band size, capped at CARD_ORIGINAL_MAX_LINES with an ellipsis, and its
+ * block height is subtracted from the quote's budget so the two never overlap.
+ *
+ * @returns {{lines: string[], font: number, lineHeight: number,
+ *            truncated: boolean, warning: null|'long'|'cut',
+ *            original: null|{lines: string[], font: number, lineHeight:
+ *            number, truncated: boolean, blockHeight: number}}}
+ */
+function layoutCard(text, measure, opts) {
+  const o = opts || {};
+  const maxWidth = o.maxWidth != null ? o.maxWidth : CARD_W - CARD_PAD * 2;
+  const maxHeight = o.maxHeight != null ? o.maxHeight
+    : CARD_TEXT_BOTTOM - CARD_TEXT_TOP;
+  const minFont = o.minFont != null ? o.minFont : CARD_FONT_MIN;
+  const maxFont = o.maxFont != null ? o.maxFont : CARD_FONT_MAX;
+
+  // Display type needs proportionally tighter leading than body copy.
+  const ratioFor = (font) => (font >= 100 ? 1.14 : font >= 72 ? 1.2 : font >= 48 ? 1.3 : 1.42);
+
+  // The optional original band, wrapped before the quote so its exact height
+  // can be carved out of the quote's budget.
+  let original = null;
+  const origBody = o.original ? stripStageBusiness(o.original) : '';
+  if (origBody) {
+    const oFont = CARD_ORIGINAL_FONT;
+    const oLineHeight = Math.round(oFont * 1.35);
+    let oLines = wrapParagraph(origBody, measure, maxWidth, oFont);
+    let oTruncated = false;
+    if (oLines.length > CARD_ORIGINAL_MAX_LINES) {
+      oLines = oLines.slice(0, CARD_ORIGINAL_MAX_LINES);
+      let last = oLines[CARD_ORIGINAL_MAX_LINES - 1];
+      while (last.length > 1 && measure(last + '…', oFont) > maxWidth) {
+        last = last.slice(0, -1);
+      }
+      oLines[CARD_ORIGINAL_MAX_LINES - 1] = last.replace(/\s+$/, '') + '…';
+      oTruncated = true;
+    }
+    original = {
+      lines: oLines, font: oFont, lineHeight: oLineHeight,
+      truncated: oTruncated,
+      blockHeight: oLines.length * oLineHeight + CARD_ORIGINAL_GAP,
+    };
+  }
+
+  const body = stripStageBusiness(text);
+  if (!body) {
+    return {
+      lines: [], font: maxFont, lineHeight: maxFont * ratioFor(maxFont),
+      truncated: false, warning: null, original: original,
+    };
+  }
+
+  // The mark stack drawCard adds around the text: opening mark height, its gap
+  // below, the closing gap and the closing mark height.
+  const markStack = (font) => font * (0.46 + 0.26 + 0.08 + 0.4);
+  const budgetFor = (font) => Math.max(1,
+    Math.floor((maxHeight - (original ? original.blockHeight : 0) - markStack(font))
+      / (font * ratioFor(font))));
+
+  const wrapAt = (font) => wrapParagraph(body, measure, maxWidth, font);
+  const fits = (font) => wrapAt(font).length <= budgetFor(font);
+
+  // Largest size that fits, by binary search: short quotes therefore render
+  // large and fill the card, long ones shrink before anything is dropped.
+  let font = maxFont;
+  let lines;
+  if (fits(font)) {
+    lines = wrapAt(font);
+  } else {
+    let lo = minFont;
+    let hi = font;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      if (fits(mid)) lo = mid;
+      else hi = mid - 1;
+    }
+    font = lo;
+    lines = wrapAt(font);
+  }
+
+  // Still too tall at the minimum size: drop the overflow and mark the cut.
+  // CARD_FONT_MIN is the readability floor — the text is never shrunk past it,
+  // so the honest options are a small type size or an explicit ellipsis.
+  const ratio = ratioFor(font);
+  const budget = budgetFor(font);
+  let truncated = false;
+  if (lines.length > budget) {
+    lines = lines.slice(0, budget);
+    let last = lines[budget - 1] || '';
+    while (last.length > 1 && measure(last + '…', font) > maxWidth) {
+      last = last.slice(0, -1);
+    }
+    lines[budget - 1] = last.replace(/\s+$/, '') + '…';
+    truncated = true;
+  }
+
+  return {
+    lines, font, lineHeight: font * ratio, truncated,
+    warning: cardWarning({ font, truncated }), original: original,
+  };
+}
+
+/**
+ * What the preview should tell the user about this layout.
+ *   'cut' - text was longer than the card can hold even at the floor size
+ *   'long'- everything fit, but only by shrinking to an uncomfortable size
+ *   null  - fits comfortably
+ */
+function cardWarning(layout) {
+  if (!layout) return null;
+  if (layout.truncated) return 'cut';
+  if (layout.font <= CARD_FONT_LONG) return 'long';
+  return null;
+}
+
+// Canvas primitives only, so nothing external is loaded and the canvas is never
+// tainted (text, fills and strokes), which keeps toBlob/export working.
+// `theme` is a resolveCardSkin() palette; `opts.background` picks the fill
+// mode and `opts.align` the quote alignment. Unknown values fall back to the
+// original look.
+function drawCard(ctx, layout, theme, opts) {
+  const o = opts || {};
+  const W = o.width || CARD_W;
+  const H = o.height || CARD_H;
+  const L = W - CARD_PAD;
+  const cx = W / 2;
+  const cy = H / 2;
+  const align = o.align === 'center' ? 'center' : o.align === 'right' ? 'right' : 'left';
+  const lineX = align === 'center' ? cx : align === 'right' ? L : CARD_PAD;
+  const bgMode = o.background === 'flat' ? 'flat' : o.background === 'wash' ? 'wash' : 'gradient';
+
+  if (bgMode === 'gradient') {
+    // Parchment, lit from the upper left.
+    const bg = ctx.createLinearGradient(0, 0, W * 0.55, H);
+    bg.addColorStop(0, theme.from);
+    bg.addColorStop(0.55, theme.mid);
+    bg.addColorStop(1, theme.to);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Very light vignette: enough to warm the corners, not so much that it
+    // reads as a spotlight behind the text.
+    const vig = ctx.createRadialGradient(cy, cy * 0.9, W * 0.42, cy, cy, H * 0.72);
+    vig.addColorStop(0, 'rgba(255,255,255,0.05)');
+    vig.addColorStop(0.7, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, theme.vig);
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+  } else {
+    // flat and wash share a solid base; wash keeps the vignette for depth.
+    ctx.fillStyle = bgMode === 'wash' ? theme.from : theme.mid;
+    ctx.fillRect(0, 0, W, H);
+    if (bgMode === 'wash') {
+      const vig = ctx.createRadialGradient(cy, cy * 0.9, W * 0.42, cy, cy, H * 0.72);
+      vig.addColorStop(0, 'rgba(255,255,255,0.05)');
+      vig.addColorStop(0.7, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, theme.vig);
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // Gold frame plus a hairline inner rule.
+  ctx.strokeStyle = theme.accent;
+  ctx.lineWidth = 5;
+  ctx.strokeRect(26, 26, W - 52, H - 52);
+  ctx.lineWidth = 1.25;
+  ctx.strokeRect(44, 44, W - 88, H - 88);
+
+  // Top ornament: a rule broken by a small diamond.
+  const oy = 150;
+  ctx.strokeStyle = theme.accentSoft;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(CARD_PAD + 40, oy);
+  ctx.lineTo(cx - 24, oy);
+  ctx.moveTo(cx + 24, oy);
+  ctx.lineTo(L - 40, oy);
+  ctx.stroke();
+  ctx.fillStyle = theme.accent;
+  ctx.beginPath();
+  ctx.moveTo(cx, oy - 11);
+  ctx.lineTo(cx + 11, oy);
+  ctx.lineTo(cx, oy + 11);
+  ctx.lineTo(cx - 11, oy);
+  ctx.closePath();
+  ctx.fill();
+
+  // Quote group: an oversized opening quote, the text, then a matching closing
+  // quote. Both are part of the measured group, so the composition balances as
+  // one unit rather than leaving a dead band above or below the text.
+  const origReserve = layout.original ? layout.original.blockHeight : 0;
+  const zoneBottom = CARD_TEXT_BOTTOM - origReserve;
+  const zoneH = zoneBottom - CARD_TEXT_TOP;
+  const blockH = layout.lines.length * layout.lineHeight;
+  const markSize = Math.round(layout.font * 1.5);
+  const markH = layout.font * 0.46;
+  const markGap = layout.font * 0.26;
+  const closeGap = layout.font * 0.08;
+  const closeH = layout.font * 0.4;
+  const groupH = markH + markGap + blockH + closeGap + closeH;
+  const top = CARD_TEXT_TOP + (zoneH - groupH) / 2 - groupH * 0.03;
+  const textTop = top + markH + markGap;
+
+  ctx.textBaseline = 'top';
+
+  // U+201C / U+201D already carry the correct opening and closing shapes, so
+  // no rotation is needed. The marks follow the quote's alignment: left cards
+  // frame diagonally (top-left to bottom-right), centred cards stack on the
+  // axis, right cards mirror the left layout.
+  ctx.fillStyle = theme.markInk;
+  ctx.font = '400 ' + markSize + 'px ' + CARD_QUOTE_FONT;
+  if (align === 'center') {
+    ctx.textAlign = 'center';
+    ctx.fillText('“', cx, top);
+  } else if (align === 'right') {
+    ctx.textAlign = 'right';
+    ctx.fillText('“', L, top);
+  } else {
+    ctx.textAlign = 'left';
+    ctx.fillText('“', CARD_PAD - 6, top);
+  }
+
+  ctx.fillStyle = theme.ink;
+  ctx.font = 'italic 400 ' + layout.font + 'px ' + CARD_QUOTE_FONT;
+  ctx.textAlign = align;
+  for (let i = 0; i < layout.lines.length; i++) {
+    ctx.fillText(layout.lines[i], lineX, textTop + i * layout.lineHeight);
+  }
+
+  ctx.fillStyle = theme.markInk;
+  ctx.font = '400 ' + markSize + 'px ' + CARD_QUOTE_FONT;
+  if (align === 'center') {
+    ctx.textAlign = 'center';
+    ctx.fillText('”', cx, textTop + blockH + closeGap);
+  } else if (align === 'right') {
+    ctx.textAlign = 'left';
+    ctx.fillText('”', CARD_PAD - 6, textTop + blockH + closeGap);
+  } else {
+    ctx.textAlign = 'right';
+    ctx.fillText('”', L, textTop + blockH + closeGap);
+  }
+
+  // Optional original-input band: a hairline over small muted non-italic type,
+  // pinned to the bottom of the content zone. The quote was laid out around
+  // this reservation, so the two can never collide.
+  if (origReserve) {
+    const band = layout.original;
+    const ruleY = zoneBottom + 12;
+    ctx.strokeStyle = theme.accentSoft;
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(cx - 120, ruleY);
+    ctx.lineTo(cx + 120, ruleY);
+    ctx.stroke();
+
+    ctx.fillStyle = theme.labelInk;
+    ctx.font = '400 ' + band.font + 'px ' + CARD_QUOTE_FONT;
+    ctx.textAlign = align;
+    const oTop = ruleY + 22;
+    for (let i = 0; i < band.lines.length; i++) {
+      ctx.fillText(band.lines[i], lineX, oTop + i * band.lineHeight);
+    }
+  }
+
+  // Footer: a hairline above a letterspaced style name. Always left-aligned:
+  // it is a signature, not part of the quoted composition.
+  ctx.strokeStyle = theme.accentSoft;
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  ctx.moveTo(CARD_PAD, CARD_LABEL_RULE_Y);
+  ctx.lineTo(L, CARD_LABEL_RULE_Y);
+  ctx.stroke();
+
+  ctx.fillStyle = theme.labelInk;
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ctx.font = '700 26px ' + CARD_LABEL_FONT;
+  // Canvas has no letter-spacing in older engines, so track the caps by hand.
+  drawTracked(ctx, theme.label.toUpperCase(), CARD_PAD, CARD_LABEL_RULE_Y + 48, 9);
+
+  return {
+    font: layout.font, lineHeight: layout.lineHeight,
+    truncated: layout.truncated, warning: layout.warning,
+    originalTruncated: !!(layout.original && layout.original.truncated),
+  };
+}
+
+// Manual letter spacing, so the label reads as a considered small-caps line
+// rather than a bare word in the corner.
+function drawTracked(ctx, text, x, y, track) {
+  let cx = x;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    ctx.fillText(ch, cx, y);
+    cx += ctx.measureText(ch).width + track;
+  }
+  return cx - track - x;
+}
+
+// Fonts must be resolved before drawing or canvas silently substitutes a
+// fallback serif. Resolves to null rather than rejecting when offline.
+function ensureCardFonts() {
+  if (typeof document === 'undefined' || !document.fonts) return Promise.resolve(null);
+  const wanted = [
+    'italic 400 48px "Cormorant Garamond"',
+    '700 26px Cinzel',
+  ];
+  return Promise.all(
+    wanted.map(function (spec) {
+      try { return document.fonts.load(spec); } catch (e) { return Promise.resolve([]); }
+    })
+  )
+    .then(function () { return document.fonts.ready; })
+    .then(function () { return true; })
+    .catch(function () { return null; });
+}
+
+const CARD_DPR_CAP = 2;
+
+function makeCardCanvas() {
+  const canvas = document.createElement('canvas');
+  // Capped at 2: the card is nominally 1080x1350, so a 2x buffer is already
+  // double that and stays sharp, while a 3x buffer is 13.1M pixels (~50MB) for
+  // detail that every viewer and social platform discards anyway. The cap keeps
+  // the export viable on high-density phones.
+  const dpr = Math.min(CARD_DPR_CAP, Math.max(1, window.devicePixelRatio || 1));
+  canvas.width = CARD_W * dpr;
+  canvas.height = CARD_H * dpr;
+  canvas.style.width = '100%';
+  canvas.style.height = 'auto';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  return { canvas: canvas, ctx: ctx, dpr: dpr };
+}
+
+/**
+ * Draw a card. `opts` is optional; with none you get the classic card:
+ *   {skin: 'auto'|'parchment'|'midnight'|'verdant',
+ *    background: 'gradient'|'flat'|'wash',
+ *    align: 'left'|'center'|'right',
+ *    original: string}   // pre-transform input for the muted band
+ */
+function renderCard(text, styleId, opts) {
+  const o = opts || {};
+  const theme = resolveCardSkin(styleId, o.skin);
+  return ensureCardFonts().then(function () {
+    const made = makeCardCanvas();
+    // measureText reflects whatever ctx.font is currently set to, and the canvas
+    // default is "10px sans-serif". Setting the font here rather than relying on
+    // drawCard means every measurement is taken at the size it will be drawn at;
+    // otherwise nothing wraps and every line silently overflows the card.
+    const measure = function (s, f) {
+      made.ctx.font = 'italic 400 ' + f + 'px ' + CARD_QUOTE_FONT;
+      return made.ctx.measureText(s).width;
+    };
+    const layout = layoutCard(text, measure, { original: o.original });
+    const meta = drawCard(made.ctx, layout, theme, {
+      background: o.background, align: o.align,
+    });
+    return { canvas: made.canvas, layout: layout, theme: theme, meta: meta };
+  });
+}
+
+// The anchor must be in the document before click() and the object URL must
+// outlive the call, or Firefox and Safari cancel the download.
+function downloadCard(canvas, filename) {
+  return new Promise(function (resolve, reject) {
+    canvas.toBlob(function (blob) {
+      if (!blob) { reject(new Error('canvas produced no blob')); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      resolve(blob.size);
+    }, 'image/png');
+  });
+}
+
+
+// Shared quote-card preview modal wiring.
+//
+// Kept in its own module rather than inlined into the generator that uses it, so
+// the markup, styles and behaviour live in one place. Its markup is
+// tools/card-modal.html and its styles are tools/card-modal.css, both read and
+// inlined by the build.
+//
+// The modal carries a small options row (skin, background, alignment, show
+// original). Every control re-renders the preview in place; nothing is
+// persisted, so each open starts from the classic card.
+//
+// `themes`/`render`/`download` are injected so this also runs under
+// tools/smoke-dashboard.mjs with fakes.
+
+function initCardUI(opts) {
+  opts = opts || {};
+  var themes = opts.themes || (typeof CARD_THEMES !== 'undefined' ? CARD_THEMES : null);
+  var render = opts.render || renderCard;
+  var download = opts.download || downloadCard;
+  var filenameFor = opts.filenameFor ||
+    function (styleId) { return 'repriser-' + (styleId || 'card') + '-card.png'; };
+  var emptyMessage = opts.emptyMessage || 'Transform some text first';
+
+  var modal = document.getElementById('cardModal');
+  var preview = document.getElementById('cardPreview');
+  var noteEl = document.getElementById('cardModalNote');
+  var warnEl = document.getElementById('cardModalWarn');
+  var cardStatusEl = document.getElementById('cardStatus');
+  var closeBtn = document.getElementById('cardClose');
+  var downloadBtn = document.getElementById('cardDownload');
+  var skinSel = document.getElementById('cardSkin');
+  var bgSel = document.getElementById('cardBackground');
+  var alignSel = document.getElementById('cardAlign');
+  var originalChk = document.getElementById('cardOriginal');
+
+  var lastFocus = null;
+  var lastCard = null;
+  var lastStyleId = null;
+  var lastText = null;
+  var lastOriginal = null;
+
+  function focusables() {
+    return Array.prototype.slice.call(
+      modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+  }
+
+  // Empty select values (the Node harness auto-creates bare stubs) fall back to
+  // the defaults, so the classic card is what both the browser and the tests
+  // get when nothing has been chosen.
+  function currentOpts() {
+    return {
+      skin: (skinSel && skinSel.value) || 'auto',
+      background: (bgSel && bgSel.value) || 'gradient',
+      align: (alignSel && alignSel.value) || 'left',
+      original: originalChk && originalChk.checked ? lastOriginal : null,
+    };
+  }
+
+  function paint() {
+    if (!lastStyleId || !lastText) return;
+    var theme = (themes && themes[lastStyleId]) || (themes && themes.shakespeare) ||
+      { label: 'Quote' };
+    render(lastText, lastStyleId, currentOpts()).then(function (r) {
+      var ctx = preview.getContext('2d');
+      ctx.clearRect(0, 0, preview.width, preview.height);
+      ctx.drawImage(r.canvas, 0, 0, preview.width, preview.height);
+      var warning = r.meta.warning;
+      warnEl.hidden = !warning;
+      if (warning === 'cut') {
+        warnEl.textContent = 'Your text is too long for the card, so the end has been cut short.';
+        noteEl.textContent = 'Cut short to fit ' + r.meta.font + 'px text';
+      } else if (warning === 'long') {
+        warnEl.textContent = 'Your text is long, so it has been shrunk to ' +
+          r.meta.font + 'px to fit the card.';
+        noteEl.textContent = r.meta.font + 'px text, shrunk to fit';
+      } else if (r.meta.originalTruncated) {
+        // The original band is capped at two lines with an ellipsis; say so
+        // rather than letting the cut pass silently.
+        warnEl.hidden = false;
+        warnEl.textContent = 'The original text was shortened to two lines to fit its band.';
+        noteEl.textContent = r.meta.font + 'px text';
+      } else {
+        noteEl.textContent = r.meta.font + 'px text';
+      }
+      lastCard = r;
+      cardStatusEl.textContent = warning === 'cut'
+        ? theme.label + ' quote card ready, text cut short'
+        : theme.label + ' quote card ready';
+    }).catch(function () {
+      noteEl.textContent = 'Could not draw the card';
+      cardStatusEl.textContent = 'Could not draw the card';
+    });
+  }
+
+  function open(styleId, text, fromEl, originalText) {
+    if (!text || !text.trim()) {
+      cardStatusEl.textContent = emptyMessage;
+      return;
+    }
+    lastFocus = fromEl || null;
+    lastStyleId = styleId;
+    lastText = text;
+    lastOriginal = originalText || null;
+    var theme = (themes && themes[styleId]) || (themes && themes.shakespeare) ||
+      { label: 'Quote' };
+    noteEl.textContent = 'Drawing a ' + theme.label.toLowerCase() + ' card';
+    warnEl.hidden = true;
+    modal.hidden = false;
+    closeBtn.focus();
+    paint();
+  }
+
+  function close() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    lastCard = null;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
+  }
+
+  function isOpen() { return !modal.hidden; }
+
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    var items = focusables();
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+    else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+  });
+
+  // Any option change redraws the preview with the same text. The guard keeps
+  // this a no-op when the modal is closed (controls still focusable by tabbing
+  // through hidden UI in some browsers).
+  function onOptionChange() {
+    if (modal.hidden || !lastText) return;
+    paint();
+  }
+  [skinSel, bgSel, alignSel, originalChk].forEach(function (el) {
+    if (el && el.addEventListener) el.addEventListener('change', onOptionChange);
+  });
+
+  downloadBtn.addEventListener('click', function () {
+    if (!lastCard) return;
+    download(lastCard.canvas, filenameFor(lastStyleId))
+      .then(function (size) {
+        cardStatusEl.textContent = 'Card downloaded, ' + Math.round(size / 1024) + ' kilobytes';
+      }).catch(function () {
+        cardStatusEl.textContent = 'The card could not be saved';
+      });
+  });
+
+  return { open: open, close: close, isOpen: isOpen };
+}
+
+
+// Make Card wiring for the six individual style pages.
+//
+// Pasted VERBATIM into all seven style pages after tools/quotecard.js and
+// tools/cardui.js, so the pages stay standalone and the copies cannot drift:
+// tools/test-cardpages.mjs fails the build if any page's block differs from
+// this file. The dashboard keeps its own copy of this wiring in
+// tools/build-dashboard.mjs because it has one button per style reading
+// out-<id>, where a style page has one button reading #output.
+
+var cardPageUI = null;
+
+function initCardPage() {
+  if (cardPageUI) return cardPageUI;
+  if (typeof document === 'undefined' || !document.getElementById) return null;
+  var btn = document.getElementById('makeCardBtn');
+  if (!btn || typeof btn.addEventListener !== 'function') return null;
+  cardPageUI = initCardUI({ emptyMessage: 'Transform some text first' });
+  btn.addEventListener('click', function () {
+    var out = document.getElementById('output');
+    var input = document.getElementById('input');
+    var id = btn.getAttribute ? btn.getAttribute('data-card') : null;
+    // The original input travels with the output so the modal's "Show original
+    // text" option has something to draw.
+    cardPageUI.open(id, out ? out.textContent : '', btn, input ? input.value : '');
+  });
+  return cardPageUI;
+}
+
+var cardPage = (typeof document !== 'undefined') ? initCardPage() : null;
+
+// SURPRISE ME: curated sample sentences + one-click transform.
+// "Surprise Me!": fill the input with a curated family-friendly sample
+// sentence and immediately run the transformation.
+//
+// Sample selection is kept separate from the transformation engine: this
+// block only picks a sentence and hands it to the page's own transform
+// function. Randomness goes through the page's seeded rand(), never
+// Math.random(), so behaviour stays deterministic for a given seed.
+//
+// Pasted verbatim into every style page by tools/paste-shared.mjs and
+// inlined into the dashboard by tools/build-dashboard.mjs.
+
+const SURPRISE_SENTENCES = [
+  "hello how are you today",
+  "I am so happy to see my friend",
+  "we will travel tomorrow and find the treasure",
+  "you are brave",
+  "I like pie",
+  "he whispered a terrible secret",
+  "the old king ruled the land",
+  "how are you",
+  "good morning my lord",
+  "thank you very much",
+  "nice to meet you",
+  "see you later",
+  "don't you think it's great?",
+  "I'm going to leave",
+  "the angry dog ran quickly across the field",
+  "she will jump over the broken wall",
+  "the sun shines bright today",
+  "a kind word goes a long way",
+  "the cat sat on the mat",
+  "we had a wonderful time",
+  "it is a fine day",
+  "the bird sang a sweet song",
+  "she reads a good book",
+  "he walks through the park",
+  "they shared a lovely meal",
+  "the flowers bloom in spring",
+  "a cold drink on a hot day",
+  "the rain falls on the roof",
+  "we play in the garden",
+  "he tells a funny joke",
+  "she writes a letter home",
+  "the stars shine at night",
+  "all the world's a stage",
+  "to be or not to be",
+  "parting is such sweet sorrow",
+  "something wicked this way comes",
+  "all that glitters is not gold",
+  "brevity is the soul of wit",
+  "though she be but little she is fierce",
+  "friends romans countrymen lend me your ears",
+  "we few we happy few we band of brothers",
+  "it was the best of times",
+  "call me ishmael",
+  "it is a truth universally acknowledged",
+  "i have a dream",
+  "ask not what your country can do for you",
+  "four score and seven years ago",
+  "we the people",
+  "all men are created equal",
+  "life liberty and the pursuit of happiness",
+  "may the force be with you",
+  "there's no place like home",
+  "life is like a box of chocolates",
+  "may the odds be ever in your favor",
+  "you shall not pass",
+  "not all those who wander are lost",
+  "in a hole in the ground there lived a hobbit",
+  "all we have to decide is what to do with the time",
+  "even the smallest person can change the course",
+  "that's one small step for man",
+  "we choose to go to the moon",
+  "to thine own self be true",
+  "romeo romeo wherefore art thou romeo",
+  "a rose by any other name",
+  "the course of true love never did run smooth",
+  "lord what fools these mortals be",
+  "uneasy lies the head that wears a crown",
+  "once more unto the breach",
+  "cry god for harry england and saint george",
+  "et tu brute",
+  "cry havoc and let slip the dogs of war",
+  "the fault is not in our stars",
+  "fair is foul and foul is fair",
+  "double double toil and trouble",
+  "is this a dagger which i see before me",
+  "to sleep perchance to dream",
+  "the readiness is all",
+  "the better part of valor is discretion",
+  "i am a man more sinned against than sinning",
+  "how sharper than a serpent's tooth",
+  "out damned spot",
+  "alas poor yorick",
+  "the slings and arrows of outrageous fortune",
+  "i could be bounded in a nutshell",
+  "some are born great",
+  "if music be the food of love play on",
+  "the fool doth think he is wise but the wise man knows himself to be a fool",
+  "sans teeth sans eyes sans taste sans everything",
+  "my kingdom for a horse",
+  "all's well that ends well",
+  "the first thing we do let's kill all the lawyers",
+  "a horse a horse my kingdom for a horse",
+];
+
+// Last chosen index, so the same sentence is never picked twice in a row
+// when the pool has more than one entry.
+let surpriseLastIndex = -1;
+
+// Test hook. The harness exports top-level `let` bindings as snapshots, so
+// assigning api.surpriseLastIndex in a test cannot reach this variable; call
+// this instead to reset the no-repeat guard.
+function surpriseReset() { surpriseLastIndex = -1; }
+
+function surprisePick() {
+  const n = SURPRISE_SENTENCES.length;
+  if (n === 0) return '';
+  if (n === 1) {
+    surpriseLastIndex = 0;
+    return SURPRISE_SENTENCES[0];
+  }
+  let idx;
+  do {
+    idx = Math.floor(rand() * n);
+  } while (idx === surpriseLastIndex);
+  surpriseLastIndex = idx;
+  return SURPRISE_SENTENCES[idx];
+}
+
+// Put a random sample sentence into the input, refresh the character count,
+// and run the page's own transformation. `transformFn` is the page's main
+// transform (shakespearify, pirateify, ...) or transformAll on the dashboard.
+function surpriseApply(inputEl, charCountEl, transformFn) {
+  if (!inputEl || typeof transformFn !== 'function') return;
+  const sentence = surprisePick();
+  if (!sentence) return;
+  inputEl.value = sentence;
+  if (charCountEl) charCountEl.textContent = String(sentence.length);
+  transformFn();
+}
+
+// Quick-sample chips: one click fills the input and runs the page's own
+// transform. They are deliberately short, family-friendly scenarios so a
+// first-time visitor can see a result without typing anything.
+var SURPRISE_SAMPLES = (typeof SURPRISE_SAMPLES_OVERRIDE !== 'undefined'
+  && SURPRISE_SAMPLES_OVERRIDE && SURPRISE_SAMPLES_OVERRIDE.length)
+  ? SURPRISE_SAMPLES_OVERRIDE
+  : [
+  { id: 'layoff', label: 'Tech layoff email',
+    text: 'I am writing to let you know that my position has been eliminated' },
+  { id: 'breakup', label: 'Breakup text',
+    text: 'I think we should end our relationship and go our separate ways' },
+  { id: 'grocery', label: 'Grocery list',
+    text: 'We need milk bread eggs apples and coffee' },
+];
+
+function surpriseSamples() {
+  return SURPRISE_SAMPLES.slice();
+}
+
+function surpriseSampleApply(text) {
+  const inputEl = document.getElementById('input');
+  if (!inputEl) return;
+  inputEl.value = text;
+  const countEl = document.getElementById('charCount');
+  if (countEl) countEl.textContent = String(text.length);
+  if (typeof Event !== 'undefined' && inputEl.dispatchEvent) {
+    inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  const btn = document.querySelector('[data-agent-action="transform"]');
+  if (btn && typeof btn.click === 'function') btn.click();
+}
+
+(function initSurpriseSamples() {
+  // The Node harness has no querySelector, so it is skipped there. In a page,
+  // the chips sit immediately after the Surprise Me button in .btn-row.
+  if (typeof document === 'undefined' || typeof document.querySelector !== 'function'
+    || typeof document.createElement !== 'function') return;
+  const row = document.querySelector('.btn-row');
+  const anchor = row && row.querySelector('[data-agent-action="surprise"]');
+  if (!row || !anchor) return;
+  const wrap = document.createElement('span');
+  wrap.className = 'surprise-samples';
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', 'Quick samples');
+  for (const sample of SURPRISE_SAMPLES) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'surprise-sample';
+    btn.setAttribute('data-sample', sample.id);
+    btn.setAttribute('title', sample.text);
+    btn.textContent = sample.label;
+    btn.addEventListener('click', () => surpriseSampleApply(sample.text));
+    wrap.appendChild(btn);
+  }
+  row.insertBefore(wrap, anchor.nextSibling);
+})();
+
+
+// Offline support: register the service worker only over https. Local file://
+// pages and the Node test harness have no service worker scope, so leave them
+// alone. Localhost over http is allowed too for local testing (browsers treat
+// it as a secure context). Registration is best effort — the pages work online.
+if (typeof location !== 'undefined' &&
+    (location.protocol === 'https:' ||
+     (location.protocol === 'http:' &&
+      /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname || ''))) &&
+    typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+
+// Shareable links: encode the current text, style, settings and seed into the
+// URL hash. Fragments are never sent to a server, so the privacy story holds.
+// This is the ninth shared JS block, pasted into all eight standalone pages.
+// It also exposes window.Repriser, the browser API for agents driving a live
+// page; both use the same controls and transform button as a person would.
+
+var SHARE_MAX_TEXT = 1200;
+var SHARE_MAX_HASH = 8000;
+
+// A plain, human-readable fragment: share=1&i=0&f=15&d=&text=...
+// Only the individual values are encoded, so the link reads like a sentence
+// instead of a wall of %7B%22 escapes. The style lives in the page path.
+function shareEncode(text, opts) {
+  return [
+    'share=1',
+    'i=' + (opts.intensity === 'light' ? 0 : opts.intensity === 'dramatic' ? 2 : 1),
+    'f=' + ((opts.openings ? 1 : 0) | (opts.metaphors ? 2 : 0) |
+            (opts.asides ? 4 : 0) | (opts.invert ? 8 : 0)),
+    'd=' + ((opts.seed === null || opts.seed === undefined) ? '' : opts.seed),
+    'text=' + encodeURIComponent(String(text == null ? '' : text).slice(0, SHARE_MAX_TEXT)),
+  ].join('&');
+}
+
+function shareDecode(hash) {
+  if (!/(?:^#|&)share=1(?:&|$)/.test(hash || '')) return null;
+  var q = {};
+  var parts = (hash || '').replace(/^#/, '').split('&');
+  for (var i = 0; i < parts.length; i++) {
+    var eq = parts[i].indexOf('=');
+    if (eq > 0) q[parts[i].slice(0, eq)] = parts[i].slice(eq + 1);
+  }
+  if (q.share !== '1') return null;
+  var text;
+  try {
+    text = decodeURIComponent(q.text || '');
+  } catch (e) { return null; }
+  if (text.length > SHARE_MAX_TEXT) return null;
+  var f = q.f === undefined ? 15 : Number(q.f);
+  if (!isFinite(f)) return null;
+  var seed = (q.d === undefined || q.d === '') ? null : Number(q.d);
+  // optSeedValue() only accepts whole non-negative integers. Reject fractional
+  // seeds here too, so the fragment cannot advertise a seed that is silently
+  // dropped when the page applies the link.
+  if (seed !== null && (!isFinite(seed) || seed < 0 || Math.floor(seed) !== seed)) seed = null;
+  return {
+    text: text,
+    opts: {
+      intensity: q.i === '0' ? 'light' : q.i === '2' ? 'dramatic' : 'balanced',
+      openings: !!(f & 1),
+      metaphors: !!(f & 2),
+      asides: !!(f & 4),
+      invert: !!(f & 8),
+      seed: seed
+    }
+  };
+}
+
+function shareStyle() {
+  if (typeof location === 'undefined') return 'all';
+  var name = String(location.pathname || '').split('/').pop().replace(/\.html?$/, '');
+  return name === 'index' ? 'all' : (name || 'all');
+}
+
+function shareCopyText(text, message) {
+  var status = document.getElementById('copyStatus');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      if (status) status.textContent = message || 'Share link copied';
+    }).catch(function () { shareCopyFallback(text, status, message); });
+  } else {
+    shareCopyFallback(text, status, message);
+  }
+}
+
+function shareCopyFallback(text, status, message) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  if (status) status.textContent = message || 'Share link copied';
+}
+
+function shareApply(data) {
+  var input = document.getElementById('input');
+  if (input) {
+    input.value = data.text;
+    if (typeof charCountEl !== 'undefined' && charCountEl) {
+      charCountEl.textContent = String(data.text.length);
+    }
+    if (typeof Event !== 'undefined' && input.dispatchEvent) {
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+  if (typeof optApply === 'function') {
+    // A shared link applies for this run only. Saving here would overwrite the
+    // visitor's preferences across every page just because they opened a link.
+    optApply(data.opts);
+  }
+  var primary = document.querySelector('.btn-row .btn-primary');
+  if (primary && primary.click) primary.click();
+  var status = document.getElementById('copyStatus');
+  if (status) status.textContent = 'Shared link restored';
+}
+
+function shareLink(btn) {
+  var input = document.getElementById('input');
+  var text = input ? input.value : '';
+  var opts = getTransformOptions();
+  var style = (btn && btn.getAttribute && btn.getAttribute('data-share')) || shareStyle();
+  var originalLength = text.length;
+  var fragment = shareEncode(text, opts);
+  // Trim the text (never the settings) until the hash fits in a browser URL.
+  while (fragment.length > SHARE_MAX_HASH && text.length > 100) {
+    text = text.slice(0, Math.floor(text.length * 0.8));
+    fragment = shareEncode(text, opts);
+  }
+  var sharedLength = Math.min(text.length, SHARE_MAX_TEXT);
+  var notice = sharedLength < originalLength
+    ? 'Share link copied (first ' + sharedLength + ' characters)'
+    : 'Share link copied';
+  // A per-style button on the dashboard links to that style's own page. The
+  // homepage is served at ".../" as well as ".../index.html".
+  var path = location.pathname;
+  if (style !== shareStyle() && /(^|\/)(index\.html)?$/.test(path)) {
+    path = path.replace(/index\.html$/, '') + style + '.html';
+  }
+  var target = path + location.search + '#' + fragment;
+  if (path !== location.pathname) {
+    // The dashboard's per-style links point at another page. Copy the absolute
+    // URL without leaving the dashboard — file:// rejects a cross-file push.
+    shareCopyText(new URL(target, location.href).href, notice);
+    return fragment;
+  }
+  try {
+    if (typeof history !== 'undefined' && history.replaceState) {
+      history.replaceState(null, '', target);
+    } else {
+      location.hash = fragment;
+    }
+  } catch (e) {
+    location.hash = fragment;
+  }
+  shareCopyText(location.href, notice);
+  return fragment;
+}
+
+function addShareButton(host, style, id) {
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn-copy';
+  btn.id = id;
+  btn.setAttribute('data-share', style);
+  btn.setAttribute('title', 'Copy Link');
+  btn.setAttribute('aria-label', 'Copy Link');
+  btn.innerHTML = '<span aria-hidden="true">&#128279;</span> Copy Link';
+  btn.addEventListener('click', function () { shareLink(btn); });
+  var status = host.querySelector ? host.querySelector('#copyStatus') : null;
+  if (status && status.parentNode === host) host.insertBefore(btn, status);
+  else host.appendChild(btn);
+}
+
+(function () {
+  if (typeof document === 'undefined' || !document.getElementById) return;
+  if (typeof location === 'undefined' || !location.pathname) return;
+  var actions = document.querySelectorAll('.output-actions');
+  if (actions.length > 1) {
+    // Dashboard: one per style card, reading the style from its Make Card
+    // button. Each link opens that style's own page.
+    for (var i = 0; i < actions.length; i++) {
+      var cardBtn = actions[i].querySelector('[data-card]');
+      var style = cardBtn ? cardBtn.getAttribute('data-card') : 'all';
+      addShareButton(actions[i], style, 'shareBtn-' + style);
+    }
+  } else {
+    addShareButton(actions[0] || document.querySelector('.btn-row'),
+      shareStyle(), 'shareBtn');
+  }
+  var data = shareDecode(location.hash);
+  if (data) shareApply(data);
+})();
+
+// ---------------------------------------------------------------------------
+// Agent-facing browser API.
+//
+// Browser-driving agents can call window.Repriser from devtools or CDP on any
+// deployed page. It drives the same input, settings and transform button a
+// person uses, so there is no second engine or word list to keep in sync. Only
+// the seven style ids are valid; the dashboard exposes all of them at once.
+var REPRISER_AGENT_STYLES = [
+  { id: 'shakespeare', label: 'Shakespeare' },
+  { id: 'pirate', label: 'Pirate' },
+  { id: 'victorian', label: 'Victorian' },
+  { id: 'chaucer', label: 'Chaucer' },
+  { id: 'yoda', label: 'Yoda' },
+  { id: 'norse', label: 'Norse' },
+  { id: 'corporate', label: 'Corporate' },
+];
+
+function repAgentPageStyle() {
+  if (typeof location === 'undefined' || !location.pathname) return 'shakespeare';
+  var name = String(location.pathname).split('/').pop().replace(/\.html?$/, '');
+  return name === 'index' ? 'all' : (name || 'shakespeare');
+}
+
+function repAgentSeed(seed) {
+  var value = (seed === undefined || seed === null) ? 1 : seed;
+  if (!/^\d{1,10}$/.test(String(value))) {
+    throw new Error('Repriser: seed must be a whole number from 0 to 9999999999');
+  }
+  return String(value);
+}
+
+function repAgentOptions(options, seed) {
+  var o = options || {};
+  var intensity = o.intensity === 'light' || o.intensity === 'dramatic'
+    ? o.intensity : 'balanced';
+  var el = document.getElementById('optIntensity');
+  if (el) el.value = intensity;
+  var toggles = [
+    ['openings', 'optOpenings'], ['metaphors', 'optMetaphors'],
+    ['asides', 'optAsides'], ['invert', 'optInvert'],
+  ];
+  for (var i = 0; i < toggles.length; i++) {
+    var toggle = document.getElementById(toggles[i][1]);
+    if (toggle) toggle.checked = o[toggles[i][0]] !== false;
+  }
+  var seedEl = document.getElementById('optSeed');
+  if (seedEl) seedEl.value = repAgentSeed(seed);
+}
+
+function repAgentOutputs() {
+  var out = {};
+  var cards = document.querySelectorAll ? document.querySelectorAll('[id^="out-"]') : [];
+  if (cards.length) {
+    for (var i = 0; i < cards.length; i++) out[cards[i].id.slice(4)] = cards[i].textContent;
+  } else {
+    var single = document.getElementById('output');
+    if (single) out[repAgentPageStyle()] = single.textContent;
+  }
+  return out;
+}
+
+function repAgentRun(text, seed, options) {
+  var input = document.getElementById('input');
+  if (!input) throw new Error('Repriser: no input on this page');
+  input.value = String(text == null ? '' : text);
+  if (typeof Event !== 'undefined' && input.dispatchEvent) {
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  repAgentOptions(options, seed);
+  var btn = document.querySelector('[data-agent-action="transform"]');
+  if (!btn || typeof btn.click !== 'function') {
+    throw new Error('Repriser: transform button not found');
+  }
+  btn.click();
+  return repAgentOutputs();
+}
+
+var Repriser = {
+  // The seven supported style ids and their display labels.
+  styles: function () {
+    return REPRISER_AGENT_STYLES.slice();
+  },
+
+  // Transform on the current page. Always an object keyed by style id: one key
+  // on a style page, seven on the dashboard.
+  transform: function (text, seed, options) {
+    return repAgentRun(text, seed, options);
+  },
+
+  // Transform one style. On a style page only its own id is available; on the
+  // dashboard any of the seven works, because the transform button fills all seven
+  // cards and this returns the requested one.
+  transformStyle: function (id, text, seed, options) {
+    var page = repAgentPageStyle();
+    if (page !== 'all' && id !== page) {
+      throw new Error('Repriser: open ' + id + '.html to transform that style');
+    }
+    var out = repAgentRun(text, seed, options);
+    if (!Object.prototype.hasOwnProperty.call(out, id)) {
+      throw new Error('Repriser: unknown style "' + id + '"');
+    }
+    return out[id];
+  },
+
+  // All seven outputs at once. Intended for index.html; on a style page it
+  // returns the one output that page owns.
+  transformAll: function (text, seed, options) {
+    return repAgentRun(text, seed, options);
+  },
+};
+
+if (typeof window !== 'undefined') window.Repriser = Repriser;
+</script>
+</body>
+</html>

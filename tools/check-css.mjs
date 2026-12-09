@@ -47,7 +47,7 @@ for (const file of readdirSync(ROOT).filter((f) => f.endsWith('.html'))) {
   if (live + status < 1) problems.push('no aria-live or role="status" region');
 
   // Every form control must have a real <label for> pointing at a real id. The
-  // style pages have one textarea and the dashboard has six output cards, so
+  // style pages have one textarea and the dashboard has seven output cards, so
   // the count is not fixed -- what matters is that the labels exist and are
   // wired up.
   const labels = [...html.matchAll(/<label class="card-label" for="([^"]+)"/g)].map((m) => m[1]);

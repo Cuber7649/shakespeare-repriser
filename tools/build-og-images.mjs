@@ -12,8 +12,8 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  ROOT, VERSION, WIDTH, HEIGHT, PAGES, DEMO, OUTPUTS, BY_PAGE, imageName,
-  DASH_TITLE, DASH_SUBTITLE,
+  ROOT, WIDTH, HEIGHT, PAGES, OUTPUTS, BY_PAGE, imageName,
+  DASH_TITLE, DASH_DEMO, DASH_OUTPUTS, SAMPLES,
 } from './og-data.mjs';
 
 const BROWSER_CANDIDATES = [
@@ -103,9 +103,10 @@ function shell(body, css) {
 }
 
 function styleCard(p, demo, out) {
+  const face = p.palette.face.includes(',') ? p.palette.face : `'${p.palette.face}',serif`;
   return shell(`
     <div class="frame">
-      <div class="name measure" style="font-family:'${p.palette.face}',serif;color:var(--accent)">${esc(p.label)}</div>
+      <div class="name measure" style="font-family:${face};color:var(--accent)">${esc(p.label)}</div>
       <div class="rule"></div>
       <div class="line before measure"><span class="tag">BEFORE</span>${esc(demo)}</div>
       <div class="line after measure"><span class="tag after-tag">AFTER</span>${esc(out)}</div>
@@ -120,14 +121,15 @@ function styleCard(p, demo, out) {
       background:linear-gradient(90deg,var(--accent),transparent); }
     .line { font-size:48px; line-height:1.2; white-space:nowrap; }
     .line.before { color:var(--muted); }
-    .line.after { margin-top:36px; font-style:italic; color:var(--parch); }
+    .line.after { margin-top:36px; font-style:italic; color:var(--parch);
+      white-space:normal; max-width:100%; }
     .tag { color:var(--accent); font-family:'Cinzel',serif; font-size:40px;
       letter-spacing:0.04em; margin-right:24px; }
     .after-tag { color:var(--accent); }
   `);
 }
 
-function dashboardCard(pages, demo, outputs) {
+function dashboardCard(pages, outputs) {
   const cells = pages.map((p) => `
     <div class="cell">
       <div class="cell-name measure" style="color:var(--${p.id})">${esc(p.label)}</div>
@@ -136,25 +138,22 @@ function dashboardCard(pages, demo, outputs) {
   return shell(`
     <div class="frame">
       <div class="title measure">${esc(DASH_TITLE)}</div>
-      <div class="sub measure">${esc(DASH_SUBTITLE)}: &ldquo;${esc(demo)}&rdquo;</div>
       <div class="grid">${cells}</div>
     </div>`, `
     :root { --bg:#2b2d42; --parch:#fdf6e3;
       --shakespeare:#d4a056; --pirate:#c47a2a; --victorian:#9a7aba;
-      --chaucer:#baa040; --yoda:#4ac44a; --norse:#7a5aba; }
+      --chaucer:#baa040; --yoda:#4ac44a; --norse:#7a5aba; --corporate:#6fb3e8; }
     .frame { width:100%; height:100%; padding:60px; background:var(--bg); }
     .title { font-family:'Cinzel',serif; font-weight:900; font-size:72px;
       line-height:1.05; color:var(--shakespeare); }
-    .sub { font-style:italic; font-size:40px; line-height:1.2;
-      color:#e8d9b8; margin-top:12px; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr);
-      grid-template-rows:repeat(2,1fr); gap:16px 24px; margin-top:20px; height:330px; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr);
+      grid-template-rows:repeat(4,1fr); gap:8px 20px; margin-top:16px; height:420px; }
     .cell { border:2px solid rgba(212,160,86,0.35); border-radius:10px;
-      padding:10px 16px; background:rgba(244,232,205,0.06); }
-    .cell-name { font-family:'Cinzel',serif; font-weight:900; font-size:40px;
-      line-height:1.1; }
-    .cell-out { font-style:italic; font-size:40px; line-height:1.1;
-      margin-top:6px; color:var(--parch); }
+      padding:6px 14px; background:rgba(244,232,205,0.06); }
+    .cell-name { font-family:'Cinzel',serif; font-weight:900;
+      font-size:40px; line-height:1.0; }
+    .cell-out { font-style:italic; font-size:40px; line-height:1.0;
+      margin-top:4px; color:var(--parch); }
   `);
 }
 
@@ -255,8 +254,8 @@ try {
 
   for (const p of PAGES) {
     const html = p.id === 'index'
-      ? dashboardCard(PAGES.slice(1), DEMO, OUTPUTS)
-      : styleCard(p, DEMO, OUTPUTS[p.id]);
+      ? dashboardCard(PAGES.slice(1), DASH_OUTPUTS)
+      : styleCard(p, SAMPLES[p.id], OUTPUTS[p.id]);
     await render(client, html, imageName(p.id), BY_PAGE[p.id].format === 'png' ? 'png' : 'jpeg');
   }
 
@@ -266,7 +265,7 @@ try {
     writeFileSync(RENDER_FILE, contactSheet(names));
     await client.send('Page.navigate', { url: 'file:///' + RENDER_FILE.replace(/\\/g, '/') });
     await client.send('Emulation.setDeviceMetricsOverride', {
-      width: 1220, height: 1660, deviceScaleFactor: 1, mobile: false,
+      width: 1220, height: 1960, deviceScaleFactor: 1, mobile: false,
     });
     for (let i = 0; i < 40; i++) {
       const r = await client.send('Runtime.evaluate', {
@@ -281,7 +280,7 @@ try {
       format: 'png', captureBeyondViewport: true,
       clip: { x: 0, y: 0, width: 1220, height: Math.ceil(size.height), scale: 1 },
     });
-    const name = `contact-sheet-${VERSION}.png`;
+    const name = `contact-sheet-${BY_PAGE.index.version}.png`;
     writeFileSync(join(OUT_DIR, name), Buffer.from(shot.data, 'base64'));
     console.log(`  ${name}  (inspection sheet, not a preview image)`);
   }

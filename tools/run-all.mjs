@@ -13,6 +13,7 @@ const STEPS = [
   ['check-pasted', ['paste-shared.mjs', '--check']],
   ['check-og', ['check-og.mjs']],
   ['check-ponytail', ['check-ponytail.mjs']],
+  ['test-corporate', ['test-corporate.mjs']],
   ['build-icons', ['build-icons.mjs']],
   // Screenshot.png is deliberately NOT built here. It is maintained by hand from
   // a real browser, and tools/build-screenshot.mjs is an opt-in helper for

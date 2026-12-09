@@ -52,6 +52,7 @@ const CARD_THEMES = {
   chaucer:     { label: 'Chaucer',     from: '#f8f2e0', mid: '#f0e8d0', to: '#e8dec0' },
   yoda:        { label: 'Yoda',        from: '#e8f4e6', mid: '#d8ecd2', to: '#c8e2c2' },
   norse:       { label: 'Norse',       from: '#f0eaf8', mid: '#e4dcf0', to: '#d8d0e8' },
+  corporate:   { label: 'Corporate',   from: '#eef4fb', mid: '#dde8f4', to: '#cbd9ea' },
 };
 
 // User-selectable skins. Each is a full palette in the same visual family as
@@ -112,6 +113,9 @@ function stripStageBusiness(text) {
   return String(text)
     .replace(/(^|\n)[ \t]*\[[^\]]*\][ \t]*(?=\n|$)/g, '$1')
     .replace(/\(aside:[^)]*\)/gi, '')
+    // Corporate email chrome is authored aside text: it is added once around
+    // the whole message and never belongs on a quote card.
+    .replace(/(^|\n)[ \t]*(?:Subject:|From:|To:|CC:|Importance:|Per my last email,|Best regards,|Alex Morgan \||Sent from my iPhone|Disclaimer:|I'll loop in the relevant stakeholders\.|I'll create a Jira ticket for this\.|Let's put a pin in this and revisit in Q1\.)[^\n]*(?=\n|$)/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }

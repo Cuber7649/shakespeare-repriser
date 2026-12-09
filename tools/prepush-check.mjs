@@ -21,7 +21,7 @@ idx.includes('function initCardUI') ? ok('index.html inlines the shared initCard
 (idx.match(/id="cardStatus"/g) || []).length === 1
   ? ok('exactly one #cardStatus in index.html') : no('duplicate #cardStatus');
 
-// --- Make Card: one button per style page, six on the dashboard ------------
+// --- Make Card: one button per style page, seven on the dashboard ------------
 for (const f of PAGES.slice(1)) {
   const t = html[f];
   (t.match(/id="makeCardBtn"/g) || []).length === 1
@@ -59,10 +59,10 @@ build.status === 0
     + ((build.stdout || '') + (build.stderr || '')).trim().split(/\r?\n/).pop());
 const paste = spawnSync(process.execPath, ['tools/paste-shared.mjs', '--check'], { encoding: 'utf8' });
 paste.status === 0
-  ? ok('shared blocks pasted into all six style pages')
+  ? ok('shared blocks pasted into all seven style pages')
   : no('style pages drifted from tools/ -- run: node tools/paste-shared.mjs');
 for (const [name, script] of [['link previews', 'check-og.mjs'],
-  ['ponytail markers', 'check-ponytail.mjs']]) {
+  ['ponytail markers', 'check-ponytail.mjs'], ['corporate style', 'test-corporate.mjs']]) {
   const r = spawnSync(process.execPath, [`tools/${script}`], { encoding: 'utf8' });
   const tail = ((r.stdout || '') + (r.stderr || '')).trim().split(/\r?\n/).filter(Boolean).pop();
   r.status === 0 ? ok(`${name}: ${tail}`) : no(`${name}: ${tail || script} failed`);

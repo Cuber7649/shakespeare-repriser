@@ -39,6 +39,12 @@ export const STYLES = [
     href: 'norse.html', entry: 'norseify', icon: '&#9876;',
     theme: { from: '#f0eaf8', mid: '#e4dcf0', to: '#d8d0e8' },
   },
+  {
+    id: 'corporate', label: 'Corporate', file: 'corporate.html',
+    href: 'corporate.html', entry: 'corporify', icon: '&#128188;',
+    extraHelpers: ['corporateChrome'],
+    theme: { from: '#eef4fb', mid: '#dde8f4', to: '#cbd9ea' },
+  },
 ];
 
 export const DASHBOARD = 'index.html';

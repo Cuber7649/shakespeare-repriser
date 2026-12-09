@@ -1,7 +1,7 @@
 # Word lists
 
 Each style page owns its entire vocabulary. There is no shared word data: the
-six `.html` files are independent, and the dashboard is generated from them.
+seven `.html` files are independent, and the dashboard is generated from them.
 This file describes the format and the rules for changing an entry.
 
 ## The tables
