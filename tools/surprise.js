@@ -111,6 +111,7 @@ var SURPRISE_SENTENCES = (typeof SURPRISE_SENTENCES_OVERRIDE !== 'undefined'
 // Last chosen index, so the same sentence is never picked twice in a row
 // when the pool has more than one entry.
 let surpriseLastIndex = -1;
+let surpriseSeeded = false;
 
 // Test hook. The harness exports top-level `let` bindings as snapshots, so
 // assigning api.surpriseLastIndex in a test cannot reach this variable; call
@@ -118,6 +119,17 @@ let surpriseLastIndex = -1;
 function surpriseReset() { surpriseLastIndex = -1; }
 
 function surprisePick() {
+  // A fresh page starts the PRNG at the same state, which made the first
+  // Surprise Me pick identical after every reload. Reseed once from the clock
+  // unless the visitor pinned a seed; the pick itself still uses rand().
+  if (!surpriseSeeded) {
+    surpriseSeeded = true;
+    const seedEl = typeof document !== 'undefined' && document.getElementById
+      ? document.getElementById('optSeed') : null;
+    if ((!seedEl || !seedEl.value) && typeof Date !== 'undefined') {
+      seedRandom(Date.now() >>> 0);
+    }
+  }
   const n = SURPRISE_SENTENCES.length;
   if (n === 0) return '';
   if (n === 1) {

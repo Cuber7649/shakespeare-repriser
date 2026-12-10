@@ -419,5 +419,14 @@ for (const dpr of [1, 2, 3]) {
   } else pass('renderCard honours skin, background, align and original together');
 }
 
+// The text-size slider changes the rendered type size within safe bounds.
+{
+  const small = await Q.renderCard('Pie, I like', 'yoda', { textSize: '70' });
+  const large = await Q.renderCard('Pie, I like', 'yoda', { textSize: '130' });
+  if (!(small.layout.font < large.layout.font)) {
+    fail(`text size ignored: 70% gave ${small.layout.font}px, 130% gave ${large.layout.font}px`);
+  } else pass(`text size slider changes font from ${small.layout.font}px to ${large.layout.font}px`);
+}
+
 console.log(failures ? `\n${failures} check(s) FAILED` : '\nall quote-card checks passed');
 process.exitCode = failures ? 1 : 0;

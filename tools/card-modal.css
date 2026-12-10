@@ -76,6 +76,11 @@
     background: #fdf6e3;
     color: #3a2510;
   }
+  .modal-option input[type="range"] {
+    flex: 0 1 110px;
+    accent-color: #7d5f33;
+  }
+  .modal-option #cardTextSizeValue { min-width: 3.2em; font-variant-numeric: tabular-nums; }
   .modal-option-check input {
     -webkit-appearance: none;
     appearance: none;

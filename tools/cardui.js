@@ -31,6 +31,8 @@ function initCardUI(opts) {
   var skinSel = document.getElementById('cardSkin');
   var bgSel = document.getElementById('cardBackground');
   var alignSel = document.getElementById('cardAlign');
+  var sizeRange = document.getElementById('cardTextSize');
+  var sizeValue = document.getElementById('cardTextSizeValue');
   var originalChk = document.getElementById('cardOriginal');
 
   var lastFocus = null;
@@ -53,6 +55,7 @@ function initCardUI(opts) {
       skin: (skinSel && skinSel.value) || 'auto',
       background: (bgSel && bgSel.value) || 'gradient',
       align: (alignSel && alignSel.value) || 'left',
+      textSize: (sizeRange && sizeRange.value) || '100',
       original: originalChk && originalChk.checked ? lastOriginal : null,
     };
   }
@@ -146,6 +149,12 @@ function initCardUI(opts) {
   [skinSel, bgSel, alignSel, originalChk].forEach(function (el) {
     if (el && el.addEventListener) el.addEventListener('change', onOptionChange);
   });
+  if (sizeRange && sizeRange.addEventListener) {
+    sizeRange.addEventListener('input', function () {
+      if (sizeValue) sizeValue.textContent = sizeRange.value + '%';
+      onOptionChange();
+    });
+  }
 
   downloadBtn.addEventListener('click', function () {
     if (!lastCard) return;

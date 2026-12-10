@@ -77,7 +77,8 @@ The other five styles rewrite every sentence they can.
 - **Quote card export** — turn any style's output into a shareable 1080×1350
   PNG, previewed before you save it. Pick one of ten named skins (or the page's
   own look), a background (lit parchment, flat, or
-  wash), text alignment, and whether the original text appears in a band
+  wash), text alignment, a 70–130% text-size slider, and whether the original
+  text appears in a band
   beneath the quote. Authored asides and stage directions are stripped so only
   the speech appears; bracketed text you wrote yourself stays. Long text shrinks
   to fit the card (never below a readable

@@ -636,6 +636,11 @@
     background: #fdf6e3;
     color: #3a2510;
   }
+  .modal-option input[type="range"] {
+    flex: 0 1 110px;
+    accent-color: #7d5f33;
+  }
+  .modal-option #cardTextSizeValue { min-width: 3.2em; font-variant-numeric: tabular-nums; }
   .modal-option-check input {
     -webkit-appearance: none;
     appearance: none;
@@ -1254,6 +1259,10 @@
           <option value="center">Centered</option>
           <option value="right">Right</option>
         </select>
+      </label>
+      <label class="modal-option" for="cardTextSize">Text size
+        <input type="range" id="cardTextSize" min="70" max="130" step="5" value="100">
+        <span id="cardTextSizeValue">100%</span>
       </label>
       <label class="modal-option modal-option-check" for="cardOriginal">
         <input type="checkbox" id="cardOriginal">
@@ -4100,6 +4109,7 @@ function makeCardCanvas() {
  *   {skin: 'auto'|'parchment'|'midnight'|'verdant',
  *    background: 'gradient'|'flat'|'wash',
  *    align: 'left'|'center'|'right',
+ *    textSize: '70'..'130' (percent of the default type size),
  *    original: string}   // pre-transform input for the muted band
  */
 function renderCard(text, styleId, opts) {
@@ -4115,7 +4125,13 @@ function renderCard(text, styleId, opts) {
       made.ctx.font = 'italic 400 ' + f + 'px ' + CARD_QUOTE_FONT;
       return made.ctx.measureText(s).width;
     };
-    const layout = layoutCard(text, measure, { original: o.original });
+    const pct = Number.parseFloat(o.textSize);
+    const scale = Number.isFinite(pct) ? Math.min(130, Math.max(70, pct)) / 100 : 1;
+    const layout = layoutCard(text, measure, {
+      original: o.original,
+      minFont: Math.max(24, Math.round(CARD_FONT_MIN * scale)),
+      maxFont: Math.round(CARD_FONT_MAX * scale),
+    });
     const meta = drawCard(made.ctx, layout, theme, {
       background: o.background, align: o.align,
     });
@@ -4176,6 +4192,8 @@ function initCardUI(opts) {
   var skinSel = document.getElementById('cardSkin');
   var bgSel = document.getElementById('cardBackground');
   var alignSel = document.getElementById('cardAlign');
+  var sizeRange = document.getElementById('cardTextSize');
+  var sizeValue = document.getElementById('cardTextSizeValue');
   var originalChk = document.getElementById('cardOriginal');
 
   var lastFocus = null;
@@ -4198,6 +4216,7 @@ function initCardUI(opts) {
       skin: (skinSel && skinSel.value) || 'auto',
       background: (bgSel && bgSel.value) || 'gradient',
       align: (alignSel && alignSel.value) || 'left',
+      textSize: (sizeRange && sizeRange.value) || '100',
       original: originalChk && originalChk.checked ? lastOriginal : null,
     };
   }
@@ -4291,6 +4310,12 @@ function initCardUI(opts) {
   [skinSel, bgSel, alignSel, originalChk].forEach(function (el) {
     if (el && el.addEventListener) el.addEventListener('change', onOptionChange);
   });
+  if (sizeRange && sizeRange.addEventListener) {
+    sizeRange.addEventListener('input', function () {
+      if (sizeValue) sizeValue.textContent = sizeRange.value + '%';
+      onOptionChange();
+    });
+  }
 
   downloadBtn.addEventListener('click', function () {
     if (!lastCard) return;
@@ -4449,6 +4474,7 @@ var SURPRISE_SENTENCES = (typeof SURPRISE_SENTENCES_OVERRIDE !== 'undefined'
 // Last chosen index, so the same sentence is never picked twice in a row
 // when the pool has more than one entry.
 let surpriseLastIndex = -1;
+let surpriseSeeded = false;
 
 // Test hook. The harness exports top-level `let` bindings as snapshots, so
 // assigning api.surpriseLastIndex in a test cannot reach this variable; call
@@ -4456,6 +4482,17 @@ let surpriseLastIndex = -1;
 function surpriseReset() { surpriseLastIndex = -1; }
 
 function surprisePick() {
+  // A fresh page starts the PRNG at the same state, which made the first
+  // Surprise Me pick identical after every reload. Reseed once from the clock
+  // unless the visitor pinned a seed; the pick itself still uses rand().
+  if (!surpriseSeeded) {
+    surpriseSeeded = true;
+    const seedEl = typeof document !== 'undefined' && document.getElementById
+      ? document.getElementById('optSeed') : null;
+    if ((!seedEl || !seedEl.value) && typeof Date !== 'undefined') {
+      seedRandom(Date.now() >>> 0);
+    }
+  }
   const n = SURPRISE_SENTENCES.length;
   if (n === 0) return '';
   if (n === 1) {

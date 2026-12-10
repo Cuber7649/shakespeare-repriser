@@ -545,6 +545,7 @@ function makeCardCanvas() {
  *   {skin: 'auto'|'parchment'|'midnight'|'verdant',
  *    background: 'gradient'|'flat'|'wash',
  *    align: 'left'|'center'|'right',
+ *    textSize: '70'..'130' (percent of the default type size),
  *    original: string}   // pre-transform input for the muted band
  */
 function renderCard(text, styleId, opts) {
@@ -560,7 +561,13 @@ function renderCard(text, styleId, opts) {
       made.ctx.font = 'italic 400 ' + f + 'px ' + CARD_QUOTE_FONT;
       return made.ctx.measureText(s).width;
     };
-    const layout = layoutCard(text, measure, { original: o.original });
+    const pct = Number.parseFloat(o.textSize);
+    const scale = Number.isFinite(pct) ? Math.min(130, Math.max(70, pct)) / 100 : 1;
+    const layout = layoutCard(text, measure, {
+      original: o.original,
+      minFont: Math.max(24, Math.round(CARD_FONT_MIN * scale)),
+      maxFont: Math.round(CARD_FONT_MAX * scale),
+    });
     const meta = drawCard(made.ctx, layout, theme, {
       background: o.background, align: o.align,
     });

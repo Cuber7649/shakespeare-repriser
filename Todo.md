@@ -6,9 +6,10 @@
 
 ## Todo
 
-- Decide whether `CACHE_VERSION` needs another bump: the preset and dictionary
-  fixes changed cached files after v24, so per the standing rule it was left at
-  v24.
+- Decide whether `CACHE_VERSION` needs another bump: the preset, dictionary,
+  text-size slider and Surprise Me reseed touched cached files after v24, so
+  per the standing rule it was left at v24.
+- Lighthouse report: user will run it once the site is live.
 
 ## Done
 
@@ -27,6 +28,10 @@
 - Expanded Corporate word/phrase tables: 100% engine-only rewrite on the
   117-line corpus with all optional additions disabled, now locked by a
   permanent 99% coverage gate in `test-corporate.mjs`.
+- Added a 70–130% text-size slider to the quote-card modal, with live preview
+  and a test locking the rendered font change.
+- Surprise Me now reseeds once from the clock on a fresh page when no seed is
+  pinned, so the first pick changes across reloads; picks still use rand().
 - Updated tests and docs; regenerated `Screenshot.png`.
 - `/ponytail-review` findings fixed; debt-marker scan clean outside `tools/`.
 - `npm test` passes all 36 steps.
