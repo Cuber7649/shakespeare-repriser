@@ -10,7 +10,10 @@
 // Pasted verbatim into every style page by tools/paste-shared.mjs and
 // inlined into the dashboard by tools/build-dashboard.mjs.
 
-const SURPRISE_SENTENCES = [
+var SURPRISE_SENTENCES = (typeof SURPRISE_SENTENCES_OVERRIDE !== 'undefined'
+  && SURPRISE_SENTENCES_OVERRIDE && SURPRISE_SENTENCES_OVERRIDE.length)
+  ? SURPRISE_SENTENCES_OVERRIDE
+  : [
   "hello how are you today",
   "I am so happy to see my friend",
   "we will travel tomorrow and find the treasure",
@@ -151,9 +154,9 @@ var SURPRISE_SAMPLES = (typeof SURPRISE_SAMPLES_OVERRIDE !== 'undefined'
   { id: 'layoff', label: 'Tech layoff email',
     text: 'I am writing to let you know that my position has been eliminated' },
   { id: 'breakup', label: 'Breakup text',
-    text: 'I think we should end our relationship and go our separate ways' },
+    text: 'We are ending our old friendship' },
   { id: 'grocery', label: 'Grocery list',
-    text: 'We need milk bread eggs apples and coffee' },
+    text: 'We need a big apple and fresh bread' },
 ];
 
 function surpriseSamples() {

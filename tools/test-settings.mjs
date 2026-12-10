@@ -56,16 +56,15 @@ for (const file of PAGES) {
 }
 if (!markupBad) ok(`all ${IDS.length} ids present in all ${PAGES.length} files`);
 
-// Seed, stage directions and inversion sit behind a native disclosure so the
-// primary controls and CTA stay near the input. Intensity and the two regular
-// toggles must remain outside it.
+// Only the seed sits behind the native disclosure; intensity and all four
+// toggles stay visible near the input.
 const advancedStart = html.indexOf('id="optAdvanced"');
 const advancedEnd = html.indexOf('</details>', advancedStart);
 const inAdvanced = (id) => html.indexOf(`id="${id}"`) > advancedStart
   && html.indexOf(`id="${id}"`) < advancedEnd;
-const outside = ['optIntensity', 'optOpenings', 'optMetaphors']
+const outside = ['optIntensity', 'optOpenings', 'optMetaphors', 'optAsides', 'optInvert']
   .every((id) => html.indexOf(`id="${id}"`) < advancedStart);
-const inside = ['optSeed', 'optAsides', 'optInvert'].every(inAdvanced);
+const inside = ['optSeed'].every(inAdvanced);
 advancedStart >= 0 && advancedEnd > advancedStart && outside && inside
   ? ok('advanced controls are disclosed; intensity and basic toggles stay visible')
   : no('Advanced settings disclosure does not wrap the expected controls');

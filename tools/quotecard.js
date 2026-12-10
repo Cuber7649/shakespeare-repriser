@@ -79,6 +79,48 @@ const CARD_SKINS = {
     labelInk: '#4a6a44', markInk: 'rgba(106,143,90,0.50)',
     vig: 'rgba(40,60,30,0.12)',
   },
+  ocean: {
+    from: '#eaf4fb', mid: '#d4e8f5', to: '#bcd9ec',
+    ink: '#123a5a', accent: '#2b7ab8', accentSoft: 'rgba(43,122,184,0.50)',
+    labelInk: '#366b8f', markInk: 'rgba(43,122,184,0.55)',
+    vig: 'rgba(10,45,80,0.12)',
+  },
+  slate: {
+    from: '#eef0f4', mid: '#dde2ea', to: '#c8d2de',
+    ink: '#1d2a3a', accent: '#4a6a8a', accentSoft: 'rgba(74,106,138,0.50)',
+    labelInk: '#4c6076', markInk: 'rgba(74,106,138,0.55)',
+    vig: 'rgba(20,30,45,0.12)',
+  },
+  rose: {
+    from: '#fdf0f2', mid: '#f6dce1', to: '#eec5cf',
+    ink: '#4a1b2a', accent: '#a8455f', accentSoft: 'rgba(168,69,95,0.50)',
+    labelInk: '#7a3a4d', markInk: 'rgba(168,69,95,0.55)',
+    vig: 'rgba(80,20,35,0.10)',
+  },
+  amber: {
+    from: '#fff7e6', mid: '#f8e5bd', to: '#eed19a',
+    ink: '#3d2a10', accent: '#9a6a1f', accentSoft: 'rgba(154,106,31,0.50)',
+    labelInk: '#77521f', markInk: 'rgba(154,106,31,0.55)',
+    vig: 'rgba(80,55,10,0.12)',
+  },
+  forest: {
+    from: '#eef6ec', mid: '#d9ead5', to: '#c2dfbc',
+    ink: '#1c3a1e', accent: '#4a7a4f', accentSoft: 'rgba(74,122,79,0.50)',
+    labelInk: '#3e6a43', markInk: 'rgba(74,122,79,0.55)',
+    vig: 'rgba(20,50,25,0.12)',
+  },
+  orchid: {
+    from: '#f6f0fb', mid: '#e8dcf4', to: '#d8c8ec',
+    ink: '#2d1b45', accent: '#7351a6', accentSoft: 'rgba(115,81,166,0.50)',
+    labelInk: '#5d4688', markInk: 'rgba(115,81,166,0.55)',
+    vig: 'rgba(45,25,70,0.12)',
+  },
+  charcoal: {
+    from: '#2a2f3a', mid: '#1e232d', to: '#12161e',
+    ink: '#f0eef0', accent: '#c9a86a', accentSoft: 'rgba(201,168,106,0.50)',
+    labelInk: '#c9b48a', markInk: 'rgba(201,168,106,0.55)',
+    vig: 'rgba(0,0,0,0.45)',
+  },
 };
 
 /**

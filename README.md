@@ -40,9 +40,10 @@ eight pages and the icons, so the app also opens offline. Opened as a local
 | `norse.html` | Vikings and Norse myth | "you are happy" → "Ye are merry" |
 | `corporate.html` | Corporate email-speak | "I think we should fix this problem later" → "It is my considered view that we should remediate this challenge going forward" |
 
-Yoda is deliberately conservative: it reorders a clear subject–verb–object or
-copular clause and leaves ordinary prose in its original order when the parser
-cannot be sure. Corporate also leaves sentences it cannot safely rewrite —
+Yoda inverts every safe clause in Balanced and Dramatic (and none in Light),
+but leaves a sentence in its original order when the parser cannot be sure.
+The Sentence inversion toggle turns all Yoda reordering on or off.
+Corporate also leaves sentences it cannot safely rewrite —
 bare "do", "it's" and unclear auxiliary forms — in their original wording.
 The other five styles rewrite every sentence they can.
 
@@ -59,10 +60,9 @@ The other five styles rewrite every sentence they can.
 - **Transformation settings** — a three-stop intensity slider (Light, Balanced,
   Dramatic) plus toggles for opening phrases, metaphors and similes, stage
   directions and asides, and sentence inversion, on every page and the
-  dashboard. Balanced with everything on matches the original behaviour;
-  choices are remembered in your browser and follow you between pages, and a
-  Reset button restores the defaults. The seed field, stage directions and
-  sentence inversion sit behind an Advanced settings disclosure
+  dashboard. Choices are remembered in your browser and follow you between
+  pages, and a Reset button restores the defaults. Only the seed field sits
+  behind an Advanced settings disclosure
 - **Reproducible runs** — an optional Seed field pins the random choices, so
   the same input, settings and seed give the same output; leave it empty for a
   fresh variation on each click
@@ -75,8 +75,8 @@ The other five styles rewrite every sentence they can.
   a word-by-word diff of your input against the rewrite, lining the two up and
   marking what changed
 - **Quote card export** — turn any style's output into a shareable 1080×1350
-  PNG, previewed before you save it. Pick a skin (the page's own look,
-  parchment, midnight, or verdant), a background (lit parchment, flat, or
+  PNG, previewed before you save it. Pick one of ten named skins (or the page's
+  own look), a background (lit parchment, flat, or
   wash), text alignment, and whether the original text appears in a band
   beneath the quote. Authored asides and stage directions are stripped so only
   the speech appears; bracketed text you wrote yourself stays. Long text shrinks

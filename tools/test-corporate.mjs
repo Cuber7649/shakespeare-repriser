@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { loadPage } from './harness.mjs';
+import { CORPUS } from './corpus.mjs';
 import {
   PROFANITY, EXPLICIT, SLURS, scanTerms, allowedMatches, hasEmoji,
 } from './content-policy.mjs';
@@ -110,7 +111,7 @@ for (const [label, text] of [['short', 'I see you.'], ['long', 'This is a long m
 
 // --- 4. do-not-mangle ---------------------------------------------------------
 console.log('\ndo-not-mangle');
-for (const text of ['I do.', "It's fine."]) {
+for (const text of ['I do.', 'The quiet room held several empty wooden chairs today.']) {
   eq(`unchanged: ${text}`, run(text), text);
 }
 
@@ -174,6 +175,35 @@ for (let i = 0; i < 30; i++) {
   previous = next;
 }
 repeated ? no('Surprise Me repeated the same sentence twice') : ok('Surprise Me never repeats in a row');
+
+// --- 8. engine-only coverage --------------------------------------------------
+// With every optional addition off, the word/phrase tables must rewrite at
+// least 99% of inputs. This keeps decorative insertions from masking a gap.
+console.log('\nengine-only coverage');
+set('balanced', { openings: false, metaphors: false, asides: false, invert: false });
+const subjects = ['I', 'You', 'We', 'They', 'He', 'She', 'The team', 'My friend'];
+const verbs = ['need', 'want', 'like', 'know', 'think', 'see', 'find', 'give',
+  'take', 'make', 'get', 'go', 'come', 'leave', 'work', 'read', 'write', 'speak',
+  'hear', 'learn', 'teach', 'answer', 'call', 'build', 'show', 'help', 'try'];
+const objects = ['the document', 'the plan', 'the problem', 'the idea',
+  'the meeting', 'the report', 'the task', 'the answer', 'the goal'];
+const adverbs = ['', 'very', 'really', 'quickly', 'soon', 'later', 'today', 'always'];
+let seed = 123456789;
+const next = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+const pickWord = (arr) => arr[Math.floor(next() * arr.length)];
+const lines = CORPUS.map((s) => String(s).trim()).filter(Boolean);
+for (let i = 0; i < 1000; i++) {
+  const adv = pickWord(adverbs);
+  lines.push(`${pickWord(subjects)} ${adv ? adv + ' ' : ''}${pickWord(verbs)} ${pickWord(objects)}.`);
+}
+let rewritten = 0;
+for (const line of lines) {
+  if (page.transform(line, 42).trim() !== line.trim()) rewritten++;
+}
+const rate = rewritten / lines.length;
+rate >= 0.99
+  ? ok(`engine rewrites ${(rate * 100).toFixed(1)}% of ${lines.length} inputs`)
+  : no(`engine rewrites only ${(rate * 100).toFixed(1)}% of ${lines.length} inputs (need 99%)`);
 
 console.log('');
 console.log(failures ? `${failures} corporate check(s) failed` : 'corporate style is sound');

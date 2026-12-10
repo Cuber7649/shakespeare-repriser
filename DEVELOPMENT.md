@@ -71,7 +71,7 @@ duplicate-word and capitalisation cleanups.
 | Opening phrases | on/off | Opening exclamation before a sentence. |
 | Metaphors and similes | on/off | Metaphor and alliteration insertions. |
 | Stage directions and asides | on/off | Quotation, aside and stage-direction insertions after paragraphs. |
-| Sentence inversion | on/off | Main-clause inversion only. |
+| Sentence inversion | on/off | Master switch for all Yoda reordering; main-clause inversion for other styles. |
 
 Defaults are balanced with every toggle on, and reproduce the pre-settings
 engine exactly. `tools/test-settings.mjs` locks that.

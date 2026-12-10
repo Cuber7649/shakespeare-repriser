@@ -18,9 +18,10 @@ Live site: https://cuber7649.github.io/shakespeare-repriser/
 - norse.html — Vikings and Norse myth
 - corporate.html — Corporate email-speak
 
-Yoda deliberately leaves clauses it cannot parse safely in their original
-order. An unchanged result from `Repriser.transformStyle('yoda', ...)` is
-expected behaviour, not a failed transform.
+Yoda inverts every clause it can parse safely at Balanced and Dramatic, and
+never at Light. Clauses it cannot parse safely stay in their original order,
+so an unchanged result from `Repriser.transformStyle('yoda', ...)` is expected
+behaviour, not a failed transform. The `invert` option disables all reordering.
 
 ## Using it from a browser-driving agent
 

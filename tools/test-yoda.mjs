@@ -37,13 +37,15 @@ for (const [input, want] of EXACT) {
 }
 
 // --- grammar gate: optional flourishes off -----------------------------------
-// Reordering is exercised with every optional addition disabled, so these
-// assertions describe the core transformation rather than RNG taste.
+// Reordering is exercised with the other optional additions disabled, so these
+// assertions describe the core transformation rather than RNG taste. The
+// invert toggle stays on: it is the master switch for all reordering.
 
-console.log('\ngrammar gate (seed 42, optional additions off)');
+console.log('\ngrammar gate (seed 42, other optional additions off)');
 
-const OPT_IDS = ['optOpenings', 'optMetaphors', 'optAsides', 'optInvert'];
+const OPT_IDS = ['optOpenings', 'optMetaphors', 'optAsides'];
 for (const id of OPT_IDS) yoda.document.getElementById(id).checked = false;
+yoda.document.getElementById('optInvert').checked = true;
 
 const CORE = [
   // Copular fronting: true copulas only, subject case normalised.
@@ -67,9 +69,9 @@ const CORE = [
 
   // Modal/auxiliary + verb is not an SVO object.
   ['She will heal him.', 'She will heal him.'],
-  ['You should rest.', 'You should rest.'],
+  ['You should rest.', 'Rest, you should.'],
   ['You cannot escape.', 'You cannot escape.'],
-  ['I will not fail.', 'I will not fail.'],
+  ['I will not fail.', 'Fail, I will not.'],
 
   // Subordinate clauses keep their own order.
   ['When you are ready, we will leave.', 'When you are ready, we will depart.'],
@@ -118,11 +120,11 @@ const CORE = [
   ['We are strong in the Force.', 'Strong in the Force, we are.'],
   ['Nobody is perfect.', 'Perfect, no one is.'],
   ['All is lost.', 'Lost, all is.'],
-  ['I have a bad feeling about this.', 'I have a dark feeling about this.'],
+  ['I have a bad feeling about this.', 'A dark feeling about this, I have.'],
 
   // Phrase tables: "years old", "happy to", negative contractions.
   ['I am very happy to see you.', 'Very glad to see you, I am.'],
-  ['I have to go.', 'I must go.'],
+  ['I have to go.', 'Go, I must.'],
   ["I shouldn't go.", 'Go, I should not.'],
   ["You can't escape.", 'You cannot escape.'],
   ['There is no try.', 'No try, there is.'],
@@ -243,7 +245,7 @@ const CORE = [
     'We agreed to postpone the decision.'],
   ['It is faster and lighter than my old one.',
     'It is faster and lighter than my old one.'],
-  ['That is very kind of you.', 'That is very kind of you.'],
+  ['That is very kind of you.', 'Very kind of you, that is.'],
   ['You are welcome.', 'You are welcome.'],
   ['The cup broke.', 'The cup broke.'],
   ['I see the ship.', 'The ship, I see.'],
@@ -308,7 +310,7 @@ const CORE = [
   ["Don't you know?", 'Do you not comprehend?'],
   ['Why isn\u2019t it working?', 'Why is it not working?'],
   ["You like it, aren't you?", 'You like it, are you not?'],
-  ['I am not you.', 'I am not you.'],
+  ['I am not you.', 'You, I am not.'],
 
   // "'s" is "has" and "'d" is "had" before a participle; elsewhere the table
   // keeps "is"/"would".
@@ -352,6 +354,47 @@ for (const [input, want] of CORE) {
 
 for (const id of OPT_IDS) yoda.document.getElementById(id).checked = true;
 
+// --- intensity and the master invert toggle ----------------------------------
+// Light keeps word swaps and phrases but never reorders. Balanced and
+// Dramatic invert every safe clause when the toggle is on, and none when off.
+
+console.log('\nintensity and master invert toggle');
+
+function runYoda(text, intensity, seed, toggles) {
+  const values = { light: '0', balanced: '1', dramatic: '2' };
+  yoda.document.getElementById('optIntensity').value = values[intensity];
+  for (const [id, key] of [['optOpenings', 'openings'], ['optMetaphors', 'metaphors'],
+    ['optAsides', 'asides'], ['optInvert', 'invert']]) {
+    if (key in toggles) yoda.document.getElementById(id).checked = toggles[key];
+  }
+  return yoda.transform(text, seed);
+}
+const ALL_ON = { openings: true, metaphors: true, asides: true, invert: true };
+const MIN_ON = { openings: false, metaphors: false, asides: false, invert: true };
+
+for (const [input, want] of [['I like pie', 'I like pie'], ['I see you.', 'I see you.'],
+  ['You are strong.', 'You are powerful.'], ['I will not fail.', 'I will not fail.']]) {
+  const got = runYoda(input, 'light', SEED, ALL_ON);
+  got === want ? ok(`Light: ${JSON.stringify(input)} -> ${JSON.stringify(got)}`)
+    : no(`Light inverted: ${JSON.stringify(input)} -> ${JSON.stringify(got)}`);
+}
+const LONG_LIGHT = 'I am very happy to see my friend today and I want to find the lost treasure in the old temple.';
+const lightPhrase = runYoda(LONG_LIGHT, 'light', 1, ALL_ON);
+lightPhrase.startsWith('Shadows consume you, they will.')
+  && lightPhrase.includes('I am very glad to see my friend today')
+  ? ok('Light adds phrases but keeps the main clause in order')
+  : no(`Light phrase output: ${JSON.stringify(lightPhrase)}`);
+for (const intensity of ['balanced', 'dramatic']) {
+  const got = runYoda('I see you.', intensity, SEED, MIN_ON);
+  got === 'You, I see.'
+    ? ok(`${intensity} inverts the safe clause`)
+    : no(`${intensity} did not invert: ${JSON.stringify(got)}`);
+}
+const noInvert = runYoda('I like pie', 'balanced', SEED, { ...MIN_ON, invert: false });
+noInvert === 'I like pie'
+  ? ok('invert toggle off disables all reordering')
+  : no(`invert toggle off still reordered: ${JSON.stringify(noInvert)}`);
+
 // --- the object guard refuses these ------------------------------------------
 
 console.log('\nobject guard (seed 42)');
@@ -391,6 +434,12 @@ console.log('\nobject guard (seed 42)');
 }
 
 // --- punctuation and flourish invariants (defaults on) -----------------------
+
+// The intensity section above left the toggles off; restore the real defaults.
+yoda.document.getElementById('optIntensity').value = '1';
+for (const id of [...OPT_IDS, 'optInvert']) {
+  yoda.document.getElementById(id).checked = true;
+}
 
 console.log('\npunctuation and flourish invariants (seeds 1-60)');
 

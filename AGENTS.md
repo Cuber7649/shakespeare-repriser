@@ -107,11 +107,13 @@ node tools/prepush-check.mjs   # MUST run AFTER committing (staleness vs HEAD)
   The dashboard derives a per-run seed unless the field is filled. Tests seed
   explicitly through `seedRandom()`. The suite runs in Node only; real-browser
   coverage is `browser-journeys.mjs` in headless Chrome (Edge fallback).
-- **Yoda's contract (deliberate):** Yoda only reorders clear copular or
-  subject–verb–object clauses; ordinary prose it cannot parse safely comes back
-  in its original order. `test-yoda.mjs` locks both the reorderings and the
-  no-op cases. Do not "fix" the no-op cases by loosening the object guard — the
-  last six commits before this note were holdout-accuracy fixes.
+- **Yoda's contract (deliberate):** Balanced and Dramatic invert every clear
+  copular or subject–verb–object clause; Light never inverts. Prose the parser
+  cannot safely reorder still comes back in its original order, and the
+  Sentence inversion toggle is a master switch for all reordering.
+  `test-yoda.mjs` locks the 100% reorderings, the no-op cases and the toggle.
+  Do not "fix" the no-op cases by loosening the object guard — they are
+  holdout-accuracy fixes.
 
 ## Content rules
 

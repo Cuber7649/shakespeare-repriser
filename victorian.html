@@ -1141,6 +1141,8 @@
     <div class="options-checks">
       <label class="options-check"><input type="checkbox" id="optOpenings" checked> Opening phrases</label>
       <label class="options-check"><input type="checkbox" id="optMetaphors" checked> Metaphors and similes</label>
+      <label class="options-check"><input type="checkbox" id="optAsides" checked> Stage directions and asides</label>
+      <label class="options-check"><input type="checkbox" id="optInvert" checked> Sentence inversion</label>
     </div>
     <details class="options-advanced" id="optAdvanced">
       <summary>Advanced settings</summary>
@@ -1148,10 +1150,6 @@
         <label class="options-label" for="optSeed">Seed</label>
         <input type="text" id="optSeed" class="options-seed" inputmode="numeric" autocomplete="off" placeholder="Random" aria-describedby="optSeedHint">
         <span class="options-hint" id="optSeedHint">Optional; the same seed replays a run</span>
-      </div>
-      <div class="options-checks">
-        <label class="options-check"><input type="checkbox" id="optAsides" checked> Stage directions and asides</label>
-        <label class="options-check"><input type="checkbox" id="optInvert" checked> Sentence inversion</label>
       </div>
     </details>
     <div class="options-footer">
@@ -1234,6 +1232,13 @@
           <option value="parchment">Parchment</option>
           <option value="midnight">Midnight</option>
           <option value="verdant">Verdant</option>
+          <option value="ocean">Ocean</option>
+          <option value="slate">Slate</option>
+          <option value="rose">Rose</option>
+          <option value="amber">Amber</option>
+          <option value="forest">Forest</option>
+          <option value="orchid">Orchid</option>
+          <option value="charcoal">Charcoal</option>
         </select>
       </label>
       <label class="modal-option" for="cardBackground">Background
@@ -3570,6 +3575,48 @@ const CARD_SKINS = {
     labelInk: '#4a6a44', markInk: 'rgba(106,143,90,0.50)',
     vig: 'rgba(40,60,30,0.12)',
   },
+  ocean: {
+    from: '#eaf4fb', mid: '#d4e8f5', to: '#bcd9ec',
+    ink: '#123a5a', accent: '#2b7ab8', accentSoft: 'rgba(43,122,184,0.50)',
+    labelInk: '#366b8f', markInk: 'rgba(43,122,184,0.55)',
+    vig: 'rgba(10,45,80,0.12)',
+  },
+  slate: {
+    from: '#eef0f4', mid: '#dde2ea', to: '#c8d2de',
+    ink: '#1d2a3a', accent: '#4a6a8a', accentSoft: 'rgba(74,106,138,0.50)',
+    labelInk: '#4c6076', markInk: 'rgba(74,106,138,0.55)',
+    vig: 'rgba(20,30,45,0.12)',
+  },
+  rose: {
+    from: '#fdf0f2', mid: '#f6dce1', to: '#eec5cf',
+    ink: '#4a1b2a', accent: '#a8455f', accentSoft: 'rgba(168,69,95,0.50)',
+    labelInk: '#7a3a4d', markInk: 'rgba(168,69,95,0.55)',
+    vig: 'rgba(80,20,35,0.10)',
+  },
+  amber: {
+    from: '#fff7e6', mid: '#f8e5bd', to: '#eed19a',
+    ink: '#3d2a10', accent: '#9a6a1f', accentSoft: 'rgba(154,106,31,0.50)',
+    labelInk: '#77521f', markInk: 'rgba(154,106,31,0.55)',
+    vig: 'rgba(80,55,10,0.12)',
+  },
+  forest: {
+    from: '#eef6ec', mid: '#d9ead5', to: '#c2dfbc',
+    ink: '#1c3a1e', accent: '#4a7a4f', accentSoft: 'rgba(74,122,79,0.50)',
+    labelInk: '#3e6a43', markInk: 'rgba(74,122,79,0.55)',
+    vig: 'rgba(20,50,25,0.12)',
+  },
+  orchid: {
+    from: '#f6f0fb', mid: '#e8dcf4', to: '#d8c8ec',
+    ink: '#2d1b45', accent: '#7351a6', accentSoft: 'rgba(115,81,166,0.50)',
+    labelInk: '#5d4688', markInk: 'rgba(115,81,166,0.55)',
+    vig: 'rgba(45,25,70,0.12)',
+  },
+  charcoal: {
+    from: '#2a2f3a', mid: '#1e232d', to: '#12161e',
+    ink: '#f0eef0', accent: '#c9a86a', accentSoft: 'rgba(201,168,106,0.50)',
+    labelInk: '#c9b48a', markInk: 'rgba(201,168,106,0.55)',
+    vig: 'rgba(0,0,0,0.45)',
+  },
 };
 
 /**
@@ -4242,7 +4289,10 @@ var cardPage = (typeof document !== 'undefined') ? initCardPage() : null;
 // Pasted verbatim into every style page by tools/paste-shared.mjs and
 // inlined into the dashboard by tools/build-dashboard.mjs.
 
-const SURPRISE_SENTENCES = [
+var SURPRISE_SENTENCES = (typeof SURPRISE_SENTENCES_OVERRIDE !== 'undefined'
+  && SURPRISE_SENTENCES_OVERRIDE && SURPRISE_SENTENCES_OVERRIDE.length)
+  ? SURPRISE_SENTENCES_OVERRIDE
+  : [
   "hello how are you today",
   "I am so happy to see my friend",
   "we will travel tomorrow and find the treasure",
@@ -4383,9 +4433,9 @@ var SURPRISE_SAMPLES = (typeof SURPRISE_SAMPLES_OVERRIDE !== 'undefined'
   { id: 'layoff', label: 'Tech layoff email',
     text: 'I am writing to let you know that my position has been eliminated' },
   { id: 'breakup', label: 'Breakup text',
-    text: 'I think we should end our relationship and go our separate ways' },
+    text: 'We are ending our old friendship' },
   { id: 'grocery', label: 'Grocery list',
-    text: 'We need milk bread eggs apples and coffee' },
+    text: 'We need a big apple and fresh bread' },
 ];
 
 function surpriseSamples() {

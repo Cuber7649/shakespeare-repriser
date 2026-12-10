@@ -786,7 +786,7 @@ try {
       chips: document.querySelectorAll('.surprise-sample').length,
     };
   })()`);
-  const grocery = 'We need milk bread eggs apples and coffee';
+  const grocery = 'We need a big apple and fresh bread';
   if (chip.missing || chip.chips !== 3) fail(`quick-sample chips missing: ${JSON.stringify(chip)}`);
   else if (chip.input !== grocery) fail(`quick-sample input wrong: ${JSON.stringify(chip.input)}`);
   else if (chip.count !== String(grocery.length)) fail(`quick-sample counter wrong: ${chip.count}`);
